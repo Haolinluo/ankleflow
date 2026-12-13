@@ -1,0 +1,53 @@
+<section id="motion" class="kinematics" aria-labelledby="motion-title" data-axis="pf">
+ <div class="wrap kin-layout">
+  <div class="kin-copy">
+   <h2 id="motion-title"><span lang="zh">两个转轴，谁在动？</span><span lang="en">How does the foot lift and tilt?</span></h2>
+   <div class="kin-modes" role="group" aria-label="运动方式 / Motion">
+    <button type="button" data-mode="pf" aria-pressed="true"><span lang="zh">上下摆动</span><span lang="en">Lift &amp; lower</span></button>
+    <button type="button" data-mode="inv" aria-pressed="false"><span lang="zh">左右侧倾</span><span lang="en">Tilt side to side</span></button>
+   </div>
+   <div class="kin-description" aria-live="polite">
+    <div data-explain="pf">
+     <h3><span lang="zh">背屈与跖屈</span><span lang="en">Dorsiflexion and plantarflexion</span></h3>
+     <p><span lang="zh">小腿托保持不动，摇篮带着脚板绕踝部横轴摆动，脚尖随之抬起或下压。</span><span lang="en">The calf support stays still. The cradle and footplate pivot together around the ankle, lifting or lowering the toes.</span></p>
+    </div>
+    <div data-explain="inv">
+     <h3><span lang="zh">内翻与外翻</span><span lang="en">Inversion and eversion</span></h3>
+     <p><span lang="zh">摇篮保持不动，脚板绕脚跟处的纵轴转动，带动脚底向内或向外倾斜。</span><span lang="en">The cradle stays still. The footplate pivots about a second axis running from the heel toward the toes, tilting the sole inward or outward.</span></p>
+    </div>
+   </div>
+   <p class="kin-disclaimer"><span lang="zh">根据 Fusion 装配的轴承位置，让 v7.2 样机的 41 个打印件分组运动。动画仅演示原理，幅度不代表实测范围或训练建议。</span><span lang="en">The 41 printed parts of v7.2 move in groups around bearing centres from the Fusion assembly. The animation illustrates mechanics only. Its range is neither a test result nor exercise guidance.</span></p>
+  </div>
+  <div class="kin-stage">
+   <div class="kin-view">
+    <img src="/img/side_recline.png" alt="AnkleFlow CAD" width="520" height="360">
+    <canvas tabindex="0" role="img" aria-label="三维运动示意，可拖动或使用方向键旋转视角"></canvas>
+    <svg class="kin-annotation" aria-hidden="true">
+     <path class="kin-axis"/>
+     <path class="kin-arc"/>
+     <path class="kin-sweep"/>
+     <circle class="kin-pivot" r="5"/>
+     <circle class="kin-point" r="4"/>
+    </svg>
+   </div>
+   <div class="kin-key"><i></i><span lang="zh">运动部件</span><span lang="en">Moving parts</span></div>
+   <div class="kin-drag"><span lang="zh">拖动旋转</span><span lang="en">Drag to rotate</span></div>
+   <div class="kin-controls">
+    <button class="kin-play" type="button">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="kin-start" d="M6 4L20 12 6 20Z"/><path class="kin-stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+    </button>
+    <label class="kin-track">
+     <input type="range" min="-100" max="100" step="1" value="0" aria-label="拖动查看运动方向">
+     <span class="kin-labels" aria-hidden="true">
+      <span data-explain="pf"><span lang="zh">抬起</span><span lang="en">Lift</span></span>
+      <span data-explain="inv"><span lang="zh">向一侧</span><span lang="en">One side</span></span>
+      <span><span lang="zh">中立</span><span lang="en">Neutral</span></span>
+      <span data-explain="pf"><span lang="zh">下压</span><span lang="en">Lower</span></span>
+      <span data-explain="inv"><span lang="zh">向另一侧</span><span lang="en">Other side</span></span>
+     </span>
+    </label>
+    <button class="kin-reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   </div>
+  </div>
+ </div>
+</section>

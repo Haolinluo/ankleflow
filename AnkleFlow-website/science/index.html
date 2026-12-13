@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计背后的科学 · 回步 AnkleFlow</title>
+<meta name="description" content="从力矩、运动方向和反馈推导设计，理解工程假设、TRIZ 设计原则与验证计划。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/img/ankleflow.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="stylesheet" href="/site.css">
+<script>try{if(localStorage.getItem('rs-lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<link rel="stylesheet" href="/pages.css">
+
+<script defer src="/site.js"></script>
+</head>
+<body id="top" data-page="science" data-en-title="Design science · AnkleFlow">
+<a class="skip" href="#main"><span lang="zh">跳到内容</span><span lang="en">Skip to content</span></a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0A8.4 8.4 0 1 1 5 17"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 28 24"><path d="M9 17c-5-.8-7.6-2.4-7.6-5 0-3.1 5.5-5.4 12.6-5.4S26.6 8.9 26.6 12c0 2.6-3.4 4.5-9.5 5.2m3-3.7-4.2 3.8 4.1 3.2"/><circle cx="14" cy="11.7" r="1.3" fill="currentColor"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap head">
+  <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+  <nav id="nav" aria-label="主导航 / Main"><a href="/"><span lang="zh">首页</span><span lang="en">Home</span></a>
+   <a href="/problem/"><span lang="zh">康复难题</span><span lang="en">The challenge</span></a>
+   <a href="/product/"><span lang="zh">产品</span><span lang="en">Product</span></a>
+   <a href="/science/" aria-current="page"><span lang="zh">科学原理</span><span lang="en">Science</span></a>
+   <a href="/team/"><span lang="zh">团队</span><span lang="en">Team</span></a>
+   <a href="/brand/"><span lang="zh">品牌</span><span lang="en">Brand</span></a></nav>
+  <div class="actions">
+   <button id="lang" aria-label="Switch language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
+   <a class="btn compact" href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+   <button aria-expanded="false" aria-controls="nav" id="menu" aria-label="菜单 / Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="opener deep" id="science"><div class="wrap paired">
+ <div>
+  <div class="eyebrow"><i></i><span lang="zh">科学原理 · 第一性原理</span><span lang="en">Science · First principles</span></div>
+  <h1><span lang="zh">同样的角度，<br><em>用力一样吗？</em></span><span lang="en">Same angle.<br><em>Same effort?</em></span></h1>
+  <p><span lang="zh">想知道一次练习发生了什么，先把问题拆开。脚板转了多少？外力有多大？练习时感觉怎么样？只记录其中一个，另外两个问题仍然没有答案。</span><span lang="en">To understand a session, separate three questions. How far did the plate turn? What external load was applied? How did it feel? One measurement cannot answer all three.</span></p>
+  <a class="text-link" href="#triz"><span lang="zh">看这些问题怎样影响设计</span><span lang="en">Explore the design decisions</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+ </div>
+ <figure class="lever">
+  <div class="tagline"><b>τ = F × r<sub>⊥</sub></b><span><span lang="zh">静力学示意</span><span lang="en">Static example</span></span></div>
+  <svg viewBox="0 0 480 200" aria-hidden="true">
+   <g fill="none" stroke="#7496a5"><path d="M62 25V177M28 112H452" stroke-dasharray="3 5"/><path d="M33 142L62 112 91 142Z"/></g>
+   <path d="M62 112H423" stroke="#688494" stroke-width="12" stroke-linecap="round"/>
+   <path id="beam" d="M62 112H232" stroke="#58f0d2" stroke-width="12"/>
+   <circle cx="62" cy="112" r="12" stroke="#dcffff" stroke-width="4" fill="#0a263a"/>
+   <g id="vector" transform="translate(232 0)"><path d="M0 31V99M-9 88L0 99 9 88" fill="none" stroke="#fe9090" stroke-width="4"/><text y="22" text-anchor="middle">10 N</text><path d="M0 122V177" stroke="#7496a5" stroke-dasharray="3 5"/></g>
+   <path id="dim" d="M62 158H232" stroke="#7ce6d7"/><text x="62" y="189">O</text><text id="arm-mm" x="147" y="189" text-anchor="middle">100 mm</text>
+  </svg>
+  <div class="lever-val"><label for="arm"><span lang="zh">拖动力臂</span><span lang="en">Lever arm</span></label><output id="torque" for="arm">1.00 N·m</output></div>
+  <input type="range" id="arm" min="50" max="200" value="100" step="5">
+  <figcaption><span lang="zh">固定 10 N 垂直力。把力臂从 100 mm 拉到 200 mm，绕 O 点的力矩就从 1 变成 2 N·m。这里只演示杠杆关系，与个人训练负荷无关。</span><span lang="en">Keep a perpendicular 10 N force. Doubling the arm from 100 to 200 mm doubles torque about O from 1 to 2 N·m. This lever example does not set exercise loads.</span> <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque" target="_blank" rel="noopener" class="ref-nowrap">OpenStax §10.6 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></figcaption>
+ </figure>
+</div></section>
+<section class="block"><div class="wrap">
+ <div class="eyebrow"><i></i><span lang="zh">从物理量到临床问题</span><span lang="en">From mechanics to clinical questions</span></div>
+ <h2><span lang="zh">一条记录，能告诉我们多少？</span><span lang="en">What does a reading tell us?</span></h2>
+ <div class="steps">
+  <article><b>01 / θ</b><h3><span lang="zh">角度描述动作</span><span lang="en">Angle describes motion</span></h3><p><span lang="zh">样机把抬脚与侧倾分给两个机械轴。人体踝足运动涉及多个关节，轴线和动作会互相影响。脚板读数需要和人体测量对照，才能知道两者差多少。</span><span lang="en">The machine separates lift and tilt. Multiple joints contribute to human ankle and foot motion. We must compare plate readings with anatomical measurements to quantify the difference.</span></p><a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994968/" target="_blank" rel="noopener">Brockett &amp; Chapman · 2016 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></article>
+  <article><b>02 / τ</b><h3><span lang="zh">力矩描述转动作用</span><span lang="en">Torque describes a turning effect</span></h3><p><span lang="zh">同一角度下，施力点或力的方向改变，力矩就可能不同。电机侧的估计还会受摩擦、传动和重力影响。必须先标定，不能直接当作患者肌力。</span><span lang="en">At a fixed angle, moving a force or changing its direction can alter torque. Friction, transmission and gravity affect a motor-side estimate. Muscle strength cannot be inferred directly.</span></p><a class="source" href="#tests"><span lang="zh">查看标定计划</span><span lang="en">Calibration plan</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+  <article><b>03 / <span lang="zh">感受</span><span lang="en">Experience</span></b><h3><span lang="zh">感受由患者表达</span><span lang="en">Experience comes from the person</span></h3><p><span lang="zh">同样完成 12 次，有人觉得轻松，有人最后两次很吃力。康复师还要了解疼痛、信心和平衡能力。系统只汇总信息，进阶判断由临床团队完成。</span><span lang="en">Two people may each finish twelve reps with very different effort. Pain, confidence and balance also matter. The clinical team decides on progression.</span></p><a class="source" href="/problem/#ref-6"><span lang="zh">PAASS 共识</span><span lang="en">PAASS consensus</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+ </div>
+</div></section>
+<section class="block wash" id="triz"><div class="wrap">
+ <div class="eyebrow"><i></i><span lang="zh">发明问题解决理论 · TRIZ</span><span lang="en">TRIZ · Inventive problem solving</span></div>
+ <h2><span lang="zh">两个要求有冲突，怎么取舍？</span><span lang="en">What if design goals conflict?</span></h2>
+ <p class="lead"><span lang="zh">我们用 TRIZ 的发明原则解释三项设计取舍。每个选择都留下一个需要实测的问题。</span><span lang="en">Three TRIZ principles help explain the trade-offs. Each decision leaves a testable question.</span></p>
+ <div class="trade"><div class="triz-visual"><img id="triz-image" width="520" height="360" src="/img/side_chair.png" alt="AnkleFlow CAD" loading="lazy"></div>
+ <div class="choices">
+  <details open name="triz" data-illustration="side_chair"><summary>15　<span lang="zh">动态化</span><span lang="en">Dynamics</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <h3><span lang="zh">支撑要稳，姿势又要能变。</span><span lang="en">Stable support in different positions.</span></h3><p><span lang="zh">滚壳设置三个支撑面，折叠撑腿配合切换。0°、30°、55° 表示小腿倾角。接下来要测各个支撑面的稳定性与滑移。</span><span lang="en">Three rocker faces and a folding support change leg inclination between 0°, 30° and 55°. We need to check stability and slip at each position.</span></p><a href="/product/#postures" class="text-link"><span lang="zh">操作姿势示意</span><span lang="en">Try the positions</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </details>
+  <details name="triz" data-illustration="lat"><summary>01　<span lang="zh">分割</span><span lang="en">Segmentation</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <h3><span lang="zh">脚要贴合，主机又要耐用。</span><span lang="en">Personal fit on a reusable platform.</span></h3><p><span lang="zh">把鞋托和小腿套等接触件与驱动模块分开，借快拆机构连接鞋托。需要验证反复装拆后的锁紧、定位、清洁和磨损。</span><span lang="en">Separate personal contact pieces from the drive unit. A quick release connects the shoe cradle. Test latch retention, alignment, cleaning and wear over repeated use.</span></p><a href="/product/#design" class="text-link"><span lang="zh">看部件分工</span><span lang="en">See the parts</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </details>
+  <details name="triz" data-illustration="cu_strap"><summary>23　<span lang="zh">反馈</span><span lang="en">Feedback</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <h3><span lang="zh">动作能记录，疼痛却要人说。</span><span lang="en">Motion is measurable. Pain needs a voice.</span></h3><p><span lang="zh">把手持器的疼痛反馈与动作记录放在一起，供康复师复核。要测试误触、断网、重复记录和提醒遗漏。反馈键与急停分开。</span><span lang="en">Pair a handset pain report with the movement log for review. Check accidental taps, network loss, duplicates and missed alerts. The emergency stop stays separate.</span></p><a href="/product/#record" class="text-link"><span lang="zh">切换模拟记录</span><span lang="en">Try a simulated log</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </details>
+ </div></div>
+ <a class="source" href="https://www.eng.uwaterloo.ca/~jzelek/teaching/syde361/TRIZ40.pdf" target="_blank" rel="noopener"><span lang="zh">原则出处</span><span lang="en">Reference</span> · 40 Inventive Principles With Examples <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+</div></section>
+<section class="block" id="tests"><div class="wrap paired">
+ <div><div class="eyebrow"><i></i><span lang="zh">验证路线</span><span lang="en">Verification plan</span></div>
+ <h2><span lang="zh">设计画完了，<br>还要证明什么？</span><span lang="en">What remains to be tested?</span></h2>
+ <p class="lead"><span lang="zh">WebGL 按 Fusion 装配中的轴承中心和零件归属制作，展示了两个方向的机械关系。它没有模拟人体受力、碰撞或治疗效果。</span><span lang="en">The WebGL view uses bearing centres and component groups from the Fusion assembly. It illustrates movement only. It does not simulate tissue loads, collisions or outcomes.</span></p></div>
+ <div class="roadmap">
+  <div><b>01</b><h3><span lang="zh">读数可靠吗？</span><span lang="en">Are readings accurate?</span></h3><p><span lang="zh">用参考仪器同步测量轴角与输出力矩，按方向和负载记录误差、重复性和漂移。</span><span lang="en">Compare angle and output torque with reference instruments across loads and directions. Report error, repeatability and drift.</span></p></div>
+  <div><b>02</b><h3><span lang="zh">出现异常时怎样停？</span><span lang="en">How does it stop?</span></h3><p><span lang="zh">先在台架验证急停、机械限位、断电和故障状态下的响应，再考虑进入人体研究。</span><span lang="en">Test stops, mechanical limits, power loss and fault response on a bench before considering human research.</span></p></div>
+  <div><b>03</b><h3><span lang="zh">能帮助人坚持吗？</span><span lang="en">Does it support follow-through?</span></h3><p><span lang="zh">未来对照研究应预先定义完成度、缺失数据处理和不良事件记录方式，分别评估功能变化和康复师工作量。回步还没有患者验证结果。</span><span lang="en">Future controlled studies should define adherence, missing data and adverse events up front. Assess function and clinician workload separately. There are no patient results yet.</span></p></div>
+ </div>
+</div></section>
+<section class="next"><a href="/team/" class="wrap"><span><span lang="zh">团队故事</span><span lang="en">Our story</span></span><span lang="zh">我们为什么做回步？</span><span lang="en">Why build AnkleFlow?</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot-main">
+   <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+   <nav aria-label="Footer"><a href="/#model3d"><span lang="zh">三维样机</span><span lang="en">3D model</span></a><a href="/product/#app"><span lang="zh">康复师端</span><span lang="en">Clinicians</span></a><a href="/product/#spec"><span lang="zh">产品规格</span><span lang="en">Specs</span></a><a href="/problem/#sources"><span lang="zh">研究来源</span><span lang="en">Studies</span></a><a href="/#faq"><span lang="zh">常见问题</span><span lang="en">FAQ</span></a><a href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span></a></nav>
+   <a href="#top" class="to-top" aria-label="回到顶部 / Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="foot-note"><span>© 2026 AnkleFlow</span> <span lang="zh">研发预览 · 回步为中文工作名 · 本站不提供医疗建议</span><span lang="en">Prototype preview · 回步 is a working name · No medical advice</span></div>
+ </div>
+</footer>
+
+<dialog id="partner" aria-labelledby="partner-title">
+ <button class="close" aria-label="关闭 / Close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+ <h2 id="partner-title"><span lang="zh">合作咨询</span><span lang="en">Partnerships</span></h2>
+ <p><span lang="zh">仅在本地生成留言，请复制后发给项目联系人。不会自动发送，请勿填写病历或伤情。</span><span lang="en">Create a local draft to copy and share with your project contact. Nothing is sent automatically. Omit health information.</span></p>
+<form id="pform" class="form" novalidate>
+   <div class="f2">
+    <label for="f-name"><span lang="zh">称呼</span><span lang="en">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
+    <label for="f-org"><span lang="zh">机构 / 单位</span><span lang="en">Organisation</span><input id="f-org" name="org" autocomplete="organization"></label>
+   </div>
+   <label for="f-role"><span lang="zh">你是</span><span lang="en">I am</span>
+    <select id="f-role" name="role" required>
+     <option value="clinician">康复师 / 医生 · Clinician</option>
+     <option value="clinic">机构 / 工作室 · Clinic</option>
+     <option value="research">研究合作 · Research</option>
+     <option value="investor">投资 / 产业 · Investor or industry</option>
+     <option value="user">伤后用户或家属 · Patient or family</option>
+    </select></label>
+   <label for="f-contact"><span lang="zh">联系方式（电话、微信或邮箱）</span><span lang="en">Contact (phone, WeChat or email)</span><input id="f-contact" name="contact" required></label>
+   <label for="f-msg"><span lang="zh">想了解或想合作的内容</span><span lang="en">What you’d like to discuss</span><textarea id="f-msg" name="msg" rows="4"></textarea></label>
+   <label class="chk" for="f-ok"><input type="checkbox" id="f-ok" name="ok" required><span><span lang="zh">同意项目组用以上信息联系我</span><span lang="en">The team may contact me using these details</span></span></label>
+   <button class="btn primary" type="submit" id="f-send"><span lang="zh">生成留言</span><span lang="en">Create message</span></button>
+   <div id="f-out" class="fout" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<section class="block product" id="product">
+ <div class="wrap">
+  <div class="section-intro">
+   <div>
+    <div class="eyebrow"><i></i><span lang="zh">产品设计</span><span lang="en">Device design</span></div>
+    <h2><span lang="zh">围绕踝心，换个姿势练。</span><span lang="en">Three positions. One ankle centre.</span></h2>
+   </div>
+   <a href="/#model3d" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> <span lang="zh">查看 3D 样机</span><span lang="en">Explore in 3D</span></a>
+  </div>
+  <div class="product-layout">
+   <div class="visual">
+    <div class="plate" id="anat"><img src="/img/lat.png" alt="AnkleFlow v7" width="440" height="300"></div>
+    <div id="roll" hidden>
+     <svg id="rollsvg" viewBox="0 0 640 360" aria-hidden="true"></svg>
+     <div class="slider"><label for="rollr"><span lang="zh">小腿倾角</span><span lang="en">Calf angle</span> <b id="rolla">30°</b></label>
+      <input id="rollr" type="range" min="0" max="55" step="1" value="30">
+      <button id="rollplay" aria-pressed="false"><span><span lang="zh">自动演示</span><span lang="en">Play</span></span><span><span lang="zh">暂停</span><span lang="en">Pause</span></span></button>
+     </div>
+    </div>
+    <div id="detail-image" hidden><img src="/img/cu_rocker.png" alt="AnkleFlow" width="640" height="602" loading="lazy"></div>
+    <div class="plate-caption"><span id="plate-label"><span lang="zh">点击标记查看部件</span><span lang="en">Select a marker</span></span><span><span lang="zh">概念设计</span><span lang="en">Concept</span> / V7</span></div>
+   </div>
+   <div class="explore">
+    <div class="selector" role="group" aria-label="产品设计 / Device design">
+     <button data-panel="design" aria-pressed="true"><span lang="zh">结构</span><span lang="en">Anatomy</span></button>
+     <button data-panel="postures" aria-pressed="false"><span lang="zh">姿态</span><span lang="en">Posture</span></button>
+     <button data-panel="safety" aria-pressed="false"><span lang="zh">安全</span><span lang="en">Safety</span></button>
+    </div>
+    <div class="panel" id="design">
+     <h3><span lang="zh">两个转轴，四个方向</span><span lang="en">Two axes, four directions</span></h3>
+     <p><span lang="zh">一个轴负责脚尖向上和向下，另一个轴带动足底向内和向外。选择部件，了解它的作用。</span><span lang="en">One axis moves the foot up and down. The other tilts the sole in and out. Select a component to see what it does.</span></p>
+     <div id="plist"></div>
+     <div class="pin-info" aria-live="polite" id="pin-info"></div>
+    </div>
+    <div class="panel" id="postures" hidden>
+     <h3><span lang="zh">三面滚壳，三种支撑</span><span lang="en">Three faces on one rocker</span></h3>
+     <p><span lang="zh">从卧床到坐姿，滚壳依靠三个面支撑。踝心到每个支撑面的设计距离均为 179 mm。拖动滑块查看过渡。</span><span lang="en">Three contact faces support the rocker. Each is designed to sit 179 mm from the ankle centre. Drag the slider to see the transition.</span></p>
+     <div id="roll-seg">
+      <button data-a="0"><img src="/img/side_bed.png" loading="lazy" alt="">0° <span lang="zh">卧床</span><span lang="en">Bed</span></button>
+      <button data-a="30" aria-pressed="true"><img src="/img/side_recline.png" loading="lazy" alt="">30° <span lang="zh">半躺</span><span lang="en">Recline</span></button>
+      <button data-a="55"><img src="/img/side_chair.png" loading="lazy" alt="">55° <span lang="zh">坐姿</span><span lang="en">Chair</span></button>
+     </div>
+    </div>
+    <div class="panel" id="safety" hidden>
+     <h3><span lang="zh">主动控制与机械保护</span><span lang="en">Controls and physical limits</span></h3>
+     <p><span lang="zh">以下保护措施仍处于设计阶段，需经过台架和故障测试。</span><span lang="en">Proposed safeguards still require bench and fault testing.</span></p>
+     <div class="gallery">
+      <button data-photo="rocker" aria-pressed="true"><span lang="zh">机械限位</span><span lang="en">Mechanical limits</span></button>
+      <button data-photo="strap" aria-pressed="false"><span lang="zh">急停</span><span lang="en">Stop</span></button>
+      <button data-photo="clock" aria-pressed="false"><span lang="zh">布线</span><span lang="en">Cabling</span></button>
+      <button data-photo="guard" aria-pressed="false"><span lang="zh">底护板</span><span lang="en">Guard</span></button>
+     </div>
+     <div id="gallery-info" class="pin-info" aria-live="polite"></div>
+    </div>
+   </div>
+  </div>
+  <details id="spec" class="fold">
+   <summary><span lang="zh">查看样机规格与验证状态</span><span lang="en">Prototype specifications and validation</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <p><span lang="zh">v7.2 三维模型含 41 个打印件，未展示电机、电路板等外购件。下表来自项目设计说明，各项性能尚未完成实测。</span><span lang="en">The v7.2 model shows 41 printed parts. Purchased components such as motors and circuit boards are omitted. Specifications come from the design brief and await testing.</span></p>
+   <dl id="spec-list"></dl>
+   <p><span lang="zh">设计中的保护措施还包括训练参数锁定、双轴联动限制、力矩突增检测、机械限矩和断电停机。</span><span lang="en">The design also includes plan limits, combined axis limits, torque spike detection, a mechanical torque limiter and a controlled stop on power loss.</span></p>
+  </details>
+ </div>
+</section>

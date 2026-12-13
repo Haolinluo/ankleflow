@@ -19,13 +19,14 @@
   };
   const VS = `#version 300 es
 layout(location=0) in vec3 a;
-uniform mat4 vp;
+uniform mat4 vp, joint;
 uniform vec3 lo, extent, offset;
 uniform vec2 cs;
 out vec3 w, m;
 void main(){
   m = lo + a*extent;
-  w = vec3(m.z*cs.x-m.x*cs.y, m.x*cs.x+m.z*cs.y+${R}., m.y) + offset;
+  vec3 v = (joint*vec4(m,1.)).xyz;
+  w = vec3(v.z*cs.x-v.x*cs.y, v.x*cs.x+v.z*cs.y+${R}., v.y) + offset;
   gl_Position = vp * vec4(w,1.);
 }`;
   // One orthographic pass records object height and the footprint on the table.
@@ -165,6 +166,34 @@ void main(){
   const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
   const mul = (a, b) => { const r = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return r; };
 
+  // Bearing axes in the v7.2 assembly (mm): PF along Y through (0,0,230),
+  // INV along X through (0,0,185). The footplate inherits the cradle's pose.
+  const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+  const cradle = new Set([19,20,21,22,28,29]);
+  const footplate = new Set([30,32,33,34,40,41,42,43]);
+  const radians = Math.PI/180;
+  function joints(pf,inv) {
+    const c=Math.cos(pf*radians), s=Math.sin(pf*radians);
+    const u=Math.cos(inv*radians), v=Math.sin(inv*radians);
+    const y=-ANK[1], z=185-ANK[2];
+    const parent=[c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1];
+    const child=[1,0,0,0, 0,u,v,0, 0,-v,u,0, 0,y*(1-u)+z*v,z*(1-u)-y*v,1];
+    return [identity,parent,mul(parent,child)];
+  }
+  function transform(matrix,[x,y,z]) {
+    return [0,1,2].map(i=>matrix[i]*x+matrix[i+4]*y+matrix[i+8]*z+matrix[i+12]);
+  }
+  function motionBounds(model,limits) {
+    // Frame all illustrated poses together so the stationary chassis stays still.
+    const poses=[joints(0,0),joints(-limits.pf,0),joints(limits.pf,0),joints(0,-limits.inv),joints(0,limits.inv)];
+    const points=[];
+    for(const p of model.parts) {
+      if(!p.group) points.push(...p.points);
+      else for(const pose of poses) for(const pt of p.points) points.push(transform(pose[p.group],pt));
+    }
+    return {parts:[{points,delta:[0,0,0]}]};
+  }
+
     const calf = (() => { const N = 40, v = [], ix = [], z0 = 245, z1 = 600, cx = 8, cy = -44;
       for (let j = 0; j <= 1; j++) for (let i = 0; i < N; i++) { const a = i / N * 2 * Math.PI, r = j ? 60 : 47; v.push(cx + r * Math.cos(a), cy + r * Math.sin(a), j ? z1 : z0); }
       for (let i = 0; i < N; i++) { const a = i, b = (i + 1) % N; ix.push(a, b, N + a, b, N + b, N + a); }
@@ -184,6 +213,7 @@ void main(){
       // including separated components, without reading GPU pixels or clipping the foot.
       for (const p of parts) {
         p.id = Number(p.name.slice(1,3)) || 0;
+        p.group = footplate.has(p.id) ? 2 : (cradle.has(p.id) || p.name.startsWith('T_INV')) ? 1 : 0;
         p.delta = spread[p.id] || (/^T_防滑/.test(p.name) ? spread[1] : spread[20]);
         const extrema = new Set();
         for(let x=-1;x<=1;x++) for(let y=-1;y<=1;y++) for(let z=-1;z<=1;z++){
@@ -245,10 +275,13 @@ void main(){
     gl.clearColor(0,0,0,0);
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const hero=!!opt.hero, showCalf=opt.calf!==false;
+    const mechanism=opt.mechanism;
+    let envelope, pose=[identity,identity,identity], active=0, pf=0, inv=0;
+    const movingColors={alu:[.045,.48,.46,.68],cup:[.008,.27,.255,.48],other:[.004,.16,.17,.47]};
     const yaw0=opt.yaw ?? -.62,pitch0=opt.pitch ?? .32;
     let model,vbo,ibo,cvb,cib;
     let yaw=yaw0,pitch=pitch0,phi=opt.angle ?? 30,goal=phi,explode=0,split=0;
-    let intro=hero && !motion.matches ? 1 : 0,scroll=0,drift=0,spinning=!hero;
+    let intro=hero && !motion.matches ? 1 : 0,scroll=0,drift=0,spinning=!hero&&!mechanism;
     let stamp=0,raf=0,drag=null,visible=true,alive=true,ready=false,lastShadow;
     const shot = [1/512,0,0,0, -.32/512,.45/512,0,0, 0,1/512,0,0, 0,0,0,1];
     function objects(program,vp,c,s) {
@@ -256,17 +289,22 @@ void main(){
       gl.useProgram(p);
       gl.uniformMatrix4fv(u.vp,false,vp); gl.uniform2f(u.cs,c,s);
       gl.uniform3fv(u.lo,model.origin); gl.uniform3fv(u.extent,model.extent);
+      gl.uniformMatrix4fv(u.joint,false,identity);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo); gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
       for(const part of model.parts){
         const d=part.delta;
+        if(mechanism) gl.uniformMatrix4fv(u.joint,false,pose[part.group]);
         gl.uniform3f(u.offset,d[0]*explode,d[1]*explode,d[2]*explode);
         gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,part.v0*6);
         if(program===surface) {
-          gl.uniform4fv(u.col,MATS[part.mat]); gl.uniform1i(u.part,part.id);
+          const lit=active && part.group>=active;
+          gl.uniform4fv(u.col,lit ? movingColors[part.mat] || movingColors.other : MATS[part.mat]);
+          gl.uniform1i(u.part,part.id);
         }
         gl.drawElements(gl.TRIANGLES,part.in,gl.UNSIGNED_SHORT,part.i0*2);
       }
       if(!showCalf) return;
+      gl.uniformMatrix4fv(u.joint,false,identity);
       gl.uniform3f(u.offset,0,0,0);gl.uniform3f(u.lo,0,44,-230);gl.uniform3f(u.extent,1,1,1);
       if(program===surface) {gl.uniform4fv(u.col,MATS.calf);gl.uniform1i(u.part,-1);}
       gl.bindBuffer(gl.ARRAY_BUFFER,cvb);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
@@ -298,15 +336,15 @@ void main(){
       const angle=phi*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
       const dist=1200+700*explode;
       const eye=[dist*Math.cos(p)*Math.sin(y),R+dist*Math.sin(p),dist*Math.cos(p)*Math.cos(y)];
-      const vp=frame(model,look(eye,[0,R,0]),W/H,dist,c,s,explode,showCalf);
-      if(!lastShadow || phi!==lastShadow.phi || explode!==lastShadow.explode) {
+      const vp=frame(envelope||model,look(eye,[0,R,0]),W/H,dist,c,s,explode,showCalf);
+      if(!lastShadow || phi!==lastShadow.phi || explode!==lastShadow.explode || pose!==lastShadow.pose) {
         gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,512,512);
         gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.blendEquation(gl.MAX);
         objects(shadow,shot,c,s);
         gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
         gl.generateMipmap(gl.TEXTURE_2D);
-        lastShadow={phi,explode};
+        lastShadow={phi,explode,pose};
       }
       gl.viewport(0,0,W,H); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);gl.useProgram(ground.p);
@@ -315,6 +353,13 @@ void main(){
       gl.enable(gl.DEPTH_TEST);gl.useProgram(surface.p);
       gl.uniform3fv(surface.u.eye,eye);
       objects(surface,vp,c,s);
+      // SVG annotations use the exact camera and active joint matrices.
+      if(mechanism?.overlay) mechanism.overlay(w,h,(point,group=0)=>{
+        const [a,b,d]=transform(pose[group],sub(point,ANK));
+        const x=d*c-a*s, y=a*c+d*s+R;
+        const clip=i=>vp[i]*x+vp[i+4]*y+vp[i+8]*b+vp[i+12];
+        return [(1+clip(0)/clip(3))*w/2,(1-clip(1)/clip(3))*h/2];
+      });
       if(!ready) {ready=true;opt.onLoad?.();}
       if(spin||intro>0||phi!==goal||explode!==split||drift!==(motion.matches?0:scroll))kick();
     }
@@ -333,7 +378,7 @@ void main(){
       spinning=false;
       opt.onManual?.();
       yaw+=dx;
-      pitch=Math.max(.045,Math.min(1.1,pitch+dy));
+      pitch=Math.max(.045,Math.min(mechanism?1.48:1.1,pitch+dy));
       kick();
     };
     listen(cv,'pointerdown',e=>{
@@ -366,16 +411,24 @@ void main(){
     load(opt.src+'.json').then(m=>{
       if(!alive)return;
       model=m;
+      if(mechanism) envelope=motionBounds(model,mechanism);
       vbo=buffer(gl.ARRAY_BUFFER,m.verts);ibo=buffer(gl.ELEMENT_ARRAY_BUFFER,m.idx);
       if(showCalf){cvb=buffer(gl.ARRAY_BUFFER,calf.v);cib=buffer(gl.ELEMENT_ARRAY_BUFFER,calf.i);}
       gl.enableVertexAttribArray(0);kick();
     }).catch(fail);
     return {
       setAngle(deg){goal=Number(deg);kick();},
+      setJoints(parent,child,group){
+        if(!mechanism)return;
+        if(parent!==pf || child!==inv) pose=joints(parent,child);
+        pf=parent;inv=child;active=group;kick();
+      },
+      getView(){return [yaw,pitch];},
+      setView(azimuth,elevation){yaw=azimuth;pitch=elevation;kick();},
       setExplode(value){split=Math.max(0,Math.min(1,value));kick();},
       setSpin(value){spinning=value;kick();},
       setScroll(value){scroll=Math.max(0,Math.min(1,value));kick();},
-      reset(){yaw=yaw0;pitch=pitch0;intro=0;spinning=!hero;split=0;goal=opt.angle??30;kick();},
+      reset(){yaw=yaw0;pitch=pitch0;intro=0;spinning=!hero&&!mechanism;split=0;goal=opt.angle??30;kick();},
       destroy
     };
   }

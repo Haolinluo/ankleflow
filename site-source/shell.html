@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/img/ankleflow.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="stylesheet" href="/site.css">
+<script>try{if(localStorage.getItem('rs-lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<link rel="stylesheet" href="/pages.css">
+{{extras}}
+<script defer src="/site.js"></script>
+</head>
+<body id="top" data-page="{{page}}" data-en-title="{{english}}">
+<a class="skip" href="#main">[[跳到内容|Skip to content]]</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0A8.4 8.4 0 1 1 5 17"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 28 24"><path d="M9 17c-5-.8-7.6-2.4-7.6-5 0-3.1 5.5-5.4 12.6-5.4S26.6 8.9 26.6 12c0 2.6-3.4 4.5-9.5 5.2m3-3.7-4.2 3.8 4.1 3.2"/><circle cx="14" cy="11.7" r="1.3" fill="currentColor"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap head">
+  <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+  <nav id="nav" aria-label="主导航 / Main">{{nav}}</nav>
+  <div class="actions">
+   <button id="lang" aria-label="Switch language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
+   <a class="btn compact" href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+   <button aria-expanded="false" aria-controls="nav" id="menu" aria-label="菜单 / Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot-main">
+   <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+   <nav aria-label="Footer"><a href="/#model3d">[[三维样机|3D model]]</a><a href="/product/#app">[[康复师端|Clinicians]]</a><a href="/product/#spec">[[产品规格|Specs]]</a><a href="/problem/#sources">[[研究来源|Studies]]</a><a href="/#faq">[[常见问题|FAQ]]</a><a href="#partner">[[合作咨询|Partner]]</a></nav>
+   <a href="#top" class="to-top" aria-label="回到顶部 / Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="foot-note"><span>© 2026 AnkleFlow</span> <span lang="zh">研发预览 · 回步为中文工作名 · 本站不提供医疗建议</span><span lang="en">Prototype preview · 回步 is a working name · No medical advice</span></div>
+ </div>
+</footer>
+{{studio}}
+<dialog id="partner" aria-labelledby="partner-title">
+ <button class="close" aria-label="关闭 / Close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+ <h2 id="partner-title"><span lang="zh">合作咨询</span><span lang="en">Partnerships</span></h2>
+ <p><span lang="zh">仅在本地生成留言，请复制后发给项目联系人。不会自动发送，请勿填写病历或伤情。</span><span lang="en">Create a local draft to copy and share with your project contact. Nothing is sent automatically. Omit health information.</span></p>
+<form id="pform" class="form" novalidate>
+   <div class="f2">
+    <label for="f-name"><span lang="zh">称呼</span><span lang="en">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
+    <label for="f-org"><span lang="zh">机构 / 单位</span><span lang="en">Organisation</span><input id="f-org" name="org" autocomplete="organization"></label>
+   </div>
+   <label for="f-role"><span lang="zh">你是</span><span lang="en">I am</span>
+    <select id="f-role" name="role" required>
+     <option value="clinician">康复师 / 医生 · Clinician</option>
+     <option value="clinic">机构 / 工作室 · Clinic</option>
+     <option value="research">研究合作 · Research</option>
+     <option value="investor">投资 / 产业 · Investor or industry</option>
+     <option value="user">伤后用户或家属 · Patient or family</option>
+    </select></label>
+   <label for="f-contact"><span lang="zh">联系方式（电话、微信或邮箱）</span><span lang="en">Contact (phone, WeChat or email)</span><input id="f-contact" name="contact" required></label>
+   <label for="f-msg"><span lang="zh">想了解或想合作的内容</span><span lang="en">What you’d like to discuss</span><textarea id="f-msg" name="msg" rows="4"></textarea></label>
+   <label class="chk" for="f-ok"><input type="checkbox" id="f-ok" name="ok" required><span><span lang="zh">同意项目组用以上信息联系我</span><span lang="en">The team may contact me using these details</span></span></label>
+   <button class="btn primary" type="submit" id="f-send"><span lang="zh">生成留言</span><span lang="en">Create message</span></button>
+   <div id="f-out" class="fout" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+</body>
+</html>

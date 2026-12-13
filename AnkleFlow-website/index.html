@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>回步 AnkleFlow · 居家踝关节康复训练器</title>
-<meta name="description" content="回步 AnkleFlow 居家踝关节康复训练器。探索 v7.2 打印样机、训练记录与康复师端演示。产品正在研发，尚无患者验证数据。">
+<title>居家踝关节康复训练器 · 回步 AnkleFlow</title>
+<meta name="description" content="回步正在研发居家踝关节训练器。了解双轴样机、居家康复研究和康复师端演示。">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" sizes="180x180" href="img/ankleflow-180.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="img/ankleflow.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="img/ankleflow-180.png">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/png" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/img/ankleflow.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/ankleflow-180.png">
+<link rel="stylesheet" href="/site.css">
 <script>try{if(localStorage.getItem('rs-lang')==='en')document.documentElement.lang='en'}catch{}</script>
-<script defer src="model/viewer.js"></script>
-<script defer src="model/hero.js"></script>
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="/pages.css">
+<script defer src="/model/viewer.js"></script>
+<script defer src="/model/hero.js"></script>
+<script defer src="/site.js"></script>
 </head>
-<body>
+<body id="top" data-page="home" data-en-title="Home ankle rehabilitation · AnkleFlow">
+<a class="skip" href="#main"><span lang="zh">跳到内容</span><span lang="en">Skip to content</span></a>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -32,14 +34,13 @@
 </svg>
 <header class="top">
  <div class="wrap head">
-  <a class="brand" href="#home"><img src="img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
-  <nav id="nav" aria-label="Main">
-   <a href="#home" aria-current="location"><span lang="zh">首页</span><span lang="en">Home</span></a>
-   <a href="#why"><span lang="zh">研究数据</span><span lang="en">Research</span></a>
-   <a href="#product"><span lang="zh">产品设计</span><span lang="en">Product</span></a>
-   <a href="#app"><span lang="zh">康复师端</span><span lang="en">Clinicians</span></a>
-   <a href="#about"><span lang="zh">关于回步</span><span lang="en">About</span></a>
-  </nav>
+  <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+  <nav id="nav" aria-label="主导航 / Main"><a href="/" aria-current="page"><span lang="zh">首页</span><span lang="en">Home</span></a>
+   <a href="/problem/"><span lang="zh">康复难题</span><span lang="en">The challenge</span></a>
+   <a href="/product/"><span lang="zh">产品</span><span lang="en">Product</span></a>
+   <a href="/science/"><span lang="zh">科学原理</span><span lang="en">Science</span></a>
+   <a href="/team/"><span lang="zh">团队</span><span lang="en">Team</span></a>
+   <a href="/brand/"><span lang="zh">品牌</span><span lang="en">Brand</span></a></nav>
   <div class="actions">
    <button id="lang" aria-label="Switch language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
    <a class="btn compact" href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
@@ -47,16 +48,16 @@
   </div>
  </div>
 </header>
-<main>
+<main id="main">
 <section class="hero" id="home">
  <div class="wrap hero-layout">
   <div class="intro">
    <div class="eyebrow"><i></i><span lang="zh">居家踝关节康复训练器</span><span lang="en">Home ankle rehabilitation</span></div>
-   <h1><span lang="zh">每一次发力，<br>都<em>看得见。</em></span><span lang="en">Every effort,<br><em>made visible.</em></span></h1>
-   <p><span lang="zh">回步把康复师的训练计划带回家。设计目标是记录脚踝活动角度和力矩，供康复师调整训练阻力。</span><span lang="en">AnkleFlow brings a clinician’s plan home. It’s designed to track ankle motion and torque so clinicians can adjust resistance.</span></p>
+   <h1><span lang="zh">每一步，<br><em>都为再上场。</em></span><span lang="en">Every step<br><em>back to play.</em></span></h1>
+   <p><span lang="zh">回步是一款研发中的居家踝关节训练器。我们希望患者在家能照着计划练，遇到困难也能说得清，让康复师据此调整下一次训练。</span><span lang="en">We’re building a home ankle trainer that helps people follow a plan and lets clinicians see where a session went well or came to a stop.</span></p>
    <div class="cta-row">
-    <a href="#product" class="btn primary"><span lang="zh">探索产品</span><span lang="en">Explore device</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <a href="#app" class="demo-link"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span lang="zh">体验康复师端</span><span lang="en">Try the app</span></a>
+    <a href="/product/" class="btn primary"><span lang="zh">看它怎么动</span><span lang="en">See it move</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="/problem/" class="demo-link"><span lang="zh">为什么难坚持？</span><span lang="en">Why is it hard?</span></a>
    </div>
   </div>
   <div class="instrument" id="model3d">
@@ -70,7 +71,7 @@
      </svg>
     </div>
     <div id="hero3d">
-     <img src="img/side_recline.png" alt="AnkleFlow v7 CAD" width="520" height="360">
+     <img src="/img/side_recline.png" alt="AnkleFlow v7 CAD" width="520" height="360">
      <canvas id="heroCanvas" tabindex="0" role="img" aria-label="回步三维样机，拖动或按方向键旋转"></canvas>
     </div>
     <div class="stage-tools">
@@ -89,144 +90,24 @@
   <div class="prototype"><span class="live"></span> <span lang="zh">研发样机</span><span lang="en">Prototype</span> <b>V7.2</b> <i></i> <span lang="zh">尚无患者验证数据</span><span lang="en">Pending clinical validation</span></div>
  </div>
 </section>
-<section class="study" id="why">
- <div class="wrap">
-  <div class="metrics">
-   <div class="metric-head">
-    <div class="micro"><span lang="zh">肌骨损伤调查 · 284 人</span><span lang="en">REHAB SURVEY · N = 284</span></div>
-    <h2><span lang="zh">从重视到练完，<br>还有多远？</span><span lang="en">How many finish<br>their plan?</span></h2>
-   </div>
-   <div class="stat"><strong>89.4<small>%</small></strong><b><span lang="zh">认为运动康复重要</span><span lang="en">Considered rehab important</span></b><span>254 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
-   <div class="stat"><strong>22.9<small>%</small></strong><b><span lang="zh">去过康复科</span><span lang="en">Visited a rehab department</span></b><span>65 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
-   <div class="stat"><strong>6.0<small>%</small></strong><b><span lang="zh">自报完成训练计划</span><span lang="en">Reported finishing the plan</span></b><span>17 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
-  </div>
-  <div class="notes">
-   <p><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg> <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12949806/" target="_blank" rel="noopener">Yang et al., 2026 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a> <span lang="zh">中国急性肌骨损伤线上问卷，包含多种伤情。数据均以全部受访者为分母，与回步疗效无关。</span><span lang="en">Chinese online survey of acute musculoskeletal injuries. All respondents form the denominator. These are not AnkleFlow outcomes.</span></span></p>
-   <button class="text-link" id="moreStudy" aria-expanded="false" aria-controls="science"><span lang="zh">查看研究细节</span><span lang="en">Study details</span> <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-  </div>
-  <div id="science" hidden>
-   <article>
-    <h3><span lang="zh">同一份问卷，四个问题</span><span lang="en">Four questions, one survey</span></h3>
-    <p><span lang="zh">284 人中有 191 人来自北京。问卷为横断面自报，样本不限于踝伤。选择下方指标，每个点代表一人，各项独立统计。</span><span lang="en">191 of 284 respondents lived in Beijing. This cross-sectional survey included injuries beyond the ankle. Select a measure. Each dot represents one respondent, counted independently for each measure.</span></p>
-    <div id="dot-picks">
-     <button data-count="254" aria-pressed="false"><span lang="zh">认同重要性</span><span lang="en">Valued rehab</span></button>
-     <button data-count="65" aria-pressed="false"><span lang="zh">到康复科</span><span lang="en">Sought rehab</span></button>
-     <button data-count="37" aria-pressed="false"><span lang="zh">获得指导</span><span lang="en">Got guidance</span></button>
-     <button data-count="17" aria-pressed="true"><span lang="zh">完成计划</span><span lang="en">Finished plan</span></button>
-    </div>
-    <div id="dots" aria-hidden="true"></div>
-    <output id="dot-count">17 / 284 · 6.0%</output>
-    <p class="rounding"><span lang="zh">按原文人数重算，254 ÷ 284 ≈ 89.4%，论文标为 89.5%。17 人占全体的 6.0%，不能据此推断已获处方者的完成率。</span><span lang="en">254 of 284 rounds to 89.4%. The paper reports 89.5%. The 6.0% figure uses the full sample, not just those prescribed a plan.</span></p>
-    <a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12949806/" target="_blank" rel="noopener">Yang et al. · Int J Gen Med, 2026 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-   </article>
-   <article>
-    <h3><span lang="zh">跟腱断裂术后，多久能重返运动？</span><span lang="en">When do people return to sport?</span></h3>
-    <p><span lang="zh">一篇系统综述纳入 9 项研究，覆盖 748 名急性跟腱断裂手术修复患者。研究中有 579 人重返运动。</span><span lang="en">A review of nine studies covered 748 patients after surgical repair of an acute Achilles rupture. Of these, 579 returned to sport.</span></p>
-    <div class="outcomes"><div><strong>8.1<small> <span lang="zh">个月</span><span lang="en">mo</span></small></strong><span lang="zh">重返运动的加权平均时间</span><span lang="en">Weighted mean time to return</span></div><div><strong>77.4<small>%</small></strong><span lang="zh">重返运动的比例</span><span lang="en">Returned to sport</span></div></div>
-    <p><span lang="zh">重返运动不等于恢复伤前水平。综述未研究回步，这些结果也不能用来确定个人康复时间。</span><span lang="en">Returning to sport does not imply a return to previous performance. These studies did not evaluate AnkleFlow or predict individual recovery times.</span></p>
-    <a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12560252/" target="_blank" rel="noopener">Cofano et al. · 2025 · <span lang="zh">表 3</span><span lang="en">Table 3</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-   </article>
-  </div>
+<section class="study"><div class="wrap">
+ <div class="metrics">
+  <div class="metric-head"><div class="micro"><span lang="zh">荷兰踝扭伤试验 · 训练组</span><span lang="en">ANKLE SPRAIN TRIAL · NETHERLANDS</span></div><h2><span lang="zh">回家以后，<br>还有多少人跟得上？</span><span lang="en">How many kept up at home?</span></h2></div>
+  <div class="stat"><strong>8<small> <span lang="zh">周</span><span lang="en">wk</span></small></strong><b><span lang="zh">无监督居家计划</span><span lang="en">Unsupervised programme</span></b><span><span lang="zh">训练组 82 人</span><span lang="en">82 in the intervention group</span></span></div>
+  <div class="stat"><strong>24.4<small>%</small></strong><b><span lang="zh">完成至少 75%</span><span lang="en">Completed at least 75%</span></b><span>20 / 82</span></div>
+  <div class="stat"><strong>6.1<small>%</small></strong><b><span lang="zh">全部完成</span><span lang="en">Completed every exercise</span></b><span>5 / 82</span></div>
  </div>
-</section>
-<section class="block product" id="product">
- <div class="wrap">
-  <div class="section-intro">
-   <div>
-    <div class="eyebrow"><i></i><span lang="zh">产品设计</span><span lang="en">Device design</span></div>
-    <h2><span lang="zh">围绕踝心，换个姿势练。</span><span lang="en">Three positions. One ankle centre.</span></h2>
-   </div>
-   <a href="#model3d" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> <span lang="zh">查看 3D 样机</span><span lang="en">Explore in 3D</span></a>
-  </div>
-  <div class="product-layout">
-   <div class="visual">
-    <div class="plate" id="anat"><img src="img/lat.png" alt="AnkleFlow v7" width="440" height="300"></div>
-    <div id="roll" hidden>
-     <svg id="rollsvg" viewBox="0 0 640 360" aria-hidden="true"></svg>
-     <div class="slider"><label for="rollr"><span lang="zh">小腿倾角</span><span lang="en">Calf angle</span> <b id="rolla">30°</b></label>
-      <input id="rollr" type="range" min="0" max="55" step="1" value="30">
-      <button id="rollplay" aria-pressed="false"><span><span lang="zh">自动演示</span><span lang="en">Play</span></span><span><span lang="zh">暂停</span><span lang="en">Pause</span></span></button>
-     </div>
-    </div>
-    <div id="detail-image" hidden><img src="img/cu_rocker.png" alt="AnkleFlow" width="640" height="602" loading="lazy"></div>
-    <div class="plate-caption"><span id="plate-label"><span lang="zh">点击标记查看部件</span><span lang="en">Select a marker</span></span><span><span lang="zh">概念设计</span><span lang="en">Concept</span> / V7</span></div>
-   </div>
-   <div class="explore">
-    <div class="selector" role="group" aria-label="产品设计 / Device design">
-     <button data-panel="design" aria-pressed="true"><span lang="zh">结构</span><span lang="en">Anatomy</span></button>
-     <button data-panel="postures" aria-pressed="false"><span lang="zh">姿态</span><span lang="en">Posture</span></button>
-     <button data-panel="safety" aria-pressed="false"><span lang="zh">安全</span><span lang="en">Safety</span></button>
-    </div>
-    <div class="panel" id="design">
-     <h3><span lang="zh">两个转轴，四个方向</span><span lang="en">Two axes, four directions</span></h3>
-     <p><span lang="zh">一个轴负责脚尖向上和向下，另一个轴带动足底向内和向外。选择部件，了解它的作用。</span><span lang="en">One axis moves the foot up and down. The other tilts the sole in and out. Select a component to see what it does.</span></p>
-     <div id="plist"></div>
-     <div class="pin-info" aria-live="polite" id="pin-info"></div>
-    </div>
-    <div class="panel" id="postures" hidden>
-     <h3><span lang="zh">三面滚壳，三种支撑</span><span lang="en">Three faces on one rocker</span></h3>
-     <p><span lang="zh">从卧床到坐姿，滚壳依靠三个面支撑。踝心到每个支撑面的设计距离均为 179 mm。拖动滑块查看过渡。</span><span lang="en">Three contact faces support the rocker. Each is designed to sit 179 mm from the ankle centre. Drag the slider to see the transition.</span></p>
-     <div id="roll-seg">
-      <button data-a="0"><img src="img/side_bed.png" loading="lazy" alt="">0° <span lang="zh">卧床</span><span lang="en">Bed</span></button>
-      <button data-a="30" aria-pressed="true"><img src="img/side_recline.png" loading="lazy" alt="">30° <span lang="zh">半躺</span><span lang="en">Recline</span></button>
-      <button data-a="55"><img src="img/side_chair.png" loading="lazy" alt="">55° <span lang="zh">坐姿</span><span lang="en">Chair</span></button>
-     </div>
-    </div>
-    <div class="panel" id="safety" hidden>
-     <h3><span lang="zh">主动控制与机械保护</span><span lang="en">Controls and physical limits</span></h3>
-     <p><span lang="zh">以下保护措施仍处于设计阶段，需经过台架和故障测试。</span><span lang="en">Proposed safeguards still require bench and fault testing.</span></p>
-     <div class="gallery">
-      <button data-photo="rocker" aria-pressed="true"><span lang="zh">机械限位</span><span lang="en">Mechanical limits</span></button>
-      <button data-photo="strap" aria-pressed="false"><span lang="zh">急停</span><span lang="en">Stop</span></button>
-      <button data-photo="clock" aria-pressed="false"><span lang="zh">布线</span><span lang="en">Cabling</span></button>
-      <button data-photo="guard" aria-pressed="false"><span lang="zh">底护板</span><span lang="en">Guard</span></button>
-     </div>
-     <div id="gallery-info" class="pin-info" aria-live="polite"></div>
-    </div>
-   </div>
-  </div>
-  <details id="spec" class="fold">
-   <summary><span lang="zh">查看样机规格与验证状态</span><span lang="en">Prototype specifications and validation</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-   <p><span lang="zh">v7.2 三维模型含 41 个打印件，未展示电机、电路板等外购件。下表来自项目设计说明，各项性能尚未完成实测。</span><span lang="en">The v7.2 model shows 41 printed parts. Purchased components such as motors and circuit boards are omitted. Specifications come from the design brief and await testing.</span></p>
-   <dl id="spec-list"></dl>
-   <p><span lang="zh">设计中的保护措施还包括训练参数锁定、双轴联动限制、力矩突增检测、机械限矩和断电停机。</span><span lang="en">The design also includes plan limits, combined axis limits, torque spike detection, a mechanical torque limiter and a controlled stop on power loss.</span></p>
-  </details>
+ <div class="notes"><p><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg> <span><a href="https://doi.org/10.3399/BJGP.2022.0465" target="_blank" rel="noopener">Mailuhu et al., 2024 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a> <span lang="zh">按每周问卷统计，有记录缺失。5 人包含在 20 人内。研究未使用回步。</span><span lang="en">Weekly self-reports were incomplete. The five are included in the twenty. AnkleFlow was not tested.</span></span></p><a href="/problem/" class="text-link"><span lang="zh">读懂这组数字</span><span lang="en">Explore the study</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+<section class="block deep"><div class="wrap overview">
+ <div><div class="eyebrow"><i></i><span lang="zh">从训练到复诊</span><span lang="en">Between appointments</span></div><h2><span lang="zh">今天练到哪一步，<br>下次复诊说得清。</span><span lang="en">Bring the details of today’s session to your next visit.</span></h2></div>
+ <div class="routes">
+  <a href="/product/#motion"><small>01</small><div><h3><span lang="zh">看清两个方向怎么动</span><span lang="en">See both axes in motion</span></h3><p><span lang="zh">拖动三维样机，分清摇篮和脚板的动作。</span><span lang="en">Rotate the prototype and watch which parts move.</span></p></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="/product/#record"><small>02</small><div><h3><span lang="zh">为什么停在第 7 次？</span><span lang="en">Why stop at seven?</span></h3><p><span lang="zh">切换中止原因，对比患者和康复师的记录。</span><span lang="en">Explore one simulated session from both sides.</span></p></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="/science/"><small>03</small><div><h3><span lang="zh">分清能测的和要问的</span><span lang="en">What a sensor can’t tell us</span></h3><p><span lang="zh">角度、力矩和患者感受，各自说明了什么？</span><span lang="en">Explore motion, torque and how a session feels.</span></p></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
  </div>
-</section>
-<section class="block software" id="app">
- <div class="wrap split" id="clinicians">
-  <div>
-   <div class="eyebrow"><i></i><span lang="zh">康复师端</span><span lang="en">Clinician app</span></div>
-   <h2><span lang="zh">在家练得怎么样？<br>打开今天的记录。</span><span lang="en">See what happened<br>at home.</span></h2>
-   <p><span lang="zh">演示使用 11 位虚拟患者的模拟数据。试着打开一条提醒，再查看患者的训练记录。</span><span lang="en">Explore simulated data for 11 fictional patients. Open an alert, then review a patient’s training history.</span></p>
-   <ol class="workflow">
-    <li><span lang="zh">查看疼痛与训练异常提醒</span><span lang="en">Review pain and training alerts</span></li>
-    <li><span lang="zh">对比活动角度、力矩和完成情况</span><span lang="en">Compare motion, torque and completion</span></li>
-    <li><span lang="zh">由康复师确认训练计划的调整</span><span lang="en">Approve plan changes as the clinician</span></li>
-   </ol>
-   <a class="btn inverse" id="open-demo" href="demo/index.html?l=zh#/today?lang=zh" target="_blank" rel="noopener"><span lang="zh">单独打开演示</span><span lang="en">Open full demo</span> <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
-  </div>
-  <div class="demo-area">
-   <div class="phone"><iframe title="康复师端交互演示 / Interactive clinician demo" id="demo"></iframe></div>
-   <button class="restart" id="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> <span lang="zh">重置演示</span><span lang="en">Reset demo</span></button>
-  </div>
- </div>
-</section>
-<section class="block about" id="about">
- <div class="wrap split">
-  <div id="brand">
-   <img src="img/logo.png" loading="lazy" width="120" height="120" alt="AnkleFlow">
-   <h2><span lang="zh">回步，<br>回到自己的步伐。</span><span lang="en">Back to your<br>own stride.</span></h2>
-   <p><span lang="zh">我们关注跟腱断裂修复或踝骨折术后希望重返运动的人。回步正在研发，尚未开展患者验证。</span><span lang="en">We are designing AnkleFlow for people who want to return to sport after surgery for an Achilles rupture or ankle fracture. Clinical validation is pending.</span></p>
-   <a class="btn primary" href="#partner"><span lang="zh">参与合作</span><span lang="en">Work with us</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
-  </div>
-  <div class="roadmap">
-   <div><b><span lang="zh">当前阶段</span><span lang="en">In development</span></b><h3><span lang="zh">打印样机与软件联调</span><span lang="en">Prototype and app integration</span></h3><p><span lang="zh">核对 v7.2 样机的装配与走线，用模拟数据测试康复师端。</span><span lang="en">Checking v7.2 assembly and wiring, and testing clinician workflows with simulated data.</span></p></div>
-   <div><b><span lang="zh">下一步</span><span lang="en">Next</span></b><h3><span lang="zh">台架验证</span><span lang="en">Bench validation</span></h3><p><span lang="zh">计划用假肢模型测试保护装置，并与实验室仪器比对角度和力矩读数。</span><span lang="en">Test safeguards on a simulated limb and compare angle and torque readings with reference instruments.</span></p></div>
-   <div><b><span lang="zh">合作方向</span><span lang="en">Partnerships</span></b><h3><span lang="zh">临床研究与产业合作</span><span lang="en">Research and development partners</span></h3><p><span lang="zh">寻找运动医学、骨科和康复机构共同制定验证方案，探索按疗程租赁的可行性。</span><span lang="en">Seeking sports medicine, orthopaedic and rehabilitation teams to plan studies and assess rental by course of care.</span></p></div>
-  </div>
- </div>
-</section>
+</div></section>
+<section class="story-band court"><div class="wrap"><div class="eyebrow"><i></i><span lang="zh">团队故事</span><span lang="en">Our story</span></div><h2><span lang="zh">我们也是<br>坐过场边的人。</span><span lang="en">We’ve sat on the sidelines, too.</span></h2><a class="btn inverse" href="/team/"><span lang="zh">从球场到回步</span><span lang="en">Meet the team</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><small><span lang="zh">AI 情境配图</span><span lang="en">AI illustration</span></small></section>
 <section class="block faq" id="faq">
  <div class="wrap">
   <h2><span lang="zh">常见问题</span><span lang="en">Questions</span></h2>
@@ -237,13 +118,15 @@
   <details class="fold"><summary><span lang="zh">如何参与合作？</span><span lang="en">How do partnerships work?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">欢迎临床、科研、投资与产业伙伴</span><span lang="en">Clinical, research and industry partners can</span> <a href="#partner"><span lang="zh">生成合作留言</span><span lang="en">draft a message</span></a><span lang="zh">，复制后发给项目联系人。</span><span lang="en"> and share it with their project contact.</span></p></details>
  </div>
 </section>
+
+
 </main>
 <footer>
  <div class="wrap">
   <div class="foot-main">
-   <a class="brand" href="#home"><img src="img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
-   <nav aria-label="Footer"><a href="#model3d"><span lang="zh">三维样机</span><span lang="en">3D model</span></a><a href="#safety"><span lang="zh">安全设计</span><span lang="en">Safety</span></a><a href="#spec"><span lang="zh">产品规格</span><span lang="en">Specs</span></a><a href="#science"><span lang="zh">文献与数据</span><span lang="en">Studies</span></a><a href="#faq"><span lang="zh">常见问题</span><span lang="en">FAQ</span></a><a href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span></a></nav>
-   <a href="#home" class="to-top" aria-label="回到顶部 / Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   <a class="brand" href="/"><img src="/img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+   <nav aria-label="Footer"><a href="/#model3d"><span lang="zh">三维样机</span><span lang="en">3D model</span></a><a href="/product/#app"><span lang="zh">康复师端</span><span lang="en">Clinicians</span></a><a href="/product/#spec"><span lang="zh">产品规格</span><span lang="en">Specs</span></a><a href="/problem/#sources"><span lang="zh">研究来源</span><span lang="en">Studies</span></a><a href="/#faq"><span lang="zh">常见问题</span><span lang="en">FAQ</span></a><a href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span></a></nav>
+   <a href="#top" class="to-top" aria-label="回到顶部 / Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
   <div class="foot-note"><span>© 2026 AnkleFlow</span> <span lang="zh">研发预览 · 回步为中文工作名 · 本站不提供医疗建议</span><span lang="en">Prototype preview · 回步 is a working name · No medical advice</span></div>
  </div>
@@ -264,6 +147,7 @@
   <input type="range" min="0" max="100" step="1" value="0" id="progress">
  </div>
 </dialog>
+
 <dialog id="partner" aria-labelledby="partner-title">
  <button class="close" aria-label="关闭 / Close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
  <h2 id="partner-title"><span lang="zh">合作咨询</span><span lang="en">Partnerships</span></h2>

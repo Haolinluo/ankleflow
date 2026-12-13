@@ -1,0 +1,16 @@
+<dialog id="studio" aria-labelledby="studio-title">
+ <div class="studio-head">
+  <div><h2 id="studio-title">AnkleFlow <b>V7.2</b></h2>
+   <span lang="zh">41 个打印件 · 装配示意</span><span lang="en">41 printed parts · CAD assembly</span>
+  </div>
+  <button class="close" aria-label="退出全屏 / Exit view" autofocus><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+ </div>
+ <div class="studio-settings">
+  <button id="spin" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>
+   <span><span lang="zh">自动旋转</span><span lang="en">Orbit</span></span>
+   <span><span lang="zh">停止旋转</span><span lang="en">Stop</span></span>
+  </button>
+  <label for="progress"><span lang="zh">拆解进度</span><span lang="en">Separation</span></label>
+  <input type="range" min="0" max="100" step="1" value="0" id="progress">
+ </div>
+</dialog>

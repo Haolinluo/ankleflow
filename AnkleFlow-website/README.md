@@ -1,41 +1,31 @@
-# 回步 AnkleFlow 官网（内部立项版）
+# 回步 AnkleFlow 官网
 
-纯静态网站，没有构建步骤，也没有外部依赖（不需要联网）。
-
-## 本地打开
-
-必须通过本地 Web 服务器打开。直接双击 index.html 时，3D 模型和软件 demo 不能加载。
+这个目录可从站点根路径直接发布，无需安装前端依赖。用本地服务器预览，直接打开文件无法加载模型和演示。
 
     cd AnkleFlow-website
     python3 -m http.server 8765 --bind 127.0.0.1
-    # 浏览器打开 http://127.0.0.1:8765/
 
-## 目录
+访问 [首页](http://127.0.0.1:8765/)。中英文共用页面，浏览器保存上次的语言选择。链接到旧版 #why、#app、#science 等位置时，首页会转到新页面。
 
-| 路径 | 内容 |
+| 地址 | 内容 |
 |---|---|
-| index.html | 单页官网，中英文正文、研究来源和旧版分区锚点 |
-| site.css / site.js | 响应式布局、深色模式、问卷点阵、产品热点、姿态演示、康复师端和留言 |
-| model/hero.js | 三维样机的姿态切换、拆解和全屏操作，WebGL 不可用时切换 CAD 图片 |
-| img/ | 渲染图、App 截图 |
-| model/viewer.js | 3D 查看器（原生 WebGL2，无第三方库） |
-| model/v72.json | v7.2 打印样机几何数据（41 个打印件，约 1.6 MB） |
-| demo/ | 康复师端 App 的离线演示版（由 software/web 构建） |
-| tools/stl2bin.cjs | 把 Fusion 导出的 STL 转成 model/v72.json 的脚本（网站运行时不用） |
+| / | 三姿势、拆解和全屏查看、研究摘要、常见问题 |
+| /problem/ | 居家训练痛点、8 周试验与原始文献 |
+| /product/ | 双轴演示、患者和康复师的模拟记录、康复师端、结构和规格 |
+| /science/ | 杠杆与力矩、TRIZ 设计取舍、验证计划 |
+| /team/ | 球迷团队的故事和使命 |
+| /brand/ | 名字、标志、可持续发展方向 |
 
-## 更新方法
+## 维护
 
-- 康复师端 demo：在 software/web 里运行 `npm run build:demo`，然后把输出复制到 demo/。
-- 3D 模型：`node tools/stl2bin.cjs <v72_proto 目录> model`
+- HTML 模板在仓库根目录的 site-source。用双中括号包住中文和英文，以竖线分隔。修改后在仓库根目录运行 `node site-source/build.mjs`，将模板和生成的 HTML 一起提交。Cloudflare 只需部署 AnkleFlow-website。
+- site.js 和 pages.css 管理页面共用交互和布局。product.js 管理结构图、康复师端和姿态示意。demo 目录存放软件演示的静态资源。
+- model/hero.js 管理首页模型。model/motion.js 和 model/viewer.js 负责产品页的两轴运动和投影。两页都读取同一份 v72.json，WebGL 2 不可用时保留 CAD 图和原理说明。
+- v72.json 包含 41 个打印件。在此目录可运行 `node tools/stl2bin.cjs <v72_proto 目录> model` 重新转换导出的 STL。更换版本时应复核零件编号、坐标系、轴承中心和旋转方向。
+- 围绕两条轴线的运动是示意。视图使用 Fusion 装配的轴承中心，把脚板和鞋托归入摇篮的子组。运动幅度用于可视化，未求解碰撞、动态载荷或临床适配。未添加完整 Fusion 工程文件。
 
-## 注意
+## 统计与公开边界
 
-- 页面保留 noindex 标记。知道网址的访客可直接访问。
-- “回步”是中文工作名，中英文名称的商标检索还在进行中。
-- 联系表单目前没有后端。
+[Mailuhu 等，2024](https://doi.org/10.3399/BJGP.2022.0465) 的 Adherence 小节给出训练组 82 人中 20 人完成至少 75% 练习，其中 5 人全部完成。每周自报不完整。其他研究来源和限制见 /problem/#sources。没有用外部研究证明回步疗效。
 
-## 数据核对
-
-- [Yang 等，2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12949806/) 见 Quantitative Results。按 284 名急性肌骨损伤受访者计算，254、65、37、17 人分别占 89.4%、22.9%、13.0%、6.0%。首项原文标为 89.5%。点阵按人数切换，不推断题目间的个体对应关系。
-- [Cofano 等，2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12560252/) 见表 2 和表 3。跟腱断裂手术修复后 579/748 人重返运动，文献报告的加权平均时间为 8.1 个月。两篇研究均未测试回步。
-- 设计值与目标沿用 v7 系列项目资料。v7.2 模型中的 41 个打印件取自 `model/v72.json` 的 parts 数组。拆解动画只用于说明空间关系。
+页面保留 noindex。知道网址的访客可以访问。回步是中文工作名。康复师应用和训练案例使用虚构数据，表单只在本机生成留言草稿。球场插图为 AI 生成的情境配图。

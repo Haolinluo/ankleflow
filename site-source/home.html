@@ -1,0 +1,60 @@
+<section class="hero" id="home">
+ <div class="wrap hero-layout">
+  <div class="intro">
+   <div class="eyebrow"><i></i><span lang="zh">居家踝关节康复训练器</span><span lang="en">Home ankle rehabilitation</span></div>
+   <h1>[[每一步，<br><em>都为再上场。</em>|Every step<br><em>back to play.</em>]]</h1>
+   <p>[[回步是一款研发中的居家踝关节训练器。我们希望患者在家能照着计划练，遇到困难也能说得清，让康复师据此调整下一次训练。|We’re building a home ankle trainer that helps people follow a plan and lets clinicians see where a session went well or came to a stop.]]</p>
+   <div class="cta-row">
+    <a href="/product/" class="btn primary">[[看它怎么动|See it move]] {{arrow}}</a>
+    <a href="/problem/" class="demo-link">[[为什么难坚持？|Why is it hard?]]</a>
+   </div>
+  </div>
+  <div class="instrument" id="model3d">
+   <div class="assembly">
+    <div class="calibration" aria-hidden="true">
+     <svg viewBox="0 0 600 600" class="scale">
+      <circle class="fine" cx="300" cy="300" r="264"/>
+      <circle class="fine dash" cx="300" cy="300" r="229"/>
+      <g id="ticks"></g>
+      <g id="pointer"><path d="M300 29v20"/><circle cx="300" cy="36" r="4"/></g>
+     </svg>
+    </div>
+    <div id="hero3d">
+     <img src="/img/side_recline.png" alt="AnkleFlow v7 CAD" width="520" height="360">
+     <canvas id="heroCanvas" tabindex="0" role="img" aria-label="回步三维样机，拖动或按方向键旋转"></canvas>
+    </div>
+    <div class="stage-tools">
+     <button id="heroExplode" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span class="assembled"><span lang="zh">拆解视图</span><span lang="en">Explode</span></span><span class="separated"><span lang="zh">合拢部件</span><span lang="en">Assemble</span></span></button>
+     <button id="heroReset" type="button" aria-label="重置视角 / Reset view" title="重置视角 / Reset view"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+     <button id="heroExpand" type="button" aria-haspopup="dialog" aria-label="全屏查看 / Full view" title="全屏查看 / Full view"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <div class="drag-note"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> <span lang="zh">拖动旋转</span><span lang="en">Drag to rotate</span></div>
+   </div>
+   <div class="posture" role="group" aria-label="小腿倾角 / Calf inclination">
+    <button data-hero-angle="0" aria-pressed="false"><b>0°</b> <span lang="zh">卧床</span><span lang="en">Lying</span></button>
+    <button data-hero-angle="30" aria-pressed="true"><b>30°</b> <span lang="zh">半躺</span><span lang="en">Reclined</span></button>
+    <button data-hero-angle="55" aria-pressed="false"><b>55°</b> <span lang="zh">坐姿</span><span lang="en">Seated</span></button>
+   </div>
+  </div>
+  <div class="prototype"><span class="live"></span> <span lang="zh">研发样机</span><span lang="en">Prototype</span> <b>V7.2</b> <i></i> <span lang="zh">尚无患者验证数据</span><span lang="en">Pending clinical validation</span></div>
+ </div>
+</section>
+<section class="study"><div class="wrap">
+ <div class="metrics">
+  <div class="metric-head"><div class="micro">[[荷兰踝扭伤试验 · 训练组|ANKLE SPRAIN TRIAL · NETHERLANDS]]</div><h2>[[回家以后，<br>还有多少人跟得上？|How many kept up at home?]]</h2></div>
+  <div class="stat"><strong>8<small> [[周|wk]]</small></strong><b>[[无监督居家计划|Unsupervised programme]]</b><span>[[训练组 82 人|82 in the intervention group]]</span></div>
+  <div class="stat"><strong>24.4<small>%</small></strong><b>[[完成至少 75%|Completed at least 75%]]</b><span>20 / 82</span></div>
+  <div class="stat"><strong>6.1<small>%</small></strong><b>[[全部完成|Completed every exercise]]</b><span>5 / 82</span></div>
+ </div>
+ <div class="notes"><p>{{paper}} <span><a href="https://doi.org/10.3399/BJGP.2022.0465" target="_blank" rel="noopener">Mailuhu et al., 2024 {{up}}</a> [[按每周问卷统计，有记录缺失。5 人包含在 20 人内。研究未使用回步。|Weekly self-reports were incomplete. The five are included in the twenty. AnkleFlow was not tested.]]</span></p><a href="/problem/" class="text-link">[[读懂这组数字|Explore the study]] {{arrow}}</a></div>
+</div></section>
+<section class="block deep"><div class="wrap overview">
+ <div><div class="eyebrow"><i></i>[[从训练到复诊|Between appointments]]</div><h2>[[今天练到哪一步，<br>下次复诊说得清。|Bring the details of today’s session to your next visit.]]</h2></div>
+ <div class="routes">
+  <a href="/product/#motion"><small>01</small><div><h3>[[看清两个方向怎么动|See both axes in motion]]</h3><p>[[拖动三维样机，分清摇篮和脚板的动作。|Rotate the prototype and watch which parts move.]]</p></div>{{arrow}}</a>
+  <a href="/product/#record"><small>02</small><div><h3>[[为什么停在第 7 次？|Why stop at seven?]]</h3><p>[[切换中止原因，对比患者和康复师的记录。|Explore one simulated session from both sides.]]</p></div>{{arrow}}</a>
+  <a href="/science/"><small>03</small><div><h3>[[分清能测的和要问的|What a sensor can’t tell us]]</h3><p>[[角度、力矩和患者感受，各自说明了什么？|Explore motion, torque and how a session feels.]]</p></div>{{arrow}}</a>
+ </div>
+</div></section>
+<section class="story-band court"><div class="wrap"><div class="eyebrow"><i></i>[[团队故事|Our story]]</div><h2>[[我们也是<br>坐过场边的人。|We’ve sat on the sidelines, too.]]</h2><a class="btn inverse" href="/team/">[[从球场到回步|Meet the team]] {{arrow}}</a></div><small>[[AI 情境配图|AI illustration]]</small></section>
+{{include faq}}
