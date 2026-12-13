@@ -12,15 +12,15 @@
 | / | 三姿势、拆解和全屏查看、研究摘要、常见问题 |
 | /problem/ | 居家训练痛点、8 周试验与原始文献 |
 | /product/ | 全向运动与单轴演示、患者和康复师的模拟记录、康复师端、结构和规格 |
-| /science/ | 力矩实验、TRIZ 设计取舍与三维演示 |
-| /team/ | 球迷团队的故事和使命 |
+| /science/ | 滚动讲解双轴运动、力矩、支撑、鞋托分离和反馈 |
+| /team/ | 团队合照、球迷团队的故事和使命 |
 | /brand/ | 名字、标志、可持续发展方向 |
 
 ## 维护
 
 - HTML 模板在仓库根目录的 site-source。用双中括号包住中文和英文，以竖线分隔。修改后在仓库根目录运行 `node site-source/build.mjs`，将模板和生成的 HTML 一起提交。Cloudflare 只需部署 AnkleFlow-website。
 - site.js 和 pages.css 管理页面共用交互和布局。product.js 管理结构图、康复师端和姿态示意。demo 目录存放软件演示的静态资源。
-- model/hero.js 管理首页模型。model/motion.js 和 model/viewer.js 负责产品页的两轴运动和投影。科学页由 model/science.js 演示力臂与力矩、支撑倾角和鞋托分离。三页共用一份 v72.json，WebGL 2 不可用时保留 CAD 图和原理说明。
+- model/hero.js 管理首页模型。model/motion.js 和 model/viewer.js 负责产品页的两轴运动和投影。科学页由 model/science.js 依据阅读位置切换五段演示，model/science.css 负责固定模型和窄屏布局。三页共用一份 v72.json，WebGL 2 不可用时，科学页使用从相同视角导出的 img/science-*.webp 和二维力矩图。更换模型后请同步检查各角度的备用画面。
 - v72.json 包含 41 个打印件。在此目录可运行 `node tools/stl2bin.cjs <v72_proto 目录> model` 重新转换导出的 STL。更换版本时应复核零件编号、坐标系、轴承中心和旋转方向。
 - 围绕两条轴线的运动是示意。视图使用 Fusion 装配的轴承中心，把脚板和鞋托归入摇篮的子组。运动幅度用于可视化，未求解碰撞、动态载荷或临床适配。未添加完整 Fusion 工程文件。
 

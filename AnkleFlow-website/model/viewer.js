@@ -33,9 +33,11 @@ void main(){
   // Reuse it on every camera move, rebuilding only when parts move.
   const SHADOW = `#version 300 es
 precision highp float;
-in vec3 w;
+in vec3 w, m;
+uniform float cutHeight;
 out vec4 o;
 void main(){
+  if(m.z > cutHeight) discard;
   float h = max(0., w.y);
   o = vec4(h/768., exp(-h*.023), exp(-h*.22), 1.);
 }`;
@@ -45,7 +47,7 @@ in vec3 w, m;
 uniform vec4 col;
 uniform vec3 eye;
 uniform int part;
-uniform float forceX;
+uniform float forceX, cutHeight;
 uniform sampler2D depthMap;
 out vec4 o;
 float line(float d,float halfWidth){
@@ -54,6 +56,7 @@ float line(float d,float halfWidth){
 }
 void main(){
   vec3 N = normalize(cross(dFdx(w), dFdy(w)));
+  if(m.z > cutHeight) discard;
   vec3 V = normalize(eye-w);
   if(dot(N,V)<0.) N = -N;
   vec3 R = reflect(-V,N);
@@ -116,6 +119,7 @@ void main(){
   result += fresnel*(.023+.41*gloss)*(.31*panel+.88*strip+.84*spec+.91*rim)*(1.-.58*occ);
   result += (.018+.26*gloss)*pow(max(0.,dot(R,fill)),16.)*vec3(.81,.92,1.);
   result += trim*aqua*.25;
+  if(cutHeight<1000.)result+=aqua*(1.-smoothstep(0.,2.,cutHeight-m.z));
   o = vec4(pow(max(result,vec3(.0)),vec3(1./2.2)),1.);
 }`;
   const GVS = `#version 300 es
@@ -282,7 +286,7 @@ void main(){
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const hero=!!opt.hero, showCalf=opt.calf!==false;
     const mechanism=opt.mechanism;
-    let forceX=0, focus=null;
+    let forceX=0, focus=null, isolation=0, detail;
     let envelope, pose=[identity,identity,identity], active=0, pf=0, inv=0;
     const movingColors={alu:[.045,.48,.46,.68],cup:[.008,.27,.255,.48],other:[.004,.16,.17,.47]};
     const yaw0=opt.yaw ?? -.62,pitch0=opt.pitch ?? .32;
@@ -299,7 +303,14 @@ void main(){
       gl.uniform3fv(u.lo,model.origin); gl.uniform3fv(u.extent,model.extent);
       gl.uniformMatrix4fv(u.joint,false,identity);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo); gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+      // A moving section plane exposes the footplate, in the shadow pass too.
+      const cut= model.origin[2]+model.extent[2]*(1-isolation);
+      gl.uniform1f(u.cutHeight,1e5);
       for(const part of model.parts){
+        if(isolation){
+          if(isolation===1 && part.group!==2)continue;
+          gl.uniform1f(u.cutHeight,part.group===2?1e5:cut);
+        }
         const d=part.delta;
         if(mechanism) gl.uniformMatrix4fv(u.joint,false,pose[part.group]);
         gl.uniform3f(u.offset,d[0]*explode,d[1]*explode,d[2]*explode);
@@ -344,15 +355,20 @@ void main(){
       const angle=phi*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
       const dist=1200+700*explode;
       const eye=[dist*Math.cos(p)*Math.sin(y),R+dist*Math.sin(p),dist*Math.cos(p)*Math.cos(y)];
-      const vp=frame(explode>0?model:envelope||model,look(eye,[0,R,0]),W/H,dist,c,s,explode,showCalf);
-      if(!lastShadow || phi!==lastShadow.phi || explode!==lastShadow.explode || pose!==lastShadow.pose) {
+      const view=look(eye,[0,R,0]);
+      const vp=frame(explode>0?model:envelope||model,view,W/H,dist,c,s,explode,showCalf);
+      if(isolation){
+        const close=frame(detail,view,W/H,dist,c,s,0,false);
+        for(let i=0;i<16;i++)vp[i]+=(close[i]-vp[i])*isolation;
+      }
+      if(!lastShadow || isolation!==lastShadow.isolation || phi!==lastShadow.phi || explode!==lastShadow.explode || pose!==lastShadow.pose) {
         gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,512,512);
         gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.blendEquation(gl.MAX);
         objects(shadow,shot,c,s);
         gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
         gl.generateMipmap(gl.TEXTURE_2D);
-        lastShadow={phi,explode,pose};
+        lastShadow={phi,explode,pose,isolation};
       }
       gl.viewport(0,0,W,H); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);gl.useProgram(ground.p);
@@ -421,15 +437,16 @@ void main(){
       // Each study can isolate a subassembly without mutating the shared CAD cache.
       model=opt.parts ? {...m,parts:opt.parts(m.parts)} : m;
       if(mechanism?.pf || mechanism?.inv) envelope=motionBounds(model,mechanism);
-      if(opt.landmarks){
-        const guides={points:opt.landmarks.map(point=>sub(point,ANK)),delta:[0,0,0]};
-        envelope={parts:[...(envelope||model).parts,guides]};
+      if(opt.footDetail){
+        const guides={points:opt.footDetail.map(point=>sub(point,ANK)),delta:[0,0,0]};
+        detail={parts:[...model.parts.filter(part=>part.group===2),guides]};
       }
       vbo=buffer(gl.ARRAY_BUFFER,m.verts);ibo=buffer(gl.ELEMENT_ARRAY_BUFFER,m.idx);
       if(showCalf){cvb=buffer(gl.ARRAY_BUFFER,calf.v);cib=buffer(gl.ELEMENT_ARRAY_BUFFER,calf.i);}
       gl.enableVertexAttribArray(0);kick();
     }).catch(fail);
     return {
+      setIsolation(amount){if(detail){isolation=Math.max(0,Math.min(1,amount));kick();}},
       setForceX(x){forceX=x;kick();},
       setFocus(ids){focus=ids;kick();},
       setAngle(deg,instant=false){goal=Number(deg);if(instant)phi=goal;kick();},

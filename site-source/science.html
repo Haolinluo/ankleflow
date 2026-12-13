@@ -1,15 +1,26 @@
-<section class="opener deep" id="science"><div class="wrap paired">
- <div>
-  <div class="eyebrow"><i></i>[[科学原理 · 第一性原理|Science · First principles]]</div>
-  <h1>[[同样的角度，<br><em>用力一样吗？</em>|Same angle.<br><em>Same effort?</em>]]</h1>
-  <p>[[试着把施力点从脚跟附近移向脚尖。脚板角度没变，力也一样大，绕转轴的力矩却变了。为什么？|Move the force towards the toes. The footplate stays level and the force stays the same. Why does the turning effect change?]]</p>
-  <a class="text-link" href="#triz">[[看这些问题怎样影响设计|Explore the design decisions]] {{arrow}}</a>
- </div>
- <figure class="lever" id="force">
-  <div class="tagline"><b>τ = F × r<sub>⊥</sub></b><span>[[力矩实验|Torque lab]]</span></div>
-  <div class="force-scene">
-  <canvas id="force-model" aria-hidden="true"></canvas>
-  <svg class="force-guide" viewBox="0 0 480 260" aria-hidden="true">
+<section id="science" aria-label="科学原理 / Science">
+ <div class="science-layout">
+  <figure class="lab" data-scene="axes">
+   <nav class="chapter-nav" aria-label="科学章节 / Science chapters">
+    <a href="#axes" aria-current="step"><b>01</b>[[动作|Motion]]</a>
+    <a href="#force"><b>02</b>[[力矩|Torque]]</a>
+    <a href="#triz"><b>03</b>[[支撑|Support]]</a>
+    <a href="#separation"><b>04</b>[[分离|Fit]]</a>
+    <a href="#feedback"><b>05</b>[[反馈|Feedback]]</a>
+   </nav>
+   <div class="lab-stage">
+    <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
+     <circle cx="300" cy="300" r="288" stroke-dasharray="1 9.053" stroke-width="5"/>
+     <circle cx="300" cy="300" r="276"/>
+     <circle cx="300" cy="300" r="215" stroke-dasharray="3 7"/>
+     <path d="M300 5v26m0 538v26M5 300h26m538 0h26" stroke-width="2"/>
+    </svg>
+    <img id="lab-photo" src="/img/science-axes.webp" alt="AnkleFlow v7.2 CAD" width="907" height="756">
+    <canvas id="study-model" tabindex="0" role="img" aria-label="回步三维样机，拖动或用方向键旋转"></canvas>
+    <svg id="axis-guide" class="guide" aria-hidden="true">
+     <path id="axis-trace"/><circle id="axis-point" r="5"/>
+    </svg>
+    <svg class="force-guide" viewBox="0 0 480 260" aria-hidden="true">
    <path id="force-guides" stroke="#a0c4cb" stroke-dasharray="4 5" fill="none"/>
    <path id="force-arm" stroke="#60f6d6" stroke-width="3" fill="none"/>
    <g id="force-origin"><circle r="8" stroke="#b2fff5" stroke-width="3" fill="#0a263a"/><text x="-14" y="-13" text-anchor="end">O</text></g>
@@ -19,7 +30,7 @@
     <text id="force-newtons" text-anchor="middle">10 N</text>
    </g>
   </svg>
-  <svg class="force-diagram" viewBox="0 0 480 200" aria-hidden="true">
+<svg class="force-diagram" viewBox="0 0 480 200" aria-hidden="true">
    <g fill="none" stroke="#7496a5"><path d="M62 25V177M28 112H452" stroke-dasharray="3 5"/><path d="M33 142L62 112 91 142Z"/></g>
    <path d="M62 112H423" stroke="#688494" stroke-width="12" stroke-linecap="round"/>
    <path id="beam" d="M62 112H232" stroke="#58f0d2" stroke-width="12"/>
@@ -27,84 +38,90 @@
    <g id="vector" transform="translate(232 0)"><path d="M0 31V99M-9 88L0 99 9 88" fill="none" stroke="#fe9090" stroke-width="4"/><text y="22" text-anchor="middle">10 N</text><path d="M0 122V177" stroke="#7496a5" stroke-dasharray="3 5"/></g>
    <path id="dim" d="M62 158H232" stroke="#7ce6d7"/><text x="62" y="189">O</text><text id="arm-mm" x="147" y="189" text-anchor="middle">100 mm</text>
   </svg>
-  </div>
-  <div class="lever-val"><label for="arm">[[力臂|Lever arm]] <b id="arm-value">100 mm</b></label><output id="torque" for="arm" aria-live="off">1.00 N·m</output></div>
-  <div class="force-controls">
-   <button type="button" class="lab-play" id="force-play">{{play}}<span aria-hidden="true">Ⅱ</span></button>
-   <input type="range" id="arm" min="50" max="200" value="100" step="1">
-  </div>
-  <figcaption>[[力臂是转轴 O 到力的作用线的垂直距离。保持 10 N 向下的力，力臂加倍，力矩也加倍。数值仅作示例，不代表训练负荷。|Keep a perpendicular 10 N force. Doubling the arm from 100 to 200 mm doubles torque about O from 1 to 2 N·m. This lever example does not set exercise loads.]] <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque" target="_blank" rel="noopener" class="ref-nowrap">OpenStax §10.6 {{up}}</a></figcaption>
- </figure>
-</div></section>
-<section class="block"><div class="wrap">
- <div class="eyebrow"><i></i>[[从物理量到临床问题|From mechanics to clinical questions]]</div>
- <h2>[[一条记录，能告诉我们多少？|What does a reading tell us?]]</h2>
- <div class="steps">
-  <article><b>01 / θ</b><h3>[[角度描述动作|Angle describes motion]]</h3><p>[[样机把抬脚与侧倾分给两个机械轴。人体踝足运动涉及多个关节，轴线和动作会互相影响。脚板读数需要和人体测量对照，才能知道两者差多少。|The machine separates lift and tilt. Multiple joints contribute to human ankle and foot motion. We must compare plate readings with anatomical measurements to quantify the difference.]]</p><a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994968/" target="_blank" rel="noopener">Brockett &amp; Chapman · 2016 {{up}}</a></article>
-  <article><b>02 / τ</b><h3>[[力矩描述转动作用|Torque describes a turning effect]]</h3><p>[[同一角度下，施力点或力的方向改变，力矩就可能不同。电机侧的估计还会受摩擦、传动和重力影响。必须先标定，不能直接当作患者肌力。|At a fixed angle, moving a force or changing its direction can alter torque. Friction, transmission and gravity affect a motor-side estimate. Muscle strength cannot be inferred directly.]]</p><a class="source" href="#force">[[试试力矩实验|Try the torque experiment]] {{arrow}}</a></article>
-  <article><b>03 / [[感受|Experience]]</b><h3>[[感受由患者表达|Experience comes from the person]]</h3><p>[[同样完成 12 次，有人觉得轻松，有人最后两次很吃力。康复师还要了解疼痛、信心和平衡能力。系统只汇总信息，进阶判断由临床团队完成。|Two people may each finish twelve reps with very different effort. Pain, confidence and balance also matter. The clinical team decides on progression.]]</p><a class="source" href="/problem/#ref-6">[[PAASS 共识|PAASS consensus]] {{arrow}}</a></article>
- </div>
-</div></section>
-<section class="block wash" id="triz"><div class="wrap">
- <div class="eyebrow"><i></i>[[发明问题解决理论 · TRIZ|TRIZ · Inventive problem solving]]</div>
- <h2>[[设计有冲突，怎么取舍？|What if design goals conflict?]]</h2>
- <p class="lead">[[切换三项 TRIZ 原则，观察支撑怎样变化、鞋托怎样分离，以及一次不适怎样记进训练记录。|Explore three TRIZ principles. Change the support angle, separate the shoe cradle or flag discomfort during a simulated movement.]]</p>
- <div class="trade">
- <figure class="triz-visual" data-study="posture">
-  <div class="study-stage">
-   <img id="triz-image" width="520" height="360" src="/img/side_bed.png" alt="AnkleFlow CAD" loading="lazy">
-   <canvas id="study-model" tabindex="0" role="img" aria-label="三维样机，可拖动或用方向键旋转"></canvas>
-   <svg id="angle-guide" aria-hidden="true">
+<svg id="angle-guide" aria-hidden="true">
     <path id="angle-base" stroke="#fff" stroke-dasharray="4 5"/>
     <path id="angle-leg"/>
     <path id="angle-arc" stroke-width="3"/>
     <circle id="angle-origin" r="4" fill="#00786f" stroke="#fff"/>
     <g id="angle-tag"><rect class="angle-label" x="-21" y="-12" width="42" height="24" rx="12"/><text id="inclination" text-anchor="middle" y="5"></text></g>
    </svg>
-  </div>
-  <div class="study-hint"><span>[[原理示意|Illustration]] · v7.2</span><span>[[拖动旋转|Drag to rotate]]</span></div>
-  <div class="feedback-plot">
-   <span>[[脚板角度|Plate angle]]</span>
-   <svg viewBox="0 0 220 40" aria-hidden="true">
-    <path d="M0 20H220" stroke="#779ca2" stroke-dasharray="3 4"/>
-    <path id="flag-curve" fill="none" stroke="#00786f" stroke-width="2.5"/>
-    <circle id="flag-now" r="5"/>
-    <circle id="flag-pin" r="6" visibility="hidden"/>
-   </svg>
-  </div>
-  <div class="study-controls">
-   <button type="button" class="lab-play" id="study-play">{{play}}<span aria-hidden="true">Ⅱ</span></button>
-   <div data-tools="posture" role="group" aria-label="小腿倾角 / Leg inclination">
-    <button type="button" data-pose="0" aria-pressed="true">0°</button>
-    <button type="button" data-pose="30" aria-pressed="false">30°</button>
-    <button type="button" data-pose="55" aria-pressed="false">55°</button>
    </div>
-   <div data-tools="split" hidden>
-    <button type="button" data-gap="0" aria-pressed="true">[[装合|Together]]</button>
-    <button type="button" data-gap="1" aria-pressed="false">[[分离|Apart]]</button>
+   <div class="lab-controls">
+    <button id="study-play" class="lab-round" type="button" aria-label="播放 / Play">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 4L20 12 6 20Z"/><path class="stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+    </button>
+    <div data-tools="axes"><input type="range" id="cycle" aria-label="动作进度 / Motion progress" min="0" max="100" value="0"></div>
+    <div data-tools="force" hidden><input type="range" id="arm" min="50" max="200" value="100" step="1" aria-label="力臂 / Lever arm"></div>
+    <div data-tools="posture" role="group" aria-label="小腿倾角 / Leg inclination" hidden>
+     <button type="button" data-pose="0">0°</button>
+     <button type="button" data-pose="30">30°</button>
+     <button type="button" data-pose="55">55°</button>
+    </div>
+    <div data-tools="split" hidden>
+     <button type="button" data-gap="0">[[装合|Together]]</button>
+     <button type="button" data-gap="1">[[分离|Apart]]</button>
+    </div>
+    <div data-tools="feedback" hidden>
+     <svg viewBox="0 0 220 40" class="feedback-plot" aria-hidden="true">
+      <path d="M0 20H220" stroke="#779ca2" stroke-dasharray="3 4"/>
+      <path id="flag-curve" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle id="flag-now" r="5"/>
+      <circle id="flag-pin" r="6" visibility="hidden"/>
+     </svg>
+     <button type="button" id="report-discomfort"><span id="flag-label">[[标记不适|Flag pain]]</span><span id="clear-label" hidden>[[清除标记|Clear flag]]</span></button>
+    </div>
+    <button class="lab-round" type="button" id="lab-reset" aria-label="复位 / Reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
    </div>
-   <div data-tools="feedback" hidden>
-    <button type="button" id="report-discomfort"><span id="flag-label">[[模拟标记不适|Flag discomfort]]</span><span id="clear-label" hidden>[[清除标记|Clear flag]]</span></button>
-   </div>
+   <figcaption class="lab-caption"><span>AnkleFlow v7.2　[[原理示意|Illustration]]</span><span class="drag-hint">{{orbit}} [[拖动旋转|Drag to rotate]]</span><span class="still-hint">[[静态模型|Still view]]</span><span class="force-hint">[[拖动改变力臂|Slide to vary the lever arm]]</span></figcaption>
+  </figure>
+  <div class="chapters">
+   <article class="chapter" data-scene="axes" id="axes">
+    <div class="eyebrow"><i></i>[[科学原理 · 双轴运动|Science · Two axes]]</div>
+    <h1>[[脚板转了，<br><em>脚踝呢？</em>|The plate turns.<br><em>What about the ankle?</em>]]</h1>
+    <p>[[<span class="motion-only">看脚尖的光点。</span>摇篮带着脚板上下摆动，脚板同时左右侧倾。两个转轴配合，脚尖就能绕一圈。|<span class="motion-only">Follow the dot at the toe. </span>The cradle rocks up and down as the footplate tilts from side to side. Together, the two axes trace a loop.]]</p>
+    <div class="measure" id="axis-values">
+     <div><small>[[上下摆动|Lift and lower]]</small><b id="axis-lift">0°</b></div>
+     <div><small>[[左右侧倾|Side tilt]]</small><b id="axis-tilt">0°</b></div>
+    </div>
+    <p class="lab-note">[[这里显示的是模拟的机械轴角度。人体踝足由多个关节共同运动，脚板角度不能直接当作踝关节角度。|These are simulated mechanical angles. Several joints move together in the foot and ankle, so plate angles cannot stand in for anatomical measurements.]] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994968/" target="_blank" rel="noopener">Brockett &amp; Chapman, 2016 {{up}}</a></p>
+    <a class="read-on" href="#force">{{arrow}} [[向下滚动，观察力矩|Scroll to explore torque]]</a>
+   </article>
+   <article class="chapter" data-scene="force" id="force">
+    <div class="eyebrow"><i></i>[[第一性原理 · 力矩|First principles · Torque]]</div>
+    <h2>[[同样的力，<br><em>何时更容易转动？</em>|Same force.<br><em>More torque?</em>]]</h2>
+    <p>[[脚板保持水平，向下的力固定为 10 N。红色箭头越靠近脚尖，转轴 O 到力的作用线的垂直距离就越大。这段距离叫力臂。|Keep the plate horizontal and apply 10 N downwards. As the arrow moves towards the toes, the perpendicular distance from pivot O to the force line grows. This distance is the lever arm.]]</p>
+    <div class="measure">
+     <div><small>[[力臂|Lever arm]]</small><b id="arm-value">100 mm</b></div>
+     <div><small>[[力矩|Torque]]　τ = F × r<sub>⊥</sub></small><output id="torque" for="arm" aria-live="off">1.00 N·m</output></div>
+    </div>
+    <p class="lab-note">[[力臂加倍，力矩也加倍。数值只用于说明杠杆关系。电机读数还受摩擦和传动影响，不能直接推算患者肌力。|Doubling the arm doubles torque. This is a mechanics example. Friction and transmission affect motor readings, so they cannot directly indicate muscle strength.]] <a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque" target="_blank" rel="noopener">OpenStax §10.6 {{up}}</a></p>
+    <a class="read-on" href="#triz">{{arrow}} [[看支撑如何变化|Explore the support]]</a>
+   </article>
+   <article class="chapter" data-scene="posture" id="triz">
+    <div class="eyebrow"><i></i>[[TRIZ 15 · 动态化|TRIZ 15 · Dynamics]]</div>
+    <h2>[[姿势变了，<br><em>哪里在支撑？</em>|A new angle.<br><em>What holds it up?</em>]]</h2>
+    <p>[[从躺到坐，小腿和水平面的夹角会改变。留意底部的滚壳。随倾角变化，接触地面的支撑面也在切换。|Moving from lying down to sitting up changes the inclination of the lower leg. Watch the rocker underneath. A different face meets the floor as the housing turns.]]</p>
+    <div class="measure"><div><small>[[小腿倾角示意|Illustrated inclination]]</small><b id="pose-value">0°</b></div><div><small>[[支撑面|Support faces]]</small><b>0° · 30° · 55°</b></div></div>
+    <p class="lab-note">[[三个支撑面配合折叠撑腿。动画展示姿态变化，实际稳定性与滑移仍需测试。|Three support faces work with a folding prop. The animation illustrates orientation. Stability and slip still require testing.]] <a href="/product/#postures">[[产品姿态|Positions]] {{arrow}}</a></p>
+    <a class="read-on" href="#separation">{{arrow}} [[看鞋托怎样分离|Explore the shoe cradle]]</a>
+   </article>
+   <article class="chapter" data-scene="split" id="separation">
+    <div class="eyebrow"><i></i>[[TRIZ 01 · 分割|TRIZ 01 · Segmentation]]</div>
+    <h2>[[换一双脚，<br><em>要换整台机器吗？</em>|A different fit.<br><em>A whole new unit?</em>]]</h2>
+    <p>[[看青绿色的鞋托和跟杯。它们直接接触脚部，贴合需求因人而异。把这些部件和驱动模块分开，换鞋托时就能保留主机。|The teal shoe cradle and heel cup contact the foot. Fit varies from person to person. Separating these parts from the drive lets the cradle change while the base stays in place.]]</p>
+    <p class="lab-note">[[分离路径仅作示意。反复装拆后的锁紧、定位、清洁和磨损仍需验证。|The separation path is illustrative. Repeated use calls for checks on locking, alignment, cleaning and wear.]] <a href="/product/#design">[[查看部件|See the parts]] {{arrow}}</a></p>
+    <a class="read-on" href="#feedback">{{arrow}} [[看动作与感受如何对应|Connect movement and feedback]]</a>
+   </article>
+   <article class="chapter" data-scene="feedback" id="feedback">
+    <div class="eyebrow"><i></i>[[TRIZ 23 · 反馈|TRIZ 23 · Feedback]]</div>
+    <h2>[[哪里不舒服，<br><em>只有你知道。</em>|Only you know<br><em>how it feels.</em>]]</h2>
+    <p>[[曲线跟着脚板的角度变化。试试在动作中途标记不适。复盘时，康复师可以从这个点问起，当时是抬脚吃力，还是下压时不舒服？|The curve follows the plate angle. Try flagging discomfort during a movement. At review, a clinician could ask whether lifting was difficult or lowering felt uncomfortable.]]</p>
+    <div class="flag-response" aria-live="polite"><span id="await-flag">[[模拟记录 · 等待反馈|Simulated log · Awaiting feedback]]</span><span id="has-flag" hidden>[[已标记不适 · 仅在本页模拟|Discomfort flagged · Local simulation only]]</span></div>
+    <p class="lab-note">[[反馈键和急停分开。动作记录和本人感受可供康复师复核，是否进阶还需综合评估。|Feedback and emergency stop are separate. A clinician considers the log, personal experience and other factors before progressing.]] <a href="/problem/#ref-6">[[PAASS 共识|PAASS consensus]] {{arrow}}</a></p>
+    <a class="read-on" href="/product/#record">{{arrow}} [[查看模拟记录|Explore a session log]]</a>
+    <a class="lab-reference" href="https://www.eng.uwaterloo.ca/~jzelek/teaching/syde361/TRIZ40.pdf" target="_blank" rel="noopener">[[设计原则出处|Design reference]] · 40 Inventive Principles {{up}}</a>
+   </article>
   </div>
-  <figcaption aria-live="polite">
-   <span data-note="posture">[[切换小腿倾角，观察滚壳的支撑面。|Change the leg angle to compare support faces.]]</span>
-   <span data-note="split" hidden>[[绿色部分是鞋托和跟杯，分离路径仅作示意。|The shoe cradle and heel cup are teal. The separation path is illustrative.]]</span>
-   <span data-note="feedback" hidden>[[模拟记录 · 点击按钮，在曲线上标记不适|Simulated log · Flag discomfort on the curve]]</span>
-   <span data-note="flagged" hidden>[[模拟记录 · 已标记不适，待康复师复核|Simulated log · Discomfort flagged for review]]</span>
-  </figcaption>
- </figure>
- <div class="choices">
-  <details open name="triz" data-demo="posture"><summary>15　[[动态化|Dynamics]] {{plus}}</summary>
-   <h3>[[支撑要稳，姿势又要能变。|Stable support in different positions.]]</h3><p>[[滚壳设置三个支撑面，折叠撑腿配合切换。0°、30°、55° 表示小腿相对水平面的倾角。接下来要测各个支撑面的稳定性与滑移。|Three rocker faces and a folding support set the leg at 0°, 30° or 55° above horizontal. We need to check stability and slip at each position.]]</p><a href="/product/#postures" class="text-link">[[操作姿势示意|Try the positions]] {{arrow}}</a>
-  </details>
-  <details name="triz" data-demo="split"><summary>01　[[分割|Segmentation]] {{plus}}</summary>
-   <h3>[[脚要贴合，主机又要耐用。|Personal fit on a reusable platform.]]</h3><p>[[把鞋托和小腿套等接触件与驱动模块分开，借快拆机构连接鞋托。需要验证反复装拆后的锁紧、定位、清洁和磨损。|Separate personal contact pieces from the drive unit. A quick release connects the shoe cradle. Test latch retention, alignment, cleaning and wear over repeated use.]]</p><a href="/product/#design" class="text-link">[[看部件分工|See the parts]] {{arrow}}</a>
-  </details>
-  <details name="triz" data-demo="feedback"><summary>23　[[反馈|Feedback]] {{plus}}</summary>
-   <h3>[[动作能记录，疼痛却要人说。|Motion is measurable. Pain needs a voice.]]</h3><p>[[把手持器的疼痛反馈与动作记录放在一起，供康复师复核。要测试误触、断网、重复记录和提醒遗漏。反馈键与急停分开。|Pair a handset pain report with the movement log for review. Check accidental taps, network loss, duplicates and missed alerts. The emergency stop stays separate.]]</p><a href="/product/#record" class="text-link">[[切换模拟记录|Try a simulated log]] {{arrow}}</a>
-  </details>
- </div></div>
- <a class="source" href="https://www.eng.uwaterloo.ca/~jzelek/teaching/syde361/TRIZ40.pdf" target="_blank" rel="noopener">[[原则出处|Reference]] · 40 Inventive Principles With Examples {{up}}</a>
-</div></section>
+ </div>
+</section>
 <section class="next"><a href="/team/" class="wrap"><span>[[团队故事|Our story]]</span>[[我们为什么做回步？|Why build AnkleFlow?]] {{arrow}}</a></section>

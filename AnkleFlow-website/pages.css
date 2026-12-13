@@ -13,7 +13,7 @@ main .btn{margin-top:27px}
 main .cta-row .btn,main .software .btn{margin:0}
 .eyebrow,.micro{line-height:1.5}
 .paired,.overview,.narrative,.product-heading .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7.5%}
-:is(.paired,.overview,.narrative,.product-heading .wrap,.record-layout,.steps,.trade)>*{min-width:0}
+:is(.paired,.overview,.narrative,.product-heading .wrap,.record-layout,.steps)>*{min-width:0}
 .opener{padding:clamp(58px,6vw,102px) 0}
 .opener h1,.team-hero h1,:root[lang=en] .opener h1,:root[lang=en] .team-hero h1{font-size:clamp(45px,4.6vw,78px);line-height:1.18;margin:0 0 25px}
 .opener p,.team-hero p{max-width:30em;font-size:clamp(17px,1.3vw,21px)}
@@ -40,9 +40,9 @@ main .cta-row .btn,main .software .btn{margin:0}
 .next a>span:first-child>span{font:600 15px/1.45 Plex,system-ui,sans-serif;color:var(--teal);letter-spacing:.04em}
 /* An annotated study rather than an adherence forecast */
 .problem-top{background:linear-gradient(114deg,var(--wash),var(--paper) 50%,var(--wash))}
-.cohort,.lever{padding:clamp(22px,2.8vw,44px);border:1px solid var(--line);border-radius:24px}
+.cohort{padding:clamp(22px,2.8vw,44px);border:1px solid var(--line);border-radius:24px}
 .cohort{background:var(--paper);box-shadow:0 14px 45px #0f38420b}
-.tagline,.lever-val,.cohort-score{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tagline,.cohort-score{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tagline{font-size:13px;color:var(--mute);line-height:1.45}
 .cohort-score{align-items:baseline;justify-content:flex-start;gap:22px;margin:21px 0}
 .cohort-score strong,.report-count strong{font:800 clamp(60px,6.2vw,108px)/1 "Helvetica Neue",Arial,sans-serif;color:var(--red);letter-spacing:-.053em;font-variant-numeric:tabular-nums}
@@ -54,12 +54,12 @@ main .cta-row .btn,main .software .btn{margin:0}
 .choice button{border-radius:40px;padding:10px 16px;font-size:14px;line-height:1.4;border:1px solid var(--line);font-weight:600}
 .choice button:hover{border-color:var(--teal)}
 .choice button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.cohort figcaption,.lever figcaption,.fine-note{margin-top:20px;font-size:14px;line-height:1.75;color:var(--mute)}
+.cohort figcaption,.fine-note{margin-top:20px;font-size:14px;line-height:1.75;color:var(--mute)}
 .needs{margin-top:43px}
 .needs>div,.needs article{display:grid;grid-template-columns:16% 1fr 1fr;gap:5%;align-items:baseline;border-bottom:1px solid var(--line);padding:34px 0}
 .needs .need-head{padding:0 0 14px;color:var(--teal)}
-.needs h3,.steps h3,.goals h3,.choices h3{font-size:clamp(21px,1.8vw,27px)}
-.needs p,.steps p,.goals p,.choices p{font-size:16px;line-height:1.8;margin-top:12px}
+.needs h3,.steps h3,.goals h3{font-size:clamp(21px,1.8vw,27px)}
+.needs p,.steps p,.goals p{font-size:16px;line-height:1.8;margin-top:12px}
 #sources{padding:21px 0 15px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;line-height:1.65}
 .source-list,.refs{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 18px}
 #sources h2,#sources summary{font-size:13px;line-height:1.6;font-weight:650;letter-spacing:0;margin:0;color:var(--ink)}
@@ -70,7 +70,7 @@ main .cta-row .btn,main .software .btn{margin:0}
 #sources details ol{padding:0 0 8px 1.6em;max-width:85em}
 #sources details a{color:var(--teal)}
 #sources details li+li{margin-top:9px}
-#sources .icon, .lever figcaption .icon,.goals .icon{display:inline;vertical-align:middle;width:16px;height:16px}
+#sources .icon,.goals .icon{display:inline;vertical-align:middle;width:16px;height:16px}
 /* The device, and what a session means on either side */
 .product-heading{padding:clamp(38px,4.4vw,70px) 0 15px}
 .product-heading .wrap{align-items:start;gap:5%;padding-bottom:clamp(24px,2.6vw,42px);border-bottom:1px solid var(--line)}
@@ -97,61 +97,13 @@ main .cta-row .btn,main .software .btn{margin:0}
 .response small{display:block;margin-bottom:9px}
 .response h3{margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:26px}
 .response>div{animation:enter .28s ease-out}
-/* Interactive lever and design trade-offs */
-.lever{background:linear-gradient(135deg,#113c4b80,#041e30c9)}
-#force{scroll-margin-top:24px}
-.force-scene{position:relative;aspect-ratio:480/260;margin-block:16px;background:radial-gradient(ellipse at 50% 72%,#39bcb426,transparent 70%)}
-.force-scene>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lever:not(.has-model) .force-guide,.lever.has-model .force-diagram{display:none}
-.lever #force-newtons{font-weight:700;fill:#ffaaa7}
-.lever #arm-value{font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:5px;color:var(--teal)}
-.force-controls,.study-controls,.study-controls>div,.lab-play{display:flex;align-items:center;justify-content:center;gap:14px}
-.force-controls{margin-top:7px}
-.lab-play{width:40px;height:40px;border-radius:50%;flex:none;position:relative;color:var(--teal);border:1.5px solid currentColor;font-weight:750}
-.lab-play:hover{background:#34bea126}
-.lab-play .icon{width:119%;height:119%;position:absolute}
-.lab-play:not(.running){border-color:transparent}
-.lab-play.running .icon,.lab-play:not(.running) span{display:none}
-.lever text{font:500 17px Plex,system-ui,sans-serif;fill:#e0f7f9}
-.lever .tagline b{font:600 26px/1.2 Plex,system-ui,sans-serif;white-space:nowrap;letter-spacing:0}
-.lever output{color:#ff8f8f;font:750 32px Arial,sans-serif;letter-spacing:-.02em}
-.lever label{font-size:14px}
-#arm{flex:1;min-width:0;height:38px;accent-color:var(--teal);margin:0}
-.trade{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;margin:48px 0 32px}
-.triz-visual{position:relative;background:radial-gradient(ellipse at 55% 42%,white 20%,#e1eff2);color:#143149;border-radius:22px;text-align:center;padding:32px 16px 15px}
-.study-stage{position:relative;height:clamp(282px,25vw,408px)}
-.study-stage>*{position:absolute;inset:0;width:100%;height:100%}
-#angle-guide{pointer-events:none;stroke-linecap:round;fill:none;stroke:#38f3d9;stroke-width:2;filter:drop-shadow(0 1px 2px #0a263a99)}
-#angle-guide text{font:700 13px Plex,sans-serif;fill:white;stroke:none}
-.angle-label{fill:#006b64;stroke:none}
-.feedback-plot{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0;font-size:12px;font-weight:600}
-.feedback-plot svg{width:56%;max-width:228px;overflow:visible}
-#flag-pin{fill:#cf3341;stroke:white;stroke-width:2}
-#flag-now{fill:#00786f;stroke:white;stroke-width:2}
-.study-hint{position:absolute;inset:16px 20px auto;display:flex;justify-content:space-between;font-size:12px;font-weight:650;color:#355c6b;pointer-events:none}
-#study-model{touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-3px}
-#study-model:active{cursor:grabbing}
-.triz-visual.has-model img,.triz-visual:not(.has-model) :is(.study-controls,figcaption,#angle-guide,.feedback-plot,#study-model,.study-hint span:last-child){visibility:hidden}
-.triz-visual:not([data-study=posture]) #angle-guide,.triz-visual:not([data-study=feedback]) .feedback-plot{display:none}
-.triz-visual[data-study=feedback] .study-stage{margin-bottom:4px;height:clamp(235px,calc(25vw - 47px),361px)}
-.study-controls{--teal:#00786f;margin-top:10px}
-.study-controls>div{gap:3px;background:#d1e4e9;border-radius:40px;padding:4px}
-.study-controls>div button{font-size:15px;font-weight:650;line-height:1.2;border-radius:36px;min-width:clamp(58px,6vw,90px);padding:11px 14px}
-.study-controls>div button:hover{background:#ffffff80}
-.study-controls button[aria-pressed=true],#report-discomfort{background:var(--teal);color:white}
-#report-discomfort:hover{background:#085958}
-.triz-visual figcaption{margin-top:10px;font-size:13px;line-height:1.6;color:#325563}
-.triz-visual [data-note=flagged]{color:#a21f2b;font-weight:600}
-.triz-visual img{object-fit:contain;mix-blend-mode:multiply}
-.choices details{border-block-start:1px solid var(--line)}
-.choices details:last-child{border-bottom:1px solid var(--line)}
-.choices summary{display:flex;align-items:center;justify-content:space-between;font-size:20px;list-style:none;padding:18px 0;font-weight:650}
-.choices summary::-webkit-details-marker{display:none}
-.choices [open] summary{color:var(--teal)}
-.choices a{margin:15px 0 28px}
 /* The court and brand mark */
 .court{position:relative;display:flex;align-items:center;min-height:clamp(420px,38vw,670px);padding:64px 0;background:linear-gradient(95deg,#031321bb,transparent 72%),url('/img/court.jpg') center 52%/cover no-repeat #091f2a}
-.team-hero{min-height:clamp(525px,45vw,770px)}
+.team-intro{display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:6%;padding-block:clamp(34px,4vw,68px) clamp(27px,3vw,46px)}
+.team-intro .eyebrow{margin-bottom:14px}
+.team-hero .team-intro h1,:root[lang=en] .team-hero .team-intro h1{margin:0}
+.team-intro .text-link{margin-top:13px}
+.team-photo{width:100%;height:auto;border-radius:clamp(12px,1.4vw,24px)}
 .court .wrap>*{max-width:51%}
 .court .wrap p{color:#f0f8f9;max-width:min(26em,46%)}
 .court .eyebrow{color:#8debdc}
@@ -198,10 +150,10 @@ main .cta-row .btn,main .software .btn{margin:0}
 }
 @media(max-width:1020px){
  .steps{gap:3.8%}
- .steps p,.needs p,.goals p,.choices p{font-size:15px}
+ .steps p,.needs p,.goals p{font-size:15px}
  .choice button{padding:9px 12px;font-size:13px}
- .cohort,.lever{padding:23px}
- .paired,.overview,.trade,.narrative,.product-heading .wrap,.record-layout{gap:5%}
+ .cohort{padding:23px}
+ .paired,.overview,.narrative,.product-heading .wrap,.record-layout{gap:5%}
  .opener h1,.team-hero h1,:root[lang=en] .opener h1,:root[lang=en] .team-hero h1{font-size:4.85vw}
  .needs>div,.needs article{grid-template-columns:15% 1fr 1fr;gap:4%}
  .report-count{font-size:23px}
@@ -210,17 +162,17 @@ main .cta-row .btn,main .software .btn{margin:0}
  .next a{grid-template-columns:24% 1fr auto}
 }
 @media(max-width:780px){
- .paired,.overview,.narrative,.product-heading .wrap,.steps,.trade,.record-layout{grid-template-columns:minmax(0,1fr);gap:30px}
+ .paired,.overview,.narrative,.product-heading .wrap,.steps,.record-layout{grid-template-columns:minmax(0,1fr);gap:30px}
  .opener,.mark-intro{padding:45px 0}
  .opener h1,.team-hero h1,:root[lang=en] .opener h1,:root[lang=en] .team-hero h1,.product-heading h1,:root[lang=en] .product-heading h1{font-size:clamp(32px,8.7vw,53px);line-height:1.2;margin-bottom:17px}
  .opener p,.team-hero p{font-size:16px;line-height:1.75}
  .opener .text-link{margin-top:17px}
  .tagline{font-size:12px}
- .cohort,.lever,.report{padding:clamp(16px,5vw,32px);border-radius:18px}
+ .cohort,.report{padding:clamp(16px,5vw,32px);border-radius:18px}
  .cohort-score{margin:16px 0}
  #people{gap:1.2vw;margin:14px 0 22px}
- .fine-note,.lever figcaption,.cohort figcaption{font-size:13px}
- .needs,.steps,.goals,.trade,.record-layout{margin-top:28px}
+ .fine-note,.cohort figcaption{font-size:13px}
+ .needs,.steps,.goals,.record-layout{margin-top:28px}
  .needs .need-head{display:none}
  .needs article{grid-template-columns:1fr;gap:20px;padding:26px 0}
  .needs article:first-of-type{border-top:1px solid var(--line)}
@@ -243,27 +195,13 @@ main .cta-row .btn,main .software .btn{margin:0}
  .report-count small{font-size:12px;max-width:42%}
  .report .choice{display:grid;grid-template-columns:1fr 1fr}
  .response h3{font-size:21px;padding-bottom:19px;margin-bottom:19px}
- .trade{gap:14px;margin-bottom:23px}
- .triz-visual{padding:31px 10px 12px}
- .study-hint{inset:12px 16px auto}
- .study-stage{height:clamp(200px,60vw,335px)}
- .triz-visual[data-study=feedback] .study-stage{height:clamp(160px,calc(60vw - 47px),288px)}
- .study-controls{gap:10px}
- .study-controls>div button{min-width:51px;padding:10px 12px;font-size:14px}
- .triz-visual figcaption{font-size:12px}
- .force-scene{margin-block:10px}
- .lever text{font-size:21px}
- .lever-val{gap:5px}
- .lever label{font-size:13px}
- .lever output{font-size:26px}
- .lever .tagline b{font-size:21px}
  .narrative>div:first-child{position:static}
  .letter p{font-size:16.5px}
  .overview>div:first-child{padding-top:0}
  .court{background:linear-gradient(180deg,#020f1de8 8%,#03132194 44%,#04122122 75%),url('/img/court.jpg') 79% 50%/cover no-repeat #091f2a;align-items:start;min-height:490px;padding-top:45px}
  .court .wrap>*,.court .wrap p{max-width:100%}
- .team-hero{min-height:560px}
- .team-hero .text-link{margin-top:14px}
+ .team-intro{grid-template-columns:1fr;gap:16px}
+ .team-hero .text-link{margin-top:10px}
  .story-band{min-height:410px}
  .story-band .btn{min-height:46px}
  .mission h2{font-size:clamp(27px,6.8vw,44px)}
