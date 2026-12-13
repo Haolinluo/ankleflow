@@ -1,925 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>回步 AnkleFlow 官网</title>
+<title>回步 AnkleFlow · 居家踝关节康复训练器</title>
+<meta name="description" content="回步 AnkleFlow 居家踝关节康复训练器。探索 v7.2 打印样机、训练记录与康复师端演示。产品正在研发，尚无患者验证数据。">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="180x180" href="img/ankleflow-180.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="img/ankleflow.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="img/ankleflow-180.png">
-<meta name="claude:search" content="Bilingual preview website for 回步 AnkleFlow, a home ankle training device, and its clinician app. Pages: home story with a rolling-posture animation; why (opening with Stephen Curry’s ankle injuries); product with a rotatable 3D prototype model; software with a clickable clinician-app demo; science (first principles, TRIZ); design; safety; clinicians with a partner form; FAQ; about. Bone-white and carbon look with a lime accent.">
-<meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#F3F3EF,#111213);--ink:light-dark(#16181A,#ECECE7);--mute:light-dark(#5A5F64,#A0A5AA);--line:light-dark(#D9D9D1,#2D3034);--card:light-dark(#FFFFFF,#1A1C1E);--forest:light-dark(#1F5C4A,#7CC8A8);--clay:light-dark(#A94B24,#E58C62);--volt:#CDF33B;--carbon:#16181A;--bone:#F3F3EF;--deep:light-dark(#16181A,#0B0C0D)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Archivo","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-html.en [lang=zh],html:not(.en) [lang=en]{display:none!important}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-h1,h2,h3,h4{font-family:"Archivo","Noto Sans SC",sans-serif;font-stretch:108%;font-weight:900;line-height:1.08;margin:0}
-h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.6vw,48px);margin-bottom:14px}
-h3{font-size:clamp(20px,2vw,26px);margin-bottom:8px}
-h4{font-size:17px;font-weight:800;margin-bottom:4px}
-p{margin:0 0 12px}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.dk{background:var(--deep);color:#F3F3EF}
-.dk .mute,.dk .src{color:#A7ACB1}
-.wh{background:var(--card)}
-.mute{color:var(--mute)}
-.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.55;max-width:40em}
-.src{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
-.en-sub{display:block;font:600 clamp(16px,1.5vw,19px)/1.3 Archivo,sans-serif;font-stretch:112%;opacity:.6;margin:6px 0 14px}
-.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
-.more::after{content:"→"}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.btn.v{background:var(--volt);color:#16181A}
-.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-:focus-visible{outline:3px solid #8FB800;outline-offset:2px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.split.r{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-@media(max-width:900px){.split,.split.r{grid-template-columns:minmax(0,1fr)}}
-.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 9px;font-size:13px;white-space:nowrap;opacity:.75;font-weight:500}
-
-/* header */
-header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:8px 18px;padding:8px max(5vw,16px);max-width:none}
-.brand{display:flex;gap:9px;align-items:center;font-weight:900;font-size:19px;text-decoration:none;flex:none}
-.brand img{width:40px;height:40px;flex:none}
-@media(prefers-color-scheme:light){header .brand img{mix-blend-mode:multiply}}
-@media(max-width:380px){header.top .wrap{column-gap:8px}header .brand{gap:6px}header .brand small{font-size:12px}header .cta{padding-inline:10px}}
-.brand small{font:700 14px Archivo,sans-serif;font-stretch:112%;opacity:.6}
-nav.main{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
-nav.main a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--mute);font-weight:600}
-nav.main a[aria-current=page]{color:var(--ink);background:var(--card)}
-nav.main a:hover{color:var(--ink)}
-#lang{flex:none;min-height:40px;min-width:52px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Archivo,"Noto Sans SC",sans-serif;cursor:pointer}
-.preview{background:var(--volt);color:#16181A;font-size:13px;text-align:center;padding:5px 16px;line-height:1.4}
-@media(max-width:640px){header.top .wrap{flex-wrap:wrap}nav.main{order:3;width:100%;margin-left:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}nav.main::-webkit-scrollbar{display:none}nav.main a{font-size:14px;padding:8px 9px}#lang{margin-left:auto}}
-
-/* hero */
-.hero{padding-top:clamp(28px,5vw,64px)}
-.hero .split{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
-@media(max-width:900px){.hero .split{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;background:var(--bone);border-radius:28px;padding:clamp(24px,5vw,60px) clamp(10px,3vw,30px);overflow:hidden}
-.stage .fig{position:relative}
-.stage img{width:100%;mix-blend-mode:multiply}
-.stage svg.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.hud{position:absolute;font:600 13px/1.3 Archivo,"Noto Sans SC",sans-serif;background:#16181A;color:#F3F3EF;border-radius:10px;padding:6px 11px;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
-.hud b{color:var(--volt);font-size:18px;font-weight:800;font-stretch:104%}
-.hud.l{background:#fff;color:#16181A;box-shadow:inset 0 0 0 1.5px #16181A}
-.stage .note{position:absolute;right:18px;top:12px;font-size:13px;color:#6b7075}
-html.en h1{font-size:clamp(36px,4.4vw,58px)}
-@media(max-width:640px){#rollsvg .rl{font-size:25px}}
-h1.h1m{font-size:clamp(34px,4.6vw,60px)}
-h1.h1m span[lang=zh]{word-break:keep-all}
-@media(max-width:520px){.hud{font-size:13px;padding:4px 8px}.hud b{font-size:15px}}
-
-/* dots */
-.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,1vw,10px);max-width:460px}
-.dots i{aspect-ratio:1;border-radius:50%;background:#33373b}
-.dots i.s{background:transparent;box-shadow:inset 0 0 0 2px #8E9499}
-.dots i.d{background:var(--volt);box-shadow:0 0 0 3px rgba(205,243,59,.18)}
-.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:#C9CDD1;margin-top:16px}
-.legend>span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:#33373b}
-.legend>.d::before{background:var(--volt)}.legend>.s::before{background:transparent;box-shadow:inset 0 0 0 2px #8E9499}
-.stats{display:grid;gap:22px}
-.stats div{border-top:1px solid #34383c;padding-top:14px}
-.stats b{display:block;font:800 clamp(38px,4.4vw,60px)/1 Archivo,sans-serif;font-stretch:100%;white-space:nowrap}
-.stats span{font-size:16px;line-height:1.45;display:block;margin-top:6px;color:#C9CDD1}
-
-/* funnel / bars */
-.bars{display:grid;gap:14px;margin-top:20px}
-.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px;line-height:1.35}
-.bar .t{height:26px;background:var(--line);border-radius:6px;overflow:hidden}
-.dk .bar .t{background:#2a2d30}
-.bar .t i{display:block;height:100%;background:var(--ink);border-radius:6px}
-.dk .bar .t i{background:#8E9499}
-.bar .t i.hi{background:var(--volt)}
-.bar b{font:800 20px/1 Archivo,sans-serif;text-align:right;white-space:nowrap}
-@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4.2em}.bar .t{grid-column:1/-1;grid-row:2}}
-
-/* gap chart */
-.gap{margin-top:26px;background:var(--card);border-radius:20px;padding:clamp(14px,2.5vw,28px)}
-.grow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,14em);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
-.grow.hd{border-top:0;padding-top:0;font-size:13px;color:var(--mute)}
-.trk{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}
-.trk .hole{position:absolute;top:-6px;bottom:-6px;background:repeating-linear-gradient(-45deg,rgba(205,243,59,.28) 0 6px,transparent 6px 12px)}
-.trk .pb{position:absolute;top:8px;height:14px;border-radius:7px;background:var(--mute)}
-.trk .me{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:var(--volt);color:#16181A;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;white-space:nowrap}
-.axis{position:relative;height:18px}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:4px}
-.caps i{width:16px;height:16px;margin:auto;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:block}
-.caps i.y{background:var(--ink)}.caps i.h{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
-.grow.us{font-weight:800}
-.grow.us .caps i.y{background:var(--volt);box-shadow:inset 0 0 0 2px #16181A}
-@media(max-width:640px){.grow{grid-template-columns:minmax(0,1fr) minmax(0,12em)}.grow .trk,.grow .axis{grid-column:1/-1;grid-row:2}.grow.hd>span:first-child{display:none}}
-
-/* loop chain */
-.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin-top:28px;position:relative}
-.node{background:var(--card);border-radius:18px;padding:18px 18px 20px;position:relative}
-.node.dev{background:#16181A;color:#F3F3EF}
-.node.pt{background:var(--forest);color:#fff}
-:root:not([data-theme=light]) .node.pt{color:light-dark(#fff,#0f1d18)}
-.node h4{font-size:20px}
-.node p{font-size:15px;line-height:1.5;margin:6px 0 0;opacity:.85}
-.node .flow{display:block;font-size:13px;font-weight:700;margin-top:12px;padding-top:10px;border-top:1px dashed currentColor;opacity:.75}
-.node .flow::before{content:"→ "}
-.ret{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--forest)}
-.ret::before{content:"";order:-1;flex:none;width:0;height:0;border:7px solid transparent;border-right:11px solid currentColor;border-left:0}
-.ret::after{content:"";flex:1;min-width:24px;height:0;border-top:2.5px dashed currentColor}
-.wh .node:not(.dev):not(.pt),.wh .fans figure,.wh .lad,.wh .steps div,.wh .cards div{background:var(--bg)}
-.tl{list-style:none;margin:6px 0 0;padding:0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 22px 26px}.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);box-sizing:border-box}
-.tl li.hit::before{background:var(--clay);border-color:var(--clay)}
-.tl li.up::before{background:var(--volt);border-color:#16181A}
-.tl time{display:block;font:800 13px/1.2 Archivo,sans-serif;color:var(--mute);letter-spacing:.06em}
-.tl .k{display:block;font:900 clamp(20px,2.2vw,28px)/1.15 "Archivo","Noto Sans SC",sans-serif;font-stretch:108%;margin-top:4px}
-.tl .k em{font-style:normal;color:var(--clay)}.tl li.up .k em{color:var(--forest)}
-.tl .d{display:block;color:var(--mute);font-size:15px;line-height:1.5;margin-top:4px}
-html.en .quote{font-family:Archivo,sans-serif;font-weight:600}
-.quote{font:700 clamp(18px,1.8vw,22px)/1.45 "Noto Sans SC",sans-serif;border-left:4px solid var(--clay);padding:4px 0 4px 16px;margin:22px 0 0}
-.big6{background:#16181A;color:#F3F3EF;border-radius:28px;padding:clamp(20px,4vw,44px);display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
-.big6 b{font:900 clamp(120px,18vw,240px)/.8 Archivo,sans-serif;color:var(--volt)}
-.big6 span{font-size:18px;line-height:1.4;color:#C9CDD1;padding-bottom:8px;max-width:12em}
-@media(max-width:820px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.chain{grid-template-columns:minmax(0,1fr)}}
-
-/* phones */
-.phones{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.phone{width:min(240px,45%);border-radius:30px;background:#16181A;padding:8px;box-shadow:0 26px 40px -24px rgba(0,0,0,.6)}
-.phone img{border-radius:23px;aspect-ratio:780/1300;width:100%;object-fit:cover;object-position:top}
-.phone p{color:#C9CDD1;font-size:13px;text-align:center;margin:8px 0 2px;line-height:1.35}
-
-/* postures */
-.post{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.post figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;position:relative}
-.post img{mix-blend-mode:multiply}
-.post figcaption{padding:12px 16px 16px;font-size:15px;line-height:1.4;background:var(--bone);color:#16181A}
-.post figcaption b{font:900 26px/1 Archivo,sans-serif;display:block;margin-bottom:4px}
-.post .hl{position:absolute;left:0;right:0;top:47%;border-top:1.5px dashed #16181A;opacity:.45}
-@media(max-width:620px){.post{grid-template-columns:minmax(0,1fr)}}
-
-/* axes */
-.fans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fans figure{margin:0;background:var(--card);border-radius:18px;padding:12px}
-.fans svg{width:100%;height:auto;display:block}
-.fans figcaption{font-size:15px;text-align:center;color:var(--mute)}
-@media(max-width:520px){.fans{grid-template-columns:minmax(0,1fr)}}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.keys div{border-top:2px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.4}
-.keys b{display:block;font:800 clamp(24px,2.6vw,34px)/1.1 Archivo,sans-serif;white-space:nowrap}
-@media(max-width:560px){.keys{grid-template-columns:minmax(0,1fr)}}
-
-/* axioms */
-.axioms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
-.axioms div{background:#212427;border-radius:18px;padding:18px;font-size:15px;line-height:1.5;color:#C9CDD1}
-.axioms small{color:var(--volt);font-weight:700;font-size:13px;display:block;margin-bottom:6px}
-.axioms h4{color:#F3F3EF;font-size:19px;margin-bottom:8px}
-@media(max-width:900px){.axioms{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.axioms{grid-template-columns:minmax(0,1fr)}}
-blockquote.ifr{margin:34px 0 0;font:900 clamp(24px,3vw,38px)/1.25 "Archivo","Noto Sans SC",sans-serif;font-stretch:108%;max-width:26em}
-blockquote.ifr small{display:block;font:500 14px/1.4 Archivo,"Noto Sans SC",sans-serif;color:#A7ACB1;margin-bottom:10px}
-
-/* safety layers */
-.layers{display:grid;gap:8px;margin-top:26px}
-.layers div{display:grid;grid-template-columns:2.4em minmax(0,10em) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.45}
-.layers .a{background:#1c2b26}.layers .b{background:#2a2a24}.layers .c{background:#2e2321}
-.layers b{font:800 24px/1 Archivo,sans-serif;color:var(--volt)}
-.layers strong{font-size:16px}
-.layers span{color:#C9CDD1}
-@media(max-width:720px){.layers div{grid-template-columns:2.4em minmax(0,1fr)}.layers span{grid-column:2}}
-.lk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#A7ACB1;margin-top:14px}
-.lk>span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-.lk .a::before{background:#1c2b26;box-shadow:inset 0 0 0 1px #4b6a5f}.lk .b::before{background:#2a2a24;box-shadow:inset 0 0 0 1px #66664f}.lk .c::before{background:#2e2321;box-shadow:inset 0 0 0 1px #7a554b}
-
-/* grades & proofs */
-.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.grades div{border-radius:18px;padding:18px;font-size:15px;line-height:1.5;background:var(--card)}
-.grades b{font:900 44px/1 Archivo,sans-serif;display:block;margin-bottom:8px}
-.grades .A b{color:var(--forest)}.grades .B b{color:light-dark(#8a6a18,#d8b65a)}.grades .C b{color:var(--mute)}
-@media(max-width:640px){.grades{grid-template-columns:minmax(0,1fr)}}
-.prove{display:grid;margin-top:10px}
-.prove div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
-.prove small{display:block;color:var(--mute);font-size:13px}
-.prog{display:flex;gap:4px}.prog i{width:26px;height:10px;border-radius:3px;background:var(--line)}.prog i.y{background:var(--forest)}
-
-/* brand */
-.mark{display:flex;gap:clamp(16px,3vw,32px);align-items:center;flex-wrap:wrap}
-.mark img{width:clamp(90px,12vw,150px)}
-.mark img,.logobox img{aspect-ratio:1;object-fit:cover;border-radius:21%}
-.mark .nm{font:900 clamp(48px,7vw,96px)/.95 "Archivo","Noto Sans SC",sans-serif;font-stretch:118%}
-.mark .nm small{display:block;font-size:.34em;font-weight:700;opacity:.7;margin-top:10px}
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
-.pillars div{border-top:3px solid var(--volt);padding-top:12px;font-size:15px;line-height:1.5;color:#C9CDD1}
-.pillars h4{color:#F3F3EF;font-size:20px}
-@media(max-width:760px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.contact{margin-top:40px;background:#212427;border-radius:22px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
-.contact ul{margin:0;padding-left:18px;color:#C9CDD1;font-size:15px}
-@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
-
-/* view heads */
-.vh{padding-bottom:clamp(20px,3vw,40px)}
-.vh .crumb{font-size:14px;color:var(--mute);display:block;margin-bottom:12px}
-
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:24px}
-.cards div{background:var(--card);border-radius:18px;padding:18px;font-size:15px;line-height:1.5}
-.cards b.n{display:block;font:800 30px/1 Archivo,sans-serif;margin-bottom:8px}
-.cards small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
-.dk .cards div{background:#212427;color:#C9CDD1}.dk .cards h4{color:#F3F3EF}
-.dk .cards b.n{color:var(--volt)}
-
-/* answers */
-.ans{display:grid;margin-top:20px}
-.ans div{display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1.2fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45;align-items:baseline}
-.ans i{font-style:normal;color:var(--mute);text-align:center}
-.ans b{font-weight:700}
-@media(max-width:600px){.ans div{grid-template-columns:minmax(0,1fr)}.ans i{display:none}}
-
-/* anatomy */
-.anat{position:relative;background:#fff;border-radius:22px;padding:clamp(10px,2vw,24px)}
-.anat .fig{position:relative}
-.anat img{mix-blend-mode:multiply;width:100%}
-.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#16181A;color:var(--volt);font:800 14px/30px Archivo,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--volt);border:0;padding:0;cursor:pointer}
-.pin[aria-pressed=true]{background:var(--volt);color:#16181A;box-shadow:0 0 0 3px #16181A}
-.plist{margin:0;padding:0;list-style:none;display:grid;gap:0}
-.plist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;cursor:pointer}
-.plist li b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 13px/26px Archivo,sans-serif;text-align:center}
-.plist li.on{background:color-mix(in srgb,var(--volt) 22%,transparent)}
-.plist li.on b{background:var(--volt);color:#16181A}
-
-/* spec */
-.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:20px 0 0}
-.spec div{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
-.spec dt{font-size:13px;color:var(--mute)}.spec dd{margin:3px 0 0;font-weight:600}
-.spec dd em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-left:8px;white-space:nowrap}
-@media(max-width:620px){.spec{grid-template-columns:minmax(0,1fr)}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px;counter-reset:s}
-.steps div{background:var(--card);border-radius:14px;padding:14px;font-size:14px;line-height:1.45;color:var(--mute)}
-.steps div::before{counter-increment:s;content:counter(s);display:block;font:800 22px/1 Archivo,sans-serif;color:var(--ink);margin-bottom:8px}
-.steps b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
-.faq h3{font-size:22px;margin:0 0 12px}
-.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:700;font-size:17px;padding:10px 0}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 28px/1 Archivo,sans-serif;color:var(--mute);flex:none;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 18px;color:var(--mute);font-size:16px;line-height:1.65;max-width:36em}
-@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
-.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}.flinks a{color:#F3F3EF;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-@media(max-width:860px){.steps,.steps.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* design */
-.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-.sw div{border-radius:14px;overflow:hidden;background:var(--card);font-size:14px;line-height:1.4}
-.sw i{display:block;height:70px}
-.sw p{padding:10px 12px;margin:0}.sw b{display:block;font-size:15px}
-@media(max-width:620px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.duo figure{margin:0;background:#fff;border-radius:18px;overflow:hidden}
-.duo img{mix-blend-mode:multiply;width:100%}
-.duo figure{display:flex;flex-direction:column;justify-content:space-between}
-.duo figcaption{padding:12px 16px;font-size:14px;line-height:1.45;background:var(--bone);color:#16181A}
-@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
-.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 28px}
-@media(max-width:900px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ideas div{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
-.ideas h4{font-size:17px}
-@media(max-width:620px){.ideas{grid-template-columns:minmax(0,1fr)}}
-
-/* arch */
-.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px}
-.arch>div{position:relative;padding:16px;border:1.5px solid var(--ink);border-radius:16px;margin-right:56px;font-size:14px;line-height:1.5}
-.arch>div:nth-child(4){margin-right:0}
-.arch>div.ret{border:0;border-radius:0;padding:0;margin:16px 0 0}
-.arch h4{font-size:16px}
-.arch>div:nth-child(-n+3)::after{content:attr(data-p);position:absolute;left:calc(100% + 3px);top:50%;width:50px;transform:translateY(-50%);font-size:11px;line-height:1.2;text-align:center;color:var(--mute);border-top:2px solid var(--ink);padding-top:4px}
-.arch .ret{grid-column:1/-1}
-@media(max-width:820px){.arch{grid-template-columns:minmax(0,1fr)}.arch>div{margin:0 0 30px!important}.arch>div:nth-child(-n+3)::after{left:50%;top:calc(100% + 2px);transform:translateX(-50%);width:auto;border:0;border-left:2px solid var(--ink);padding:2px 0 2px 8px;text-align:left;font-size:12px;height:26px;white-space:nowrap}}
-
-/* science */
-.ladder{display:grid;gap:14px;margin-top:26px}
-.lad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);background:var(--card);border-radius:18px;overflow:hidden}
-.lad .ax{padding:18px 20px;background:#16181A;color:#F3F3EF}
-.lad .ax small{color:var(--volt);font-weight:700;display:block;font-size:13px}
-.lad .ax h4{font-size:19px;margin-top:4px}
-.lad .ax p{font-size:14px;margin:6px 0 0;color:#C9CDD1;line-height:1.5}
-.lad ul{margin:0;padding:6px 20px;list-style:none}
-.lad li{display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1.15fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
-.lad li:first-child{border-top:0}
-.lad li i{font-style:normal;color:var(--mute);text-align:center}
-@media(max-width:760px){.lad{grid-template-columns:minmax(0,1fr)}.lad li{grid-template-columns:minmax(0,1fr)}.lad li i{display:none}}
-.res{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.res span{background:#212427;border-radius:12px;padding:8px 12px;font-size:14px;color:#C9CDD1}
-.res b{color:var(--volt);display:block;font-size:13px}
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
-th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid #34383c}
-th{font-size:13px;color:#A7ACB1;font-weight:500;border-top:0}
-td.pr{font-weight:800;color:var(--volt);white-space:nowrap}
-.phys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
-.phys div{background:#212427;border-radius:18px;padding:18px;font-size:15px;line-height:1.55;color:#C9CDD1}
-.phys h4{color:#F3F3EF;font-size:18px}
-.phys .sep{display:inline-block;margin:10px 0 6px;font-weight:800;color:var(--volt)}
-.phys .open{display:block;margin-top:10px;padding:8px 10px;border-radius:10px;background:#2e2321;color:#F3C3AE}
-
-footer{font-size:14px;line-height:1.5}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
-@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
-
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid #34383c}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:#A7ACB1;font-size:13px;font-weight:400}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.dots i.d{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}.stage svg .spin{transform-origin:262px 140px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
-
-/* P1 */
-.cta{flex:none;text-decoration:none;font-weight:800;font-size:15px;background:var(--volt);color:#16181A;border-radius:999px;padding:9px 16px;min-height:40px;display:inline-flex;align-items:center}
-.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
-.next a{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:18px 20px;font-size:16px;font-weight:700;line-height:1.4}
-.next a small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
-.next a::after{content:"→";display:block;margin-top:10px;font-size:20px}
-.next a:hover{outline:2px solid var(--ink)}
-@media(max-width:700px){.next{grid-template-columns:minmax(0,1fr)}}
-.roll{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:26px;align-items:start}
-@media(max-width:860px){.roll{grid-template-columns:minmax(0,1fr)}}
-.rollfig{background:var(--card);border-radius:24px;padding:8px}
-.rollfig svg{width:100%;height:auto;display:block}
-.v3{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:26px;align-items:center}
-@media(max-width:820px){.v3{grid-template-columns:minmax(0,1fr)}}
-.v3fig{position:relative;background:radial-gradient(ellipse at 50% 35%,#FAFAF7,#E4E4DE);border-radius:24px;overflow:hidden}
-.v3fig canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y;cursor:grab;outline-offset:-3px}
-.v3fig canvas:active{cursor:grabbing}
-.v3load{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#5A5F64;font-size:14px;pointer-events:none}
-.v3hint{position:absolute;left:18px;bottom:12px;margin:0;font-size:13px;color:#5A5F64;pointer-events:none}
-.v3fig img{display:block;width:100%}
-.v3notes{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
-.v3notes li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px;line-height:1.45}
-.v3notes b{font:900 26px/1 Archivo,sans-serif}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg button{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Archivo,"Noto Sans SC",sans-serif;cursor:pointer;padding:6px}
-.seg button b{display:block;font-size:20px;font-weight:900}
-.seg button[aria-pressed=true]{background:#16181A;color:#F3F3EF;border-color:#16181A}
-.seg button[aria-pressed=true] b{color:var(--volt)}
-.rlab{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:15px;color:var(--mute)}
-.rlab b{font:900 28px/1 Archivo,sans-serif;color:var(--ink)}
-#rollr{width:100%;height:44px;accent-color:#8FB800}
-#rollplay{margin-top:6px}
-.rollcad{margin:16px 0 0;background:#fff;border-radius:18px;overflow:hidden}
-.rollcad img{mix-blend-mode:multiply;transition:opacity .25s}
-.rollcad figcaption{padding:10px 14px;font-size:14px;background:var(--bone);color:#16181A}
-.demo{display:flex;justify-content:center}
-.phone.big{width:min(390px,100%);padding:9px;border-radius:40px}
-.phone.big iframe{display:block;width:100%;height:min(760px,80vh);border:0;border-radius:32px;background:#F4F6F8}
-.cus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-@media(max-width:620px){.cus{grid-template-columns:minmax(0,1fr)}}
-figure.cu{margin:0;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-figure.cu img{mix-blend-mode:multiply;width:100%;flex:1;object-fit:contain;max-height:520px}
-figure.cu figcaption{padding:12px 16px;font-size:15px;line-height:1.45;background:var(--bone);color:#16181A}
-.logobox{background:#16181A;color:#F3F3EF;border-radius:28px;padding:clamp(22px,4vw,44px)}
-.logobox img{width:clamp(110px,16vw,190px)}
-.logobox p{color:#C9CDD1;font-size:16px;margin:18px 0 0;max-width:30em}
-.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:15px;margin-top:8px}
-.voice div{padding:10px 0;border-top:1px solid var(--line)}
-.voice .no{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--clay)}
-.form{display:grid;gap:14px;background:#212427;border-radius:22px;padding:clamp(18px,3vw,30px)}
-.form label{display:grid;gap:6px;font-size:14px;color:#C9CDD1}
-.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
-.form input:not([type=checkbox]),.form select,.form textarea{font:16px/1.4 Archivo,"Noto Sans SC",sans-serif;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #3a3e42;background:#16181A;color:#F3F3EF;width:100%}
-.form textarea{resize:vertical}
-.form [aria-invalid=true]{border-color:#E58C62}
-.form .chk{display:flex;gap:10px;align-items:center;min-height:44px}
-.form .chk input{width:22px;height:22px;accent-color:#CDF33B;flex:none}
-.form button{justify-self:start}
-.fout{font-size:15px;line-height:1.5;color:#F3F3EF}
-.fout pre{white-space:pre-wrap;background:#16181A;border-radius:12px;padding:12px;font:14px/1.5 Archivo,"Noto Sans SC",sans-serif;margin:8px 0}
-.fout .ok{color:var(--volt);font-weight:700}
-section[data-view]{display:none}
-section[data-view].on{display:block}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.querySelector(document.documentElement.classList.contains('en')?'[lang=en]':'[lang=zh]')||h).textContent:''}}).observe(document,{childList:true,subtree:true});try{if(localStorage.getItem('rs-lang')==='en'){document.documentElement.classList.add('en');document.documentElement.lang='en'}}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+<script>try{if(localStorage.getItem('rs-lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<script defer src="model/viewer.js"></script>
+<script defer src="model/hero.js"></script>
+<script defer src="site.js"></script>
 </head>
 <body>
-
-<div class="preview"><span lang="zh">立项预览版 · 仅限链接访问 · 图片为概念设计，读数为示意</span><span lang="en">Project preview · link only · images are concept CAD, readings are illustrative</span></div>
-<header class="top"><div class="wrap">
- <a class="brand" href="#home"><img src="img/ankleflow.svg" width="40" height="40" alt=""><span lang="zh">回步</span><small>AnkleFlow</small></a>
- <nav class="main" aria-label="Main">
-  <a href="#why"><span lang="zh">为什么</span><span lang="en">Why</span></a>
-  <a href="#product"><span lang="zh">产品</span><span lang="en">Product</span></a>
-  <a href="#app"><span lang="zh">软件</span><span lang="en">Software</span></a>
-  <a href="#science"><span lang="zh">原理</span><span lang="en">Science</span></a>
-  <a href="#design"><span lang="zh">设计</span><span lang="en">Design</span></a>
-  <a href="#safety"><span lang="zh">安全</span><span lang="en">Safety</span></a>
-  <a href="#clinicians"><span lang="zh">康复师</span><span lang="en">Clinicians</span></a>
-  <a href="#about"><span lang="zh">关于</span><span lang="en">About</span></a>
- </nav>
- <a class="cta" href="#partner"><span lang="zh">合作</span><span lang="en">Partner</span></a>
- <button id="lang" type="button" aria-label="Switch language"><span lang="zh">EN</span><span lang="en">中文</span></button>
-</div></header>
-
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0A8.4 8.4 0 1 1 5 17"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 28 24"><path d="M9 17c-5-.8-7.6-2.4-7.6-5 0-3.1 5.5-5.4 12.6-5.4S26.6 8.9 26.6 12c0 2.6-3.4 4.5-9.5 5.2m3-3.7-4.2 3.8 4.1 3.2"/><circle cx="14" cy="11.7" r="1.3" fill="currentColor"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap head">
+  <a class="brand" href="#home"><img src="img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+  <nav id="nav" aria-label="Main">
+   <a href="#home" aria-current="location"><span lang="zh">首页</span><span lang="en">Home</span></a>
+   <a href="#why"><span lang="zh">研究数据</span><span lang="en">Research</span></a>
+   <a href="#product"><span lang="zh">产品设计</span><span lang="en">Product</span></a>
+   <a href="#app"><span lang="zh">康复师端</span><span lang="en">Clinicians</span></a>
+   <a href="#about"><span lang="zh">关于回步</span><span lang="en">About</span></a>
+  </nav>
+  <div class="actions">
+   <button id="lang" aria-label="Switch language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
+   <a class="btn compact" href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+   <button aria-expanded="false" aria-controls="nav" id="menu" aria-label="菜单 / Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
 <main>
-<!-- ============ HOME ============ -->
-<section data-view="home">
-
- <div class="band hero"><div class="wrap split">
-  <div>
-   <h1><span lang="zh">伤好了，<br>脚踝还没回来。</span><span lang="en">The cast is off.<br>Your ankle isn’t back.</span></h1>
-   <p class="lede" style="margin-top:22px"><span lang="zh">回步是放在家里的踝关节训练器。它按康复师的处方给你可测量的阻力，记下每一次发力，再把进步交回给你的康复师。</span><span lang="en">AnkleFlow is an ankle trainer for your home. It gives you measured resistance to your clinician’s prescription, records every effort, and sends your progress back to the clinician.</span></p>
-   <p class="mute" style="font-size:15px"><span lang="zh">为跟腱断裂、踝骨折术后想回到球场的人设计。术后早期卧床也能用。</span><span lang="en">Built for people coming back to sport after an Achilles rupture or ankle fracture. Usable in bed in the early weeks after surgery, too.</span></p>
-   <div class="ctas"><a class="btn v" href="#product"><span lang="zh">看看产品</span><span lang="en">See the product</span></a><a class="btn g" href="#clinicians"><span lang="zh">我是康复师 / 机构</span><span lang="en">I’m a clinician</span></a></div>
-  </div>
-  <div class="stage" role="img" aria-label="AnkleFlow v7 side view on a recliner facet, with concentric rings around the ankle centre and illustrative live readings">
-   <div class="fig">
-    <svg class="rings" viewBox="0 0 440 300" aria-hidden="true">
-     <g fill="none" stroke="#16181A">
-      <circle cx="262" cy="140" r="134" stroke-width="1.4" stroke-dasharray="3 6" opacity=".6"/>
-      <circle cx="262" cy="140" r="190" stroke-width="1" opacity=".18"/>
-      <circle cx="262" cy="140" r="250" stroke-width="1" opacity=".1"/>
-      <g class="spin"><circle cx="262" cy="140" r="162" stroke-width="1.2" stroke-dasharray="1 9" opacity=".5"/></g>
-     </g>
-    </svg>
-    <img src="img/lat.png" alt="AnkleFlow v7 lateral view: calf cradle, side cover, plantarflexion disc and rocker shell" width="440" height="300">
-    <svg class="rings" viewBox="0 0 440 300" aria-hidden="true"><circle cx="262" cy="140" r="9" fill="#CDF33B" stroke="#16181A" stroke-width="2.5"/></svg>
-    <div class="hud" style="left:0;top:-8%"><span lang="zh">跖屈 </span><span lang="en">Plantarflexion </span><b>18.4</b> N·m</div>
-    <div class="hud" style="right:-2%;top:16%"><span lang="zh">第 <b>7</b>/12 次 · 在目标带内</span><span lang="en">Rep <b>7</b>/12 · in target band</span></div>
-    <div class="hud l" style="left:44%;bottom:-14%"><span lang="zh">踝心 · 换姿势它不动</span><span lang="en">Ankle centre · stays put</span></div>
-   </div>
-   <span class="note"><span lang="zh">v7 概念设计 · 示意读数</span><span lang="en">v7 concept · illustrative readings</span></span>
-  </div>
- </div></div>
-
- <!-- 1b curry -->
- <div class="band wh"><div class="wrap split" style="align-items:center">
-  <div class="big6"><b>40</b><span><span lang="zh">/66<br>2011–12 赛季，库里因右踝伤缺席的比赛</span><span lang="en">/66<br>games Stephen Curry missed with his right ankle in 2011–12</span></span></div>
-  <div>
-   <h2><span lang="zh">连库里，<br>也差点输给脚踝。</span><span lang="en">Even Stephen Curry<br>nearly lost to his ankle.</span></h2>
-   <p class="lede" style="margin-top:16px"><span lang="zh">两次右踝手术，一份打了折的合同。把他带回来的，是一套每天有人设计、有人计量、有人看着的系统训练。普通人伤了脚踝，只有一张动作单。</span><span lang="en">Two ankle operations and a discounted contract. What brought him back was a daily programme that professionals designed, measured and watched. Most people who hurt an ankle get a sheet of exercises.</span></p>
-   <a class="more" href="#why" style="margin-top:12px"><span lang="zh">从库里讲起</span><span lang="en">Start with Curry</span></a>
-   <p class="src"><span lang="zh">据 ESPN、NBA.com、Yahoo Sports 公开报道；本项目与库里及勇士队无关联。</span><span lang="en">From public reporting by ESPN, NBA.com and Yahoo Sports; no connection with Curry or the Warriors.</span></p>
-  </div>
- </div></div>
-
- <!-- 2 pain -->
- <div class="band dk"><div class="wrap split">
-  <div>
-   <h2><span lang="zh">100 个受伤的人里，只有 6 个把康复训练练完。</span><span lang="en">Out of 100 people injured, 6 finish their rehab.</span></h2>
-   <div class="dots" id="dots" role="img" aria-label="100 dots: 23 outlined received rehab, 6 lit finished it"></div>
-   <div class="legend"><span class="d"><span lang="zh">练完 6.0%</span><span lang="en">Finished 6.0%</span></span><span class="s"><span lang="zh">接受过康复服务 22.9%</span><span lang="en">Got any rehab 22.9%</span></span><span><span lang="zh">其余</span><span lang="en">The rest</span></span></div>
-  </div>
-  <div>
-   <div class="stats">
-    <div><b>65.7%</b><span><span lang="zh">伤后 1 年，伤处仍有异常</span><span lang="en">still have problems at the injury one year later</span></span></div>
-    <div><b>85–100%</b><span><span lang="zh">恢复期在家里度过的时间（约）</span><span lang="en">of recovery time is spent at home (about)</span></span></div>
-    <div><b>10–35%</b><span><span lang="zh">跟腱断裂 1 年后，小腿力量仍然差的幅度</span><span lang="en">calf-strength gap one year after an Achilles rupture</span></span></div>
-   </div>
-   <p class="src"><span lang="zh">北京体育大学 2026 调查，n=284（Int J Gen Med，PMID 41773255）；在家时间为按随访次数推算；跟腱数据见 2024 系统综述。</span><span lang="en">Beijing Sport University survey 2026, n=284 (Int J Gen Med, PMID 41773255); home-time share estimated from visit counts; Achilles data from a 2024 systematic review.</span></p>
-   <a class="more" href="#why" style="color:#F3F3EF"><span lang="zh">恢复卡在哪</span><span lang="en">Where recovery stalls</span></a>
-  </div>
- </div></div>
-
- <!-- 3 gap -->
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">弹力带和医院机器人之间，是空的。</span><span lang="en">Between a band and a hospital robot, there’s nothing.</span></h2>
-  <p class="lede"><span lang="zh">能按处方加负荷、能测力、能在家用、康复师看得到数据：这四样同时做到的产品，我们在国内外都没有查到。</span><span lang="en">Prescribed load, measured force, use at home, data your clinician can see. We found no product, in China or abroad, that does all four.</span></p>
-  <div class="gap" id="gap-chart"></div>
-  <p class="src"><span lang="zh">横轴为购买价，对数刻度。斜纹为空档。半圆表示部分做到（例如力矩靠电流估算）。来源：家用竞品调研，2026-12。</span><span lang="en">Horizontal axis is purchase price, log scale. Hatched area is the gap. A half circle means partly (e.g. torque estimated from motor current). Source: home-device market review, Dec 2026.</span></p>
- </div></div>
-
- <!-- 4 loop -->
- <div class="band wh"><div class="wrap">
-  <div class="split r">
-   <div>
-    <h2><span lang="zh">一台设备，一个 App，一位在另一端的康复师。</span><span lang="en">One device, one app, and a clinician on the other end.</span></h2>
-    <p class="lede"><span lang="zh">研究里能提高依从的方案，几乎都有真人在另一端，单靠 App 不行。所以回步不只是一台机器：练、测、看、调，每周转一圈。</span><span lang="en">In the studies, the programmes that raised adherence nearly all had a real person on the other end; an app alone did not. So AnkleFlow is more than a machine: train, measure, review, adjust, every week.</span></p>
-   </div>
-   <div class="phones">
-    <div class="phone"><img lang="zh" src="img/app_today_zh.png" alt="康复师端今日页：1 条红色提醒置顶，其余按需处理排序"><img lang="en" src="img/app_today_en.png" alt="Clinician app Today screen: one red alert pinned at the top, the rest sorted by need"><p><span lang="zh">康复师端 · 今天谁需要我</span><span lang="en">Clinician · who needs me today</span></p></div>
-    <div class="phone"><img lang="zh" src="img/app_patient_zh.png" alt="患者页：助手用三句话总结变化、对照预期和建议"><img lang="en" src="img/app_patient_en.png" alt="Patient screen: the assistant sums up change, expectation and next step in three lines"><p><span lang="zh">患者页 · 助手三句话摘要</span><span lang="en">Patient · the assistant’s three-line brief</span></p></div>
+<section class="hero" id="home">
+ <div class="wrap hero-layout">
+  <div class="intro">
+   <div class="eyebrow"><i></i><span lang="zh">居家踝关节康复训练器</span><span lang="en">Home ankle rehabilitation</span></div>
+   <h1><span lang="zh">每一次发力，<br>都<em>看得见。</em></span><span lang="en">Every effort,<br><em>made visible.</em></span></h1>
+   <p><span lang="zh">回步把康复师的训练计划带回家。设计目标是记录脚踝活动角度和力矩，供康复师调整训练阻力。</span><span lang="en">AnkleFlow brings a clinician’s plan home. It’s designed to track ankle motion and torque so clinicians can adjust resistance.</span></p>
+   <div class="cta-row">
+    <a href="#product" class="btn primary"><span lang="zh">探索产品</span><span lang="en">Explore device</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#app" class="demo-link"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span lang="zh">体验康复师端</span><span lang="en">Try the app</span></a>
    </div>
   </div>
-  <div class="chain">
-   <div class="node dev"><h4><span lang="zh">设备</span><span lang="en">Device</span></h4><p><span lang="zh">产生阻力，测角度和力矩</span><span lang="en">Makes resistance, measures angle and torque</span></p><span class="flow"><span lang="zh">每一次发力</span><span lang="en">every effort</span></span></div>
-   <div class="node"><h4><span lang="zh">患者平板</span><span lang="en">Patient tablet</span></h4><p><span lang="zh">今日处方、目标带、疼痛评分</span><span lang="en">Today’s plan, target band, pain score</span></p><span class="flow"><span lang="zh">训练摘要</span><span lang="en">session summary</span></span></div>
-   <div class="node"><h4><span lang="zh">云端</span><span lang="en">Cloud</span></h4><p><span lang="zh">指标计算、预警规则、助手简报</span><span lang="en">Metrics, alert rules, assistant briefs</span></p><span class="flow"><span lang="zh">需要处理的患者</span><span lang="en">patients needing attention</span></span></div>
-   <div class="node pt"><h4><span lang="zh">康复师</span><span lang="en">Clinician</span></h4><p><span lang="zh">只看例外，逐条确认加量</span><span lang="en">Sees exceptions only, approves each progression</span></p><span class="flow"><span lang="zh">调整后的处方</span><span lang="en">adjusted plan</span></span></div>
-  </div>
-  <div class="ret"><span lang="zh">签名处方回到设备：验签通过才执行，限位和负荷改不了</span><span lang="en">Signed plan returns to the device: runs only if the signature checks out; limits cannot be altered</span></div>
-  <p class="src"><span lang="zh">手机截图来自康复师端演示，数据为虚拟患者。</span><span lang="en">Phone screens are from the clinician app demo with simulated patients.</span></p>
- </div></div>
-
- <!-- 5 postures -->
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">床上、半躺、椅子上，滚一下就换。</span><span lang="en">Bed, recliner or chair. Just roll it.</span></h2>
-  <p class="lede"><span lang="zh">底部的滚壳以踝心为圆心。滚到哪一面，踝心都在同样的高度，荧光点一动不动。不用工具，不用锁；机壳里的传感器认出哪一面着地，自动换上这个姿势的限位和速度。</span><span lang="en">The rocker shell is centred on your ankle. Whichever facet it rolls onto, the ankle stays at the same height: the lime dot never moves. No tools, no locks: a sensor in the housing knows which facet is down and loads that posture’s limits and speeds.</span></p>
-  <div class="roll">
-   <div class="rollfig"><svg id="rollsvg" viewBox="0 0 640 360" role="img" aria-label="Schematic: the device rolls on a rocker shell centred on the ankle; the ankle centre stays at the same height for 0, 30 and 55 degree postures"></svg></div>
-   <div class="rollside">
-    <div class="seg" id="roll-seg" role="group" aria-label="Posture">
-     <button type="button" data-a="0"><b>0°</b><span lang="zh">卧床</span><span lang="en">Bed</span></button>
-     <button type="button" data-a="30"><b>30°</b><span lang="zh">半躺</span><span lang="en">Recline</span></button>
-     <button type="button" data-a="55"><b>55°</b><span lang="zh">坐椅</span><span lang="en">Chair</span></button>
+  <div class="instrument" id="model3d">
+   <div class="assembly">
+    <div class="calibration" aria-hidden="true">
+     <svg viewBox="0 0 600 600" class="scale">
+      <circle class="fine" cx="300" cy="300" r="264"/>
+      <circle class="fine dash" cx="300" cy="300" r="229"/>
+      <g id="ticks"></g>
+      <g id="pointer"><path d="M300 29v20"/><circle cx="300" cy="36" r="4"/></g>
+     </svg>
     </div>
-    <label for="rollr" class="rlab"><span lang="zh">小腿倾角</span><span lang="en">Calf angle</span> <b id="rolla">30°</b></label>
-    <input type="range" id="rollr" min="0" max="55" step="1" value="30">
-    <button type="button" class="btn g" id="rollplay"><span lang="zh">自动演示</span><span lang="en">Play</span></button>
-    <figure class="rollcad"><img id="rollimg" src="img/side_recline.png" alt="Matching CAD side view" width="520" height="360"><figcaption id="rollcap"></figcaption></figure>
+    <div id="hero3d">
+     <img src="img/side_recline.png" alt="AnkleFlow v7 CAD" width="520" height="360">
+     <canvas id="heroCanvas" tabindex="0" role="img" aria-label="回步三维样机，拖动或按方向键旋转"></canvas>
+    </div>
+    <div class="stage-tools">
+     <button id="heroExplode" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span class="assembled"><span lang="zh">拆解视图</span><span lang="en">Explode</span></span><span class="separated"><span lang="zh">合拢部件</span><span lang="en">Assemble</span></span></button>
+     <button id="heroReset" type="button" aria-label="重置视角 / Reset view" title="重置视角 / Reset view"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+     <button id="heroExpand" type="button" aria-haspopup="dialog" aria-label="全屏查看 / Full view" title="全屏查看 / Full view"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <div class="drag-note"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> <span lang="zh">拖动旋转</span><span lang="en">Drag to rotate</span></div>
+   </div>
+   <div class="posture" role="group" aria-label="小腿倾角 / Calf inclination">
+    <button data-hero-angle="0" aria-pressed="false"><b>0°</b> <span lang="zh">卧床</span><span lang="en">Lying</span></button>
+    <button data-hero-angle="30" aria-pressed="true"><b>30°</b> <span lang="zh">半躺</span><span lang="en">Reclined</span></button>
+    <button data-hero-angle="55" aria-pressed="false"><b>55°</b> <span lang="zh">坐姿</span><span lang="en">Seated</span></button>
    </div>
   </div>
- </div></div>
-
- <!-- 6 axes -->
- <div class="band wh"><div class="wrap split">
-  <div>
-   <h2><span lang="zh">不止上下，还有内外。</span><span lang="en">Not just up and down. In and out too.</span></h2>
-   <p class="lede"><span lang="zh">两个轴各有一台电机，可以单独练，也可以任意组合：环转、对角线、扰动。距下关节僵硬和慢性踝不稳，都需要内外翻。</span><span lang="en">Each axis has its own motor. Train one at a time or combine them: circles, diagonals, perturbations. Subtalar stiffness and chronic ankle instability both need inversion and eversion.</span></p>
-   <div class="keys">
-    <div><b>2</b><span lang="zh">主动轴，任意组合</span><span lang="en">active axes, any mix</span></div>
-    <div><b>≥40 N·m</b><span lang="zh">跖屈峰值力矩（目标）</span><span lang="en">peak plantarflexion torque (target)</span></div>
-    <div><b>4</b><span lang="zh">个姿态传感器，测真实踝角</span><span lang="en">motion sensors for true ankle angle</span></div>
+  <div class="prototype"><span class="live"></span> <span lang="zh">研发样机</span><span lang="en">Prototype</span> <b>V7.2</b> <i></i> <span lang="zh">尚无患者验证数据</span><span lang="en">Pending clinical validation</span></div>
+ </div>
+</section>
+<section class="study" id="why">
+ <div class="wrap">
+  <div class="metrics">
+   <div class="metric-head">
+    <div class="micro"><span lang="zh">肌骨损伤调查 · 284 人</span><span lang="en">REHAB SURVEY · N = 284</span></div>
+    <h2><span lang="zh">从重视到练完，<br>还有多远？</span><span lang="en">How many finish<br>their plan?</span></h2>
    </div>
-   <a class="more" href="#product" style="margin-top:18px"><span lang="zh">完整规格</span><span lang="en">Full specs</span></a>
+   <div class="stat"><strong>89.4<small>%</small></strong><b><span lang="zh">认为运动康复重要</span><span lang="en">Considered rehab important</span></b><span>254 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
+   <div class="stat"><strong>22.9<small>%</small></strong><b><span lang="zh">去过康复科</span><span lang="en">Visited a rehab department</span></b><span>65 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
+   <div class="stat"><strong>6.0<small>%</small></strong><b><span lang="zh">自报完成训练计划</span><span lang="en">Reported finishing the plan</span></b><span>17 / 284 <span lang="zh">人</span><span lang="en">respondents</span></span></div>
   </div>
-  <div class="fans" id="fans"></div>
- </div></div>
-
- <!-- 7 science -->
- <div class="band dk"><div class="wrap">
-  <h2><span lang="zh">我们从“必须做什么”开始，而不是“能做什么”。</span><span lang="en">We started from what must be true, not from what we could build.</span></h2>
-  <p class="lede" style="color:#C9CDD1"><span lang="zh">四个拆不下去的事实，推出了整台机器。</span><span lang="en">Four facts that can’t be broken down further gave us the whole machine.</span></p>
-  <div class="axioms" id="axioms"></div>
-  <blockquote class="ifr"><small><span lang="zh">TRIZ 最终理想解</span><span lang="en">TRIZ ideal final result</span></small><span lang="zh">不需要底座的底座：让你自己的小腿当机架，让床当地面。</span><span lang="en">A base without a base: your own calf is the frame, the bed is the ground.</span></blockquote>
-  <a class="more" href="#science" style="margin-top:22px;color:#F3F3EF"><span lang="zh">读完整推导</span><span lang="en">Read the reasoning</span></a>
- </div></div>
-
- <!-- 8 safety -->
- <div class="band dk" style="border-top:1px solid #2a2d30"><div class="wrap">
-  <h2><span lang="zh">在家里，没人看着的时候也安全。</span><span lang="en">Safe at home, even when no one is watching.</span></h2>
-  <p class="lede" style="color:#C9CDD1"><span lang="zh">七道闸，越往下越不依赖软件。软件全部失效时，限矩器、硬限位和急停仍然有效。</span><span lang="en">Seven layers. The lower you go, the less they rely on software. If all software fails, the torque limiter, hard stops and e-stop still work.</span></p>
-  <div class="layers" id="layers"></div>
-  <div class="lk"><span class="a"><span lang="zh">软件</span><span lang="en">Software</span></span><span class="b"><span lang="zh">机械</span><span lang="en">Mechanical</span></span><span class="c"><span lang="zh">人和电源</span><span lang="en">Person and power</span></span></div>
- </div></div>
-
- <!-- 9 honest -->
- <div class="band"><div class="wrap">
-  <div class="split" style="align-items:start">
+  <div class="notes">
+   <p><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg> <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12949806/" target="_blank" rel="noopener">Yang et al., 2026 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a> <span lang="zh">中国急性肌骨损伤线上问卷，包含多种伤情。数据均以全部受访者为分母，与回步疗效无关。</span><span lang="en">Chinese online survey of acute musculoskeletal injuries. All respondents form the denominator. These are not AnkleFlow outcomes.</span></span></p>
+   <button class="text-link" id="moreStudy" aria-expanded="false" aria-controls="science"><span lang="zh">查看研究细节</span><span lang="en">Study details</span> <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div id="science" hidden>
+   <article>
+    <h3><span lang="zh">同一份问卷，四个问题</span><span lang="en">Four questions, one survey</span></h3>
+    <p><span lang="zh">284 人中有 191 人来自北京。问卷为横断面自报，样本不限于踝伤。选择下方指标，每个点代表一人，各项独立统计。</span><span lang="en">191 of 284 respondents lived in Beijing. This cross-sectional survey included injuries beyond the ankle. Select a measure. Each dot represents one respondent, counted independently for each measure.</span></p>
+    <div id="dot-picks">
+     <button data-count="254" aria-pressed="false"><span lang="zh">认同重要性</span><span lang="en">Valued rehab</span></button>
+     <button data-count="65" aria-pressed="false"><span lang="zh">到康复科</span><span lang="en">Sought rehab</span></button>
+     <button data-count="37" aria-pressed="false"><span lang="zh">获得指导</span><span lang="en">Got guidance</span></button>
+     <button data-count="17" aria-pressed="true"><span lang="zh">完成计划</span><span lang="en">Finished plan</span></button>
+    </div>
+    <div id="dots" aria-hidden="true"></div>
+    <output id="dot-count">17 / 284 · 6.0%</output>
+    <p class="rounding"><span lang="zh">按原文人数重算，254 ÷ 284 ≈ 89.4%，论文标为 89.5%。17 人占全体的 6.0%，不能据此推断已获处方者的完成率。</span><span lang="en">254 of 284 rounds to 89.4%. The paper reports 89.5%. The 6.0% figure uses the full sample, not just those prescribed a plan.</span></p>
+    <a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12949806/" target="_blank" rel="noopener">Yang et al. · Int J Gen Med, 2026 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+   </article>
+   <article>
+    <h3><span lang="zh">跟腱断裂术后，多久能重返运动？</span><span lang="en">When do people return to sport?</span></h3>
+    <p><span lang="zh">一篇系统综述纳入 9 项研究，覆盖 748 名急性跟腱断裂手术修复患者。研究中有 579 人重返运动。</span><span lang="en">A review of nine studies covered 748 patients after surgical repair of an acute Achilles rupture. Of these, 579 returned to sport.</span></p>
+    <div class="outcomes"><div><strong>8.1<small> <span lang="zh">个月</span><span lang="en">mo</span></small></strong><span lang="zh">重返运动的加权平均时间</span><span lang="en">Weighted mean time to return</span></div><div><strong>77.4<small>%</small></strong><span lang="zh">重返运动的比例</span><span lang="en">Returned to sport</span></div></div>
+    <p><span lang="zh">重返运动不等于恢复伤前水平。综述未研究回步，这些结果也不能用来确定个人康复时间。</span><span lang="en">Returning to sport does not imply a return to previous performance. These studies did not evaluate AnkleFlow or predict individual recovery times.</span></p>
+    <a class="source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12560252/" target="_blank" rel="noopener">Cofano et al. · 2025 · <span lang="zh">表 3</span><span lang="en">Table 3</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="block product" id="product">
+ <div class="wrap">
+  <div class="section-intro">
    <div>
-    <h2><span lang="zh">我们不说“精准”。我们告诉你每个数有多准。</span><span lang="en">We don’t say “precise”. We tell you how precise.</span></h2>
-    <p class="lede"><span lang="zh">每个数字都标明来源和把握。精度没被证明的数字，只显示趋势，不触发预警。</span><span lang="en">Every number carries its source and confidence. A number whose accuracy isn’t proven shows as a trend only and never triggers an alert.</span></p>
+    <div class="eyebrow"><i></i><span lang="zh">产品设计</span><span lang="en">Device design</span></div>
+    <h2><span lang="zh">围绕踝心，换个姿势练。</span><span lang="en">Three positions. One ankle centre.</span></h2>
    </div>
-   <div>
-    <h3><span lang="zh">我们要证明的三件事</span><span lang="en">Three things we have to prove</span></h3>
-    <div class="prove">
-     <div><span><span lang="zh">依从和剂量完成率，高于纸质训练单或纯 App</span><span lang="en">Adherence and dose completion beat a paper sheet or app alone</span><small><span lang="zh">未开始</span><span lang="en">Not started</span></small></span><span class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-     <div><span><span lang="zh">力量和活动度的测量，与实验室设备一致</span><span lang="en">Strength and range measurements agree with lab equipment</span><small><span lang="zh">假人样机实验准备中</span><span lang="en">Dummy-rig tests in preparation</span></small></span><span class="prog" aria-hidden="true"><i class="y"></i><i></i><i></i><i></i></span></div>
-     <div><span><span lang="zh">少去门诊，结局不比常规差</span><span lang="en">Fewer clinic visits, outcomes no worse than usual care</span><small><span lang="zh">未开始 · 参照上海跟腱 RCT 的非劣效设计</span><span lang="en">Not started · modelled on the Shanghai Achilles non-inferiority RCT</span></small></span><span class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+   <a href="#model3d" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg> <span lang="zh">查看 3D 样机</span><span lang="en">Explore in 3D</span></a>
+  </div>
+  <div class="product-layout">
+   <div class="visual">
+    <div class="plate" id="anat"><img src="img/lat.png" alt="AnkleFlow v7" width="440" height="300"></div>
+    <div id="roll" hidden>
+     <svg id="rollsvg" viewBox="0 0 640 360" aria-hidden="true"></svg>
+     <div class="slider"><label for="rollr"><span lang="zh">小腿倾角</span><span lang="en">Calf angle</span> <b id="rolla">30°</b></label>
+      <input id="rollr" type="range" min="0" max="55" step="1" value="30">
+      <button id="rollplay" aria-pressed="false"><span><span lang="zh">自动演示</span><span lang="en">Play</span></span><span><span lang="zh">暂停</span><span lang="en">Pause</span></span></button>
+     </div>
+    </div>
+    <div id="detail-image" hidden><img src="img/cu_rocker.png" alt="AnkleFlow" width="640" height="602" loading="lazy"></div>
+    <div class="plate-caption"><span id="plate-label"><span lang="zh">点击标记查看部件</span><span lang="en">Select a marker</span></span><span><span lang="zh">概念设计</span><span lang="en">Concept</span> / V7</span></div>
+   </div>
+   <div class="explore">
+    <div class="selector" role="group" aria-label="产品设计 / Device design">
+     <button data-panel="design" aria-pressed="true"><span lang="zh">结构</span><span lang="en">Anatomy</span></button>
+     <button data-panel="postures" aria-pressed="false"><span lang="zh">姿态</span><span lang="en">Posture</span></button>
+     <button data-panel="safety" aria-pressed="false"><span lang="zh">安全</span><span lang="en">Safety</span></button>
+    </div>
+    <div class="panel" id="design">
+     <h3><span lang="zh">两个转轴，四个方向</span><span lang="en">Two axes, four directions</span></h3>
+     <p><span lang="zh">一个轴负责脚尖向上和向下，另一个轴带动足底向内和向外。选择部件，了解它的作用。</span><span lang="en">One axis moves the foot up and down. The other tilts the sole in and out. Select a component to see what it does.</span></p>
+     <div id="plist"></div>
+     <div class="pin-info" aria-live="polite" id="pin-info"></div>
+    </div>
+    <div class="panel" id="postures" hidden>
+     <h3><span lang="zh">三面滚壳，三种支撑</span><span lang="en">Three faces on one rocker</span></h3>
+     <p><span lang="zh">从卧床到坐姿，滚壳依靠三个面支撑。踝心到每个支撑面的设计距离均为 179 mm。拖动滑块查看过渡。</span><span lang="en">Three contact faces support the rocker. Each is designed to sit 179 mm from the ankle centre. Drag the slider to see the transition.</span></p>
+     <div id="roll-seg">
+      <button data-a="0"><img src="img/side_bed.png" loading="lazy" alt="">0° <span lang="zh">卧床</span><span lang="en">Bed</span></button>
+      <button data-a="30" aria-pressed="true"><img src="img/side_recline.png" loading="lazy" alt="">30° <span lang="zh">半躺</span><span lang="en">Recline</span></button>
+      <button data-a="55"><img src="img/side_chair.png" loading="lazy" alt="">55° <span lang="zh">坐姿</span><span lang="en">Chair</span></button>
+     </div>
+    </div>
+    <div class="panel" id="safety" hidden>
+     <h3><span lang="zh">主动控制与机械保护</span><span lang="en">Controls and physical limits</span></h3>
+     <p><span lang="zh">以下保护措施仍处于设计阶段，需经过台架和故障测试。</span><span lang="en">Proposed safeguards still require bench and fault testing.</span></p>
+     <div class="gallery">
+      <button data-photo="rocker" aria-pressed="true"><span lang="zh">机械限位</span><span lang="en">Mechanical limits</span></button>
+      <button data-photo="strap" aria-pressed="false"><span lang="zh">急停</span><span lang="en">Stop</span></button>
+      <button data-photo="clock" aria-pressed="false"><span lang="zh">布线</span><span lang="en">Cabling</span></button>
+      <button data-photo="guard" aria-pressed="false"><span lang="zh">底护板</span><span lang="en">Guard</span></button>
+     </div>
+     <div id="gallery-info" class="pin-info" aria-live="polite"></div>
     </div>
    </div>
   </div>
-  <div class="grades">
-   <div class="A"><b>A</b><span lang="zh">测量级：精度已证明小于最小可检测变化的一半。可以进入建议和预警。</span><span lang="en">Measured: accuracy proven below half the minimal detectable change. Can drive advice and alerts.</span></div>
-   <div class="B"><b>B</b><span lang="zh">校正估算：用了摩擦校正，还没通过验证。只显示趋势，标“估算”。</span><span lang="en">Corrected estimate: friction-corrected but not yet validated. Shown as a trend, labelled “estimate”.</span></div>
-   <div class="C"><b>C</b><span lang="zh">仅记录：只存原始数据，不展示。</span><span lang="en">Recorded only: raw data kept, not shown.</span></div>
-  </div>
-  <p class="src"><span lang="zh">现状（2026-12）：打印样机验证装配和走线；软件全链路在虚拟患者上联调。还没有患者数据。</span><span lang="en">Status (Dec 2026): printed prototype checks assembly and wiring; the full software chain runs end-to-end on simulated patients. No patient data yet.</span></p>
- </div></div>
-
- <!-- 10 brand -->
- <div class="band dk" id="brand"><div class="wrap">
-  <div class="mark"><img src="img/logo.png" width="150" height="150" loading="lazy" alt=""><div class="nm">回步<small>AnkleFlow · Recovery, measured.</small></div></div>
-  <p class="lede" style="margin-top:28px;color:#C9CDD1"><span lang="zh">一次跟腱断裂、一次踝骨折之后，手术和石膏只是开始。真正决定你能不能回到球场的，是之后几个月在家里的每一次发力，而这段时间几乎没有人看着。回步让在家的每一次训练都有正确的剂量，让每一点进步都被看见，让你的康复师始终在另一端。</span><span lang="en">After an Achilles rupture or an ankle fracture, surgery and the cast are only the start. What decides whether you get back on court is every effort at home over the following months, and almost no one is watching. AnkleFlow gives every home session the right dose, makes every gain visible, and keeps your clinician on the other end.</span></p>
-  <div class="pillars">
-   <div><h4><span lang="zh">剂量</span><span lang="en">Dose</span></h4><span lang="zh">恢复是练出来的，不是等出来的。</span><span lang="en">Recovery is trained, not waited for.</span></div>
-   <div><h4><span lang="zh">诚实</span><span lang="en">Honest</span></h4><span lang="zh">每个数字写明来源和把握。</span><span lang="en">Every number shows its source and confidence.</span></div>
-   <div><h4><span lang="zh">有人</span><span lang="en">Human</span></h4><span lang="zh">助手提醒，康复师决定。</span><span lang="en">The assistant flags; the clinician decides.</span></div>
-   <div><h4><span lang="zh">安全</span><span lang="en">Safe</span></h4><span lang="zh">安全是设计出来的，看得见。</span><span lang="en">Safety you can see, built in.</span></div>
-  </div>
-  <div class="contact">
-   <div>
-    <h3 style="color:#F3F3EF"><span lang="zh">立项阶段，我们在找这些伙伴</span><span lang="en">At this stage we are looking for</span></h3>
-    <ul>
-     <li><span lang="zh">运动医学科、骨科和运动康复工作室：参与样机试用和方案设计</span><span lang="en">Sports medicine, orthopaedic and sports-rehab clinics to trial the prototype and shape the protocol</span></li>
-     <li><span lang="zh">研究合作：测量一致性与居家非劣效研究</span><span lang="en">Research partners for measurement agreement and home non-inferiority studies</span></li>
-     <li><span lang="zh">投资与产业合作方：索取立项资料</span><span lang="en">Investors and industry partners: request the project brief</span></li>
-    </ul>
-   </div>
-   <div>
-    <p style="color:#C9CDD1;margin:0 0 12px"><span lang="zh">按疗程租赁，经合作机构开处方。写下合作意向，发给项目组。</span><span lang="en">Rented per course, prescribed through partner clinics. Write a note and send it to the team.</span></p>
-    <a class="btn v" href="#partner"><span lang="zh">写合作意向</span><span lang="en">Get in touch</span></a>
-   </div>
-  </div>
- </div></div>
+  <details id="spec" class="fold">
+   <summary><span lang="zh">查看样机规格与验证状态</span><span lang="en">Prototype specifications and validation</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <p><span lang="zh">v7.2 三维模型含 41 个打印件，未展示电机、电路板等外购件。下表来自项目设计说明，各项性能尚未完成实测。</span><span lang="en">The v7.2 model shows 41 printed parts. Purchased components such as motors and circuit boards are omitted. Specifications come from the design brief and await testing.</span></p>
+   <dl id="spec-list"></dl>
+   <p><span lang="zh">设计中的保护措施还包括训练参数锁定、双轴联动限制、力矩突增检测、机械限矩和断电停机。</span><span lang="en">The design also includes plan limits, combined axis limits, torque spike detection, a mechanical torque limiter and a controlled stop on power loss.</span></p>
+  </details>
+ </div>
 </section>
-
-<!-- ============ WHY ============ -->
-<section data-view="why">
- <div class="band vh"><div class="wrap split" style="align-items:center">
+<section class="block software" id="app">
+ <div class="wrap split" id="clinicians">
   <div>
-  <span class="crumb"><span lang="zh">为什么</span><span lang="en">Why</span></span>
-  <h1 class="h1m"><span lang="zh">连库里，<br>也差点输给脚踝。</span><span lang="en">Even Curry nearly<br>lost to his ankle.</span></h1>
-  <p class="lede" style="margin-top:20px"><span lang="zh">2011 到 2012 年，斯蒂芬·库里的右踝反复扭伤：两次手术，一个赛季 66 场缺席 40 场。2012 年续约，勇士只敢给他 4 年 4400 万美元。</span><span lang="en">In 2011 and 2012 Stephen Curry kept spraining his right ankle: two operations, and 40 of 66 games missed in one season. When he signed his extension in 2012, the Warriors would only commit four years and $44 million.</span></p>
-  <p class="quote"><span lang="zh">“脚踝是这个数字的一大因素。他们得保护自己。”</span><span lang="en">“My ankle was a big factor in the number. They had to protect themselves a little bit.”</span><small class="src" style="display:block;margin-top:6px;font-weight:400">— <span lang="zh">库里谈 2012 年续约，Yahoo Sports</span><span lang="en">Curry on his 2012 extension, Yahoo Sports</span></small></p>
+   <div class="eyebrow"><i></i><span lang="zh">康复师端</span><span lang="en">Clinician app</span></div>
+   <h2><span lang="zh">在家练得怎么样？<br>打开今天的记录。</span><span lang="en">See what happened<br>at home.</span></h2>
+   <p><span lang="zh">演示使用 11 位虚拟患者的模拟数据。试着打开一条提醒，再查看患者的训练记录。</span><span lang="en">Explore simulated data for 11 fictional patients. Open an alert, then review a patient’s training history.</span></p>
+   <ol class="workflow">
+    <li><span lang="zh">查看疼痛与训练异常提醒</span><span lang="en">Review pain and training alerts</span></li>
+    <li><span lang="zh">对比活动角度、力矩和完成情况</span><span lang="en">Compare motion, torque and completion</span></li>
+    <li><span lang="zh">由康复师确认训练计划的调整</span><span lang="en">Approve plan changes as the clinician</span></li>
+   </ol>
+   <a class="btn inverse" id="open-demo" href="demo/index.html?l=zh#/today?lang=zh" target="_blank" rel="noopener"><span lang="zh">单独打开演示</span><span lang="en">Open full demo</span> <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
   </div>
-  <ol class="tl" aria-label="Stephen Curry ankle timeline">
-   <li class="hit"><time>2011.05</time><span class="k"><span lang="zh">第一次右踝手术</span><span lang="en">First right-ankle operation</span></span><span class="d"><span lang="zh">修复反复扭伤造成的踝关节不稳</span><span lang="en">To repair instability left by repeated sprains</span></span></li>
-   <li class="hit"><time>2011–12</time><span class="k"><span lang="zh">66 场缺席 <em>40</em> 场</span><span lang="en"><em>40</em> of 66 games missed</span></span><span class="d"><span lang="zh">右踝一再扭伤</span><span lang="en">Sprain after sprain</span></span></li>
-   <li class="hit"><time>2012.04</time><span class="k"><span lang="zh">第二次右踝手术</span><span lang="en">Second right-ankle operation</span></span></li>
-   <li class="hit"><time>2012.10</time><span class="k"><span lang="zh">4 年 4400 万美元的“打折”续约</span><span lang="en">A discounted 4-year, $44M extension</span></span><span class="d"><span lang="zh">球队顾虑他的脚踝</span><span lang="en">The team was wary of his ankle</span></span></li>
-   <li class="up"><time><span lang="zh">之后</span><span lang="en">Then</span></time><span class="k"><span lang="zh">一套<em>每天</em>的系统训练</span><span lang="en">A <em>daily</em>, systematic programme</span></span><span class="d"><span lang="zh">体能团队设计、计量、盯着练</span><span lang="en">Designed, measured and watched by a performance team</span></span></li>
-   <li class="up"><time>2015 · 2016</time><span class="k"><span lang="zh">连续两年 MVP</span><span lang="en">Back-to-back MVPs</span></span><span class="d"><span lang="zh">2016 年全票当选</span><span lang="en">The 2016 vote was unanimous</span></span></li>
-  </ol>
- </div></div>
-
- <div class="band dk"><div class="wrap">
-  <h2><span lang="zh">把他带回来的不是休息，是一套系统。</span><span lang="en">What brought him back wasn’t rest. It was a system.</span></h2>
-  <p class="lede" style="color:#C9CDD1"><span lang="zh">勇士的体能团队重做了他的训练：先把髋、臀和核心练强，让脚踝少受冲击；再练单腿控制和平衡，一天一天加量。每次练什么、练多少、练得对不对，都有专业的人设计和看着。</span><span lang="en">The Warriors’ performance staff rebuilt his training: hips, glutes and core first, so the ankle takes less of the load; then single-leg control and balance, progressed day by day. What he did, how much, and whether he did it right was designed and watched by professionals.</span></p>
-  <div class="cards">
-   <div><b class="n">01</b><h4><span lang="zh">方案</span><span lang="en">A plan</span></h4><span lang="zh">按他的身体设计，不是网上的一张动作图。</span><span lang="en">Designed for his body, not a picture of exercises from the internet.</span></div>
-   <div><b class="n">02</b><h4><span lang="zh">剂量</span><span lang="en">A dose</span></h4><span lang="zh">每天练，按计划加量。练多少、多重，都有数。</span><span lang="en">Every day, progressed on schedule. How much and how hard is always known.</span></div>
-   <div><b class="n">03</b><h4><span lang="zh">反馈</span><span lang="en">Feedback</span></h4><span lang="zh">每一次都有人看，不对就马上调。</span><span lang="en">Someone sees every session and adjusts straight away.</span></div>
+  <div class="demo-area">
+   <div class="phone"><iframe title="康复师端交互演示 / Interactive clinician demo" id="demo"></iframe></div>
+   <button class="restart" id="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> <span lang="zh">重置演示</span><span lang="en">Reset demo</span></button>
   </div>
-  <p class="src" style="color:#8b9096"><span lang="zh">据 ESPN（2015、2016）、NBA.com、Yahoo Sports 公开报道整理。本项目与库里及金州勇士队无任何关联。</span><span lang="en">Compiled from public reporting by ESPN (2015, 2016), NBA.com and Yahoo Sports. This project has no connection with Stephen Curry or the Golden State Warriors.</span></p>
- </div></div>
-
- <div class="band"><div class="wrap split">
-  <div>
-  <h2><span lang="zh">库里有一个团队。<br>普通人只有一张动作单。</span><span lang="en">Curry had a team.<br>Most people get a sheet of exercises.</span></h2>
-  <p class="lede" style="margin-top:20px"><span lang="zh">跟腱断裂、踝骨折比扭伤更重，恢复以月计。可大多数人出院时只拿到一张动作单，几周后复诊一次。知道该练，但没人看着时练不够、练不对，或者怕练。缺的不是方案，是剂量。</span><span lang="en">An Achilles rupture or an ankle fracture is worse than a sprain, and recovery takes months. Yet most people leave hospital with a sheet of exercises and a follow-up weeks away. They know they should train, but with no one watching they do too little, do it wrong, or are afraid to. The plan isn’t missing. The dose is.</span></p>
-  </div>
-  <div class="big6"><b>6</b><span><span lang="zh">/100<br>受伤的人里，把康复训练练完的人数</span><span lang="en">/100<br>injured people who finish their rehab</span></span></div>
- </div></div>
-
- <div class="band dk"><div class="wrap split" style="align-items:start">
-  <div>
-   <h2><span lang="zh">一路掉队：从受伤到练完</span><span lang="en">Dropping out, from injury to finished rehab</span></h2>
-   <div class="bars" id="funnel"></div>
-   <p class="src"><span lang="zh">北京体育大学 2026，284 名急性肌骨损伤者（PMID 41773255）。伤后 1 年，46.9% 改变了运动习惯。</span><span lang="en">Beijing Sport University 2026, 284 people with acute musculoskeletal injuries (PMID 41773255). At one year, 46.9% had changed how they play sport.</span></p>
-  </div>
-  <div>
-   <h2><span lang="zh">在家练有效，但没人练完</span><span lang="en">Home training works, but nobody finishes it</span></h2>
-   <div class="bars" id="adh"></div>
-   <p class="src"><span lang="zh">Hupperets BMJ 2009：无人监督的 8 周居家平衡训练让 1 年复发率从 33% 降到 22%，但完全依从只有 23%。trAPP（BJGP 2024）：纯 App，依从 5/82，对防复发无效。van Reijen 2016：App 与纸质手册依从相同。有提升的方案都带真人远程联系。</span><span lang="en">Hupperets, BMJ 2009: unsupervised 8-week home balance training cut one-year recurrence from 33% to 22%, yet only 23% fully complied. trAPP (BJGP 2024): app only, adherence 5/82, no effect on recurrence. van Reijen 2016: app and paper booklet, same adherence. The programmes that did better all had remote contact with a real person.</span></p>
-  </div>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">多去门诊，结局没有更好</span><span lang="en">More clinic visits didn’t improve outcomes</span></h2>
-  <p class="lede"><span lang="zh">三项随机对照试验都显示，增加有监督的门诊康复没有带来有意义的增量；跟腱术后在家用 App 训练，不比每周去门诊差。答案不是“多去医院”，而是“在家练够、练对”。</span><span lang="en">Three randomised trials found that adding supervised clinic rehab made no meaningful difference, and home training with an app after Achilles repair was no worse than weekly clinic visits. The answer isn’t more hospital time; it’s enough of the right training at home.</span></p>
-  <div class="cards" id="rcts"></div>
- </div></div>
-
- <div class="band wh"><div class="wrap split" style="align-items:start">
-  <div>
-   <h2><span lang="zh">跟腱断裂之后，路很长</span><span lang="en">After an Achilles rupture, the road is long</span></h2>
-   <div class="keys" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div><b><span lang="zh">8.1 个月</span><span lang="en">8.1 months</span></b><span lang="zh">术后平均回到运动，回归率 77%</span><span lang="en">average return to sport after surgery; 77% return</span></div>
-    <div><b>10–35%</b><span lang="zh">1 年后提踵力量仍差的幅度</span><span lang="en">heel-rise strength still missing at one year</span></div>
-   </div>
-   <p class="src"><span lang="zh">2025 系统综述（PMID 41164319）；2024 综述（PMC11022787）。头 6 个月肌腱会延长，与提踵功能负相关，所以早期最怕背屈过度。</span><span lang="en">2025 systematic review (PMID 41164319); 2024 review (PMC11022787). The tendon lengthens in the first six months, which hurts heel-rise function, so early over-dorsiflexion is the main fear.</span></p>
-  </div>
-  <div>
-   <h2><span lang="zh">每个痛点，一个回答</span><span lang="en">Each pain point, one answer</span></h2>
-   <div class="ans" id="ans"></div>
-  </div>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">市场上的产品，各做到一部分</span><span lang="en">What exists today does part of the job</span></h2>
-  <div class="cards" id="mkt"></div>
-  <p class="src"><span lang="zh">家用竞品调研，2026-12。四样同时做到的产品，我们没有查到。</span><span lang="en">Home-device market review, Dec 2026. We found no product that does all four.</span></p>
-  <a class="more" href="#product" style="margin-top:12px"><span lang="zh">回步怎么做</span><span lang="en">How AnkleFlow does it</span></a>
- </div></div>
+ </div>
 </section>
-
-<!-- ============ PRODUCT ============ -->
-<section data-view="product">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">产品</span><span lang="en">Product</span></span>
-   <h1><span lang="zh">每一个零件，<br>都绕着你的踝心转。</span><span lang="en">Everything turns<br>around your ankle.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">力矩在脚和小腿之间闭合，所以不需要底座，也不需要固定在床上。点图上的编号看每个部位。</span><span lang="en">Torque closes between your foot and calf, so there’s no base and nothing to clamp to the bed. Tap a number to see each part.</span></p>
+<section class="block about" id="about">
+ <div class="wrap split">
+  <div id="brand">
+   <img src="img/logo.png" loading="lazy" width="120" height="120" alt="AnkleFlow">
+   <h2><span lang="zh">回步，<br>回到自己的步伐。</span><span lang="en">Back to your<br>own stride.</span></h2>
+   <p><span lang="zh">我们关注跟腱断裂修复或踝骨折术后希望重返运动的人。回步正在研发，尚未开展患者验证。</span><span lang="en">We are designing AnkleFlow for people who want to return to sport after surgery for an Achilles rupture or ankle fracture. Clinical validation is pending.</span></p>
+   <a class="btn primary" href="#partner"><span lang="zh">参与合作</span><span lang="en">Work with us</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </div>
-  <div class="anat"><div class="fig" id="anat"><img src="img/lat.png" alt="AnkleFlow v7 lateral view with nine numbered parts" width="440" height="300"></div><p class="src" style="margin:8px 0 0;color:#6b7075"><span lang="zh">v7 概念设计，CAD 截图</span><span lang="en">v7 concept, CAD capture</span></p></div>
- </div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><ul class="plist" id="plist"></ul></div></div>
-
- <div class="band wh" id="model3d"><div class="wrap">
-  <h2><span lang="zh">转一转：v7.2 打印样机</span><span lang="en">Turn it around: the v7.2 print prototype</span></h2>
-  <p class="lede"><span lang="zh">这是送去打印的零件按装配位置拼起来的样子。拖动可以旋转；点角度，看它怎么绕着踝心滚到另一面。</span><span lang="en">These are the parts sent for printing, put together in their assembled positions. Drag to turn it; pick an angle to watch it roll around the ankle centre onto another face.</span></p>
-  <div class="v3">
-   <div class="v3fig">
-    <canvas id="v3c" tabindex="0" role="img" aria-label="3D model of the AnkleFlow v7.2 prototype. Drag or use the arrow keys to turn it."></canvas>
-    <div class="v3load" id="v3load"><span lang="zh">滑到这里时载入 3D 模型（约 1.6 MB）</span><span lang="en">The 3D model (about 1.6 MB) loads when you reach it</span></div>
-    <p class="v3hint"><span lang="zh">拖动或用方向键旋转</span><span lang="en">Drag or use the arrow keys</span></p>
-   </div>
-   <div>
-    <div class="seg" id="v3seg" role="group" aria-label="Posture">
-     <button type="button" data-a="0" aria-pressed="false"><b>0°</b><span lang="zh">卧床</span><span lang="en">Bed</span></button>
-     <button type="button" data-a="30" aria-pressed="true"><b>30°</b><span lang="zh">半躺</span><span lang="en">Recline</span></button>
-     <button type="button" data-a="55" aria-pressed="false"><b>55°</b><span lang="zh">坐椅</span><span lang="en">Chair</span></button>
-    </div>
-    <ul class="v3notes">
-     <li><b>41</b><span lang="zh">个打印件：33 个 PA12 结构件，8 个 TPU 防滑垫和限位胶垫</span><span lang="en">printed parts: 33 PA12 structural parts and 8 TPU anti-slip pads and stop cushions</span></li>
-     <li><b>179</b><span lang="zh">mm：踝心到地面的高度，三个角度都一样</span><span lang="en">mm from ankle centre to floor, the same at all three angles</span></li>
-    </ul>
-    <p class="src"><span lang="zh">电机、轴承、电路板和绑带等外购件没有画出来；小腿为示意。模型由 Fusion 导出的 STL 直接转换，未做美化。</span><span lang="en">Motors, bearings, boards, straps and other bought-in parts are not shown; the calf is illustrative. The model is converted straight from the STL files exported from Fusion, with no retouching.</span></p>
-   </div>
+  <div class="roadmap">
+   <div><b><span lang="zh">当前阶段</span><span lang="en">In development</span></b><h3><span lang="zh">打印样机与软件联调</span><span lang="en">Prototype and app integration</span></h3><p><span lang="zh">核对 v7.2 样机的装配与走线，用模拟数据测试康复师端。</span><span lang="en">Checking v7.2 assembly and wiring, and testing clinician workflows with simulated data.</span></p></div>
+   <div><b><span lang="zh">下一步</span><span lang="en">Next</span></b><h3><span lang="zh">台架验证</span><span lang="en">Bench validation</span></h3><p><span lang="zh">计划用假肢模型测试保护装置，并与实验室仪器比对角度和力矩读数。</span><span lang="en">Test safeguards on a simulated limb and compare angle and torque readings with reference instruments.</span></p></div>
+   <div><b><span lang="zh">合作方向</span><span lang="en">Partnerships</span></b><h3><span lang="zh">临床研究与产业合作</span><span lang="en">Research and development partners</span></h3><p><span lang="zh">寻找运动医学、骨科和康复机构共同制定验证方案，探索按疗程租赁的可行性。</span><span lang="en">Seeking sports medicine, orthopaedic and rehabilitation teams to plan studies and assess rental by course of care.</span></p></div>
   </div>
- </div></div>
-
- <div class="band wh"><div class="wrap">
-  <h2><span lang="zh">规格</span><span lang="en">Specifications</span></h2>
-  <p class="mute"><span lang="zh">每一项标明状态：设计值、估算或目标。上市版只保留实测值。</span><span lang="en">Each line is marked as a design value, estimate or target. The launch version will list measured values only.</span></p>
-  <dl class="spec" id="spec"></dl>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">三种姿势，同一个踝心</span><span lang="en">Three postures, one ankle centre</span></h2>
-  <div class="post">
-   <figure><div class="hl"></div><img src="img/side_bed.png" alt="Bed posture side view" width="520" height="360"><figcaption><b>0°</b><span lang="zh">卧床 · 腿伸直，术后早期</span><span lang="en">Bed · leg straight, early after surgery</span></figcaption></figure>
-   <figure><div class="hl"></div><img src="img/side_recline.png" alt="Recliner posture side view" width="520" height="360"><figcaption><b>30°</b><span lang="zh">半躺 · 沙发、床头靠起</span><span lang="en">Recline · sofa or propped-up bed</span></figcaption></figure>
-   <figure><div class="hl"></div><img src="img/side_chair.png" alt="Chair posture side view" width="520" height="360"><figcaption><b>55°</b><span lang="zh">坐椅 · 腿斜伸，撑腿展开</span><span lang="en">Chair · leg angled, prop leg out</span></figcaption></figure>
-  </div>
-  <div class="next">
-   <a href="#app"><small><span lang="zh">软件</span><span lang="en">Software</span></small><span lang="zh">平板、康复师端和云端怎么配合</span><span lang="en">How tablet, clinician app and cloud work together</span></a>
-   <a href="#design"><small><span lang="zh">设计</span><span lang="en">Design</span></small><span lang="zh">为什么它像一件训练装备</span><span lang="en">Why it looks like training gear</span></a>
-   <a href="#safety"><small><span lang="zh">安全</span><span lang="en">Safety</span></small><span lang="zh">七道闸和数据隐私</span><span lang="en">Seven layers and data privacy</span></a>
-  </div>
- </div></div>
+ </div>
 </section>
-
-<!-- ============ SCIENCE ============ -->
-<section data-view="science">
- <div class="band vh"><div class="wrap">
-  <span class="crumb"><span lang="zh">原理</span><span lang="en">Science</span></span>
-  <h1><span lang="zh">不是“能做什么”，<br>是“只能这样做”。</span><span lang="en">Not what we could build.<br>What we had to.</span></h1>
-  <p class="lede" style="margin-top:20px"><span lang="zh">这一页不讲黑科技，只做两件事：从最底层的事实一步步推出每个设计决定（第一性原理）；再看每个决定解开了哪个矛盾（TRIZ）。</span><span lang="en">No magic here. Two things only: derive each design decision step by step from the most basic facts (first principles), then show which contradiction each decision resolves (TRIZ).</span></p>
- </div></div>
-
- <div class="band wh"><div class="wrap">
-  <h2><span lang="zh">第一性原理：四个事实 → 所以必须 → 所以这样设计</span><span lang="en">First principles: four facts → so we must → so we built</span></h2>
-  <div class="ladder" id="ladder"></div>
- </div></div>
-
- <div class="band dk"><div class="wrap">
-  <h2><span lang="zh">TRIZ：每个设计都在解一个矛盾</span><span lang="en">TRIZ: every design resolves a contradiction</span></h2>
-  <blockquote class="ifr" style="margin-top:18px"><small><span lang="zh">最终理想解（IFR）</span><span lang="en">Ideal final result (IFR)</span></small><span lang="zh">不需要底座的底座：让你自己的小腿当机架，让床当地面。</span><span lang="en">A base without a base: your own calf is the frame, the bed is the ground.</span></blockquote>
-  <h3 style="margin-top:30px;color:#F3F3EF"><span lang="zh">原本就有、没被用起来的资源</span><span lang="en">Resources already there, unused</span></h3>
-  <div class="res" id="res"></div>
-
-  <h3 style="margin-top:40px;color:#F3F3EF"><span lang="zh">技术矛盾与发明原理</span><span lang="en">Technical contradictions and inventive principles</span></h3>
-  <div class="scroll"><table class="stack" style="margin-top:10px">
-   <thead><tr><th><span lang="zh">想改善</span><span lang="en">Improve</span></th><th><span lang="zh">会恶化</span><span lang="en">Worsens</span></th><th><span lang="zh">发明原理</span><span lang="en">Principles</span></th><th><span lang="zh">回步的做法</span><span lang="en">What we did</span></th></tr></thead>
-   <tbody id="trz"></tbody>
-  </table></div>
-  <p class="src"><span lang="zh">编号按阿奇舒勒 39 个通用工程参数与 40 条发明原理。</span><span lang="en">Numbers refer to Altshuller’s 39 engineering parameters and 40 inventive principles.</span></p>
-
-  <h3 style="margin-top:40px;color:#F3F3EF"><span lang="zh">物理矛盾与分离方法</span><span lang="en">Physical contradictions and separation</span></h3>
-  <div class="phys" id="phys"></div>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">从 v5 到 v7：解开矛盾之后</span><span lang="en">From v5 to v7, after resolving the contradictions</span></h2>
-  <div class="bars" id="v5v7"></div>
-  <p class="src"><span lang="zh">v5 与 v7 均为 CAD 估算重量；目标为立项指标。</span><span lang="en">v5 and v7 are CAD weight estimates; target is the project goal.</span></p>
- </div></div>
+<section class="block faq" id="faq">
+ <div class="wrap">
+  <h2><span lang="zh">常见问题</span><span lang="en">Questions</span></h2>
+  <details class="fold"><summary><span lang="zh">现在可以买到或试用吗？</span><span lang="en">Can I buy or try the device?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">目前是研发样机，尚未向个人开放使用或销售，定价未定。欢迎机构参与验证方案讨论。</span><span lang="en">This prototype is not available for individual use or sale. Pricing is undecided. We welcome clinical partners for study planning.</span></p></details>
+  <details class="fold"><summary><span lang="zh">术后什么时候能开始训练？</span><span lang="en">When can training start after surgery?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">请由负责你的医生或康复师评估。网页展示的是机械姿态与设计参数，不能用作个人训练处方。</span><span lang="en">Ask your clinical team. The positions and specifications shown here describe the design and cannot prescribe a personal training plan.</span></p></details>
+  <details class="fold"><summary><span lang="zh">在家训练时，谁来调整阻力？</span><span lang="en">Who adjusts the resistance?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">按目前方案，康复师设置角度、阻力和次数。设备执行已确认的计划，增加负荷和更换阶段都需康复师确认。</span><span lang="en">In the proposed workflow, the clinician sets motion limits, resistance and repetitions, then approves changes in load or phase.</span></p></details>
+  <details class="fold"><summary><span lang="zh">康复师端的数据来自哪里？</span><span lang="en">Where do the app data come from?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">演示中所有训练记录、预警和趋势均为模拟数据。后续方案拟将训练记录提供给本人和获授权的临床团队。</span><span lang="en">All sessions, alerts and trends in this demo are simulated. The proposed system would share records with the patient and authorised clinical team.</span></p></details>
+  <details class="fold"><summary><span lang="zh">如何参与合作？</span><span lang="en">How do partnerships work?</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="zh">欢迎临床、科研、投资与产业伙伴</span><span lang="en">Clinical, research and industry partners can</span> <a href="#partner"><span lang="zh">生成合作留言</span><span lang="en">draft a message</span></a><span lang="zh">，复制后发给项目联系人。</span><span lang="en"> and share it with their project contact.</span></p></details>
+ </div>
 </section>
-
-<!-- ============ APP ============ -->
-<section data-view="app">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">软件</span><span lang="en">Software</span></span>
-   <h1 class="h1m"><span lang="zh">患者只管练，<br>康复师只看例外。</span><span lang="en">Patients just train.<br>Clinicians see the exceptions.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">患者端为“练得准”服务，不靠积分和打卡。康复师端每天只推需要处理的人，加量和换阶段都由康复师逐条确认。右边是康复师端的真实界面，可以直接点。</span><span lang="en">The patient side is about training accurately, not points or streaks. The clinician side surfaces only the people who need attention, and every progression is approved by the clinician. On the right is the real clinician app: tap around.</span></p>
-   <p class="src"><span lang="zh">演示模式：11 位虚拟患者、6 周数据，模拟时间 2026-12-13 09:00。改动不会保存。</span><span lang="en">Demo mode: 11 simulated patients, 6 weeks of data, simulated time 13 Dec 2026 09:00. Changes are not saved.</span></p>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot-main">
+   <a class="brand" href="#home"><img src="img/ankleflow.svg" width="46" height="46" alt=""><span lang="zh">回步</span><b>AnkleFlow</b></a>
+   <nav aria-label="Footer"><a href="#model3d"><span lang="zh">三维样机</span><span lang="en">3D model</span></a><a href="#safety"><span lang="zh">安全设计</span><span lang="en">Safety</span></a><a href="#spec"><span lang="zh">产品规格</span><span lang="en">Specs</span></a><a href="#science"><span lang="zh">文献与数据</span><span lang="en">Studies</span></a><a href="#faq"><span lang="zh">常见问题</span><span lang="en">FAQ</span></a><a href="#partner"><span lang="zh">合作咨询</span><span lang="en">Partner</span></a></nav>
+   <a href="#home" class="to-top" aria-label="回到顶部 / Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
-  <div class="demo"><div class="phone big"><iframe id="demo" title="Clinician app demo with simulated patients"></iframe></div></div>
- </div></div>
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">患者平板：开机就是今天的处方</span><span lang="en">Patient tablet: switch on, today’s plan is there</span></h2>
-  <div class="steps" id="pflow"></div>
-  <h3 style="margin-top:30px"><span lang="zh">周测日：6 步自动测试</span><span lang="en">Weekly test day: six automatic steps</span></h3>
-  <div class="steps six" id="wtest"></div>
-  <p class="src"><span lang="zh">另有安全问询（小腿痛肿、伤口、麻木、跌倒）、单腿提踵自数和 ATRS/OMAS 量表。</span><span lang="en">Plus a safety check (calf pain or swelling, wound, numbness, falls), a self-counted single-leg heel rise and the ATRS/OMAS scores.</span></p>
-
-  <h3 style="margin-top:34px"><span lang="zh">从设备到康复师</span><span lang="en">From device to clinician</span></h3>
-  <div class="arch">
-   <div data-p="UART"><h4><span lang="zh">设备主控</span><span lang="en">Device controller</span></h4><span lang="zh">2 台电机 · 4 个姿态传感器<br>安全链 · 处方验签<br>原始数据文件</span><span lang="en">2 motors · 4 motion sensors<br>Safety chain · plan verification<br>Raw data files</span></div>
-   <div data-p="MQTT"><h4><span lang="zh">患者平板</span><span lang="en">Patient tablet</span></h4><span lang="zh">训练界面 · 实时反馈<br>会话摘要 · 断网缓存<br>周测日自报</span><span lang="en">Training UI · live feedback<br>Session summary · offline cache<br>Weekly self-report</span></div>
-   <div data-p="REST"><h4><span lang="zh">云端</span><span lang="en">Cloud</span></h4><span lang="zh">处方签发（Ed25519）<br>指标 · 分级 · 预警<br>助手简报</span><span lang="en">Plan signing (Ed25519)<br>Metrics · grading · alerts<br>Assistant briefs</span></div>
-   <div><h4><span lang="zh">康复师端</span><span lang="en">Clinician app</span></h4><span lang="zh">企业微信 / Web<br>今天 · 患者 · 周报<br>加量逐条确认</span><span lang="en">WeCom / Web<br>Today · patients · weekly report<br>Each progression approved</span></div>
-   <div class="ret"><span lang="zh">签名处方：设备验签通过才执行</span><span lang="en">Signed plan: runs only after the device verifies it</span></div>
+  <div class="foot-note"><span>© 2026 AnkleFlow</span> <span lang="zh">研发预览 · 回步为中文工作名 · 本站不提供医疗建议</span><span lang="en">Prototype preview · 回步 is a working name · No medical advice</span></div>
+ </div>
+</footer>
+<dialog id="studio" aria-labelledby="studio-title">
+ <div class="studio-head">
+  <div><h2 id="studio-title">AnkleFlow <b>V7.2</b></h2>
+   <span lang="zh">41 个打印件 · 装配示意</span><span lang="en">41 printed parts · CAD assembly</span>
   </div>
- </div></div>
-
-
- <div class="band wh"><div class="wrap">
-  <h2><span lang="zh">康复师端：先分诊，再看细节</span><span lang="en">Clinician app: triage first, detail later</span></h2>
-  <div class="cards" id="cfeat"></div>
- </div></div>
-</section>
-
-<!-- ============ DESIGN ============ -->
-<section data-view="design">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">设计</span><span lang="en">Design</span></span>
-   <h1><span lang="zh">训练装备，<br>不是病房器械。</span><span lang="en">Training gear,<br>not ward equipment.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">目标用户是想回到球场的人，不是病人。它要放得进客厅，看起来像跑鞋和竞速装备，安全的地方一眼就看得见，线一根都看不见。</span><span lang="en">It’s made for people heading back to sport, not for patients. It should sit in a living room, look like running shoes and race gear, show its safety features at a glance and hide every wire.</span></p>
-  </div>
-  <figure class="cu hero-cu"><img src="img/cu_strap.png" alt="Front view: side-opening calf cradle with strap and the e-stop" width="640" height="622"><figcaption><span lang="zh">侧开口小腿托：从侧面放腿，扣上绑带即通电；急停从正面就看得到。</span><span lang="en">Side-opening calf cradle: lay the leg in from the side; buckling the strap powers it; the e-stop faces you.</span></figcaption></figure>
- </div></div>
- <div class="band wh"><div class="wrap">
-  <div>
-   <h2><span lang="zh">四条设计原则</span><span lang="en">Four design principles</span></h2>
-   <div class="ideas" id="ideas"></div>
-   <div class="sw">
-    <div><i style="background:#1b1c1d"></i><p><b><span lang="zh">哑光黑</span><span lang="en">Matte black</span></b><span lang="zh">底座、绑带</span><span lang="en">Base, straps</span></p></div>
-    <div><i style="background:repeating-linear-gradient(45deg,#2b2d2f 0 4px,#3a3d40 4px 8px)"></i><p><b><span lang="zh">碳纤维</span><span lang="en">Carbon fibre</span></b><span lang="zh">护罩、小腿托</span><span lang="en">Covers, cradle</span></p></div>
-    <div><i style="background:linear-gradient(135deg,#6E737A,#4A4E54)"></i><p><b><span lang="zh">枪灰阳极铝</span><span lang="en">Gunmetal</span></b><span lang="zh">会动的金属件</span><span lang="en">Moving metal</span></p></div>
-    <div><i style="background:#CDF33B"></i><p><b><span lang="zh">荧光黄绿</span><span lang="en">Volt</span></b><span lang="zh">会发光、可操作</span><span lang="en">Lit or operable</span></p></div>
-   </div>
-  </div>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">细节</span><span lang="en">Details</span></h2>
-  <div class="cus">
-   <figure class="cu"><img src="img/cu_rocker.png" alt="Rocker shell and index plate" width="640" height="602"><figcaption><span lang="zh">滚壳与分度板：弧以踝心为圆心；分度板给背屈第二道止挡。</span><span lang="en">Rocker shell and index plate: the arc is centred on the ankle; the plate adds a second dorsiflexion stop.</span></figcaption></figure>
-   <figure class="cu"><img src="img/cu_clock.png" alt="See-through view of the joint wiring" width="640" height="520"><figcaption><span lang="zh">透视：过关节的线卷成钟表弹簧，绕轴转动也不会被扯。</span><span lang="en">See-through: cables cross the joints as clockspring coils, so rotation never tugs them.</span></figcaption></figure>
-   <figure class="cu"><img src="img/cu_guard.png" alt="Underside guard" width="596" height="640"><figcaption><span lang="zh">底护板：滚壳下方封闭，被角和手指卷不进去。</span><span lang="en">Under-guard: the rocker underside is closed, so bedding and fingers can’t be drawn in.</span></figcaption></figure>
-   <figure class="cu"><img src="img/bed.png" alt="Three-quarter view in bed posture" width="440" height="400"><figcaption><span lang="zh">碳纤维侧护罩、枪灰轴承盘、荧光光带。</span><span lang="en">Carbon side cover, gunmetal bearing disc, lime light strip.</span></figcaption></figure>
-  </div>
-  <p class="src"><span lang="zh">v7 / v7.1 概念设计，CAD 截图。实物摄影在样机完成后替换。</span><span lang="en">v7 / v7.1 concept design, CAD captures. Replaced with photography once the prototype is built.</span></p>
- </div></div>
-</section>
-
-<!-- ============ SAFETY ============ -->
-<section data-view="safety">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">安全</span><span lang="en">Safety</span></span>
-   <h1><span lang="zh">安全是七道闸，<br>不是一行字。</span><span lang="en">Safety isn’t a line of copy.<br>It’s seven layers.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">在家里没人看着，安全只能内建。越往下的闸越不依赖软件：软件全部失效时，限矩器、硬限位和急停仍然有效。</span><span lang="en">At home no one is watching, so safety has to be built in. The lower the layer, the less it relies on software: if all software fails, the torque limiter, hard stops and e-stop still work.</span></p>
-  </div>
-  <div class="big6"><b>7</b><span><span lang="zh">道闸<br>3 道软件 · 2 道机械 · 2 道人和电源</span><span lang="en">layers<br>3 software · 2 mechanical · 2 person and power</span></span></div>
- </div></div>
- <div class="band dk"><div class="wrap">
-  <div class="layers" id="layers2"></div>
-  <div class="lk"><span class="a"><span lang="zh">软件</span><span lang="en">Software</span></span><span class="b"><span lang="zh">机械</span><span lang="en">Mechanical</span></span><span class="c"><span lang="zh">人和电源</span><span lang="en">Person and power</span></span></div>
- </div></div>
- <div class="band dk" style="border-top:1px solid #2a2d30"><div class="wrap">
-  <h2><span lang="zh">七道闸之外</span><span lang="en">Beyond the seven layers</span></h2>
-  <div class="cards" id="safex"></div>
- </div></div>
-
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">数据给谁看</span><span lang="en">Who sees the data</span></h2>
-  <div class="cards" id="priv"></div>
-  <p class="src"><span lang="zh">具体的隐私与合规条款在上市前确定。</span><span lang="en">Detailed privacy and regulatory terms will be set before launch.</span></p>
- </div></div>
-</section>
-
-<!-- ============ CLINICIANS ============ -->
-<section data-view="clinicians">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">康复师与机构</span><span lang="en">Clinicians and clinics</span></span>
-   <h1><span lang="zh">你开处方，<br>它在家里执行。</span><span lang="en">You prescribe.<br>It runs at home.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">回步把居家训练变成你看得到、调得动的疗程：剂量按处方执行，数据回到你手上，每天只推需要你处理的人。</span><span lang="en">AnkleFlow turns home training into a course you can see and adjust: the dose follows your prescription, the data comes back to you, and each day you see only the people who need you.</span></p>
-   <div class="ctas"><a class="btn v" href="#partner"><span lang="zh">申请参与试用</span><span lang="en">Join the pilot</span></a><a class="btn g" href="#app"><span lang="zh">试试康复师端</span><span lang="en">Try the clinician app</span></a></div>
-  </div>
-  <div class="phones"><div class="phone"><img lang="zh" src="img/app_today_zh.png" alt="康复师端今日页：1 条红色提醒置顶，其余按需处理排序"><img lang="en" src="img/app_today_en.png" alt="Clinician app Today screen: one red alert pinned at the top, the rest sorted by need"><p><span lang="zh">今天谁需要我</span><span lang="en">Who needs me today</span></p></div></div>
- </div></div>
- <div class="band wh"><div class="wrap">
-  <h2><span lang="zh">你的一个疗程</span><span lang="en">One course, from your side</span></h2>
-  <div class="steps" id="cweek"></div>
- </div></div>
- <div class="band"><div class="wrap">
-  <h2><span lang="zh">怎么合作：经机构开处方，按疗程租赁</span><span lang="en">How it works: prescribed by clinics, rented per course</span></h2>
-  <div class="chain" id="biz"></div>
-  <p class="src"><span lang="zh">价格在试租之后确定。设备在机构间轮转，回收后清洁消毒。</span><span lang="en">Pricing will be set after the pilot rentals. Devices rotate between clinics and are cleaned and disinfected on return.</span></p>
-  <a class="more" href="#faq" style="margin-top:6px"><span lang="zh">常见问题</span><span lang="en">Common questions</span></a>
- </div></div>
- <div class="band dk" id="partner"><div class="wrap split" style="align-items:start">
-  <div>
-   <h2><span lang="zh">合作意向</span><span lang="en">Get in touch</span></h2>
-   <p class="lede" style="color:#C9CDD1"><span lang="zh">立项阶段，我们在找参与样机试用的运动医学科、骨科和运动康复工作室，研究合作方，以及投资与产业伙伴。</span><span lang="en">At this stage we’re looking for sports medicine, orthopaedic and sports-rehab clinics to trial the prototype, research partners, and investors and industry partners.</span></p>
-   <p class="src"><span lang="zh">立项预览版没有后台，页面不会保存或发送你填的内容：它只帮你生成一段留言，由你自己发给项目组。请不要填写病历或伤情细节。</span><span lang="en">This preview has no back end: the page doesn’t store or send anything. It only turns your entry into a message for you to send to the team yourself. Please don’t include medical records or injury details.</span></p>
-  </div>
-  <form id="pform" class="form" novalidate>
+  <button class="close" aria-label="退出全屏 / Exit view" autofocus><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+ </div>
+ <div class="studio-settings">
+  <button id="spin" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>
+   <span><span lang="zh">自动旋转</span><span lang="en">Orbit</span></span>
+   <span><span lang="zh">停止旋转</span><span lang="en">Stop</span></span>
+  </button>
+  <label for="progress"><span lang="zh">拆解进度</span><span lang="en">Separation</span></label>
+  <input type="range" min="0" max="100" step="1" value="0" id="progress">
+ </div>
+</dialog>
+<dialog id="partner" aria-labelledby="partner-title">
+ <button class="close" aria-label="关闭 / Close"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+ <h2 id="partner-title"><span lang="zh">合作咨询</span><span lang="en">Partnerships</span></h2>
+ <p><span lang="zh">仅在本地生成留言，请复制后发给项目联系人。不会自动发送，请勿填写病历或伤情。</span><span lang="en">Create a local draft to copy and share with your project contact. Nothing is sent automatically. Omit health information.</span></p>
+<form id="pform" class="form" novalidate>
    <div class="f2">
     <label for="f-name"><span lang="zh">称呼</span><span lang="en">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
     <label for="f-org"><span lang="zh">机构 / 单位</span><span lang="en">Organisation</span><input id="f-org" name="org" autocomplete="organization"></label>
@@ -935,437 +284,9 @@ section[data-view].on{display:block}
    <label for="f-contact"><span lang="zh">联系方式（电话、微信或邮箱）</span><span lang="en">Contact (phone, WeChat or email)</span><input id="f-contact" name="contact" required></label>
    <label for="f-msg"><span lang="zh">想了解或想合作的内容</span><span lang="en">What you’d like to discuss</span><textarea id="f-msg" name="msg" rows="4"></textarea></label>
    <label class="chk" for="f-ok"><input type="checkbox" id="f-ok" name="ok" required><span><span lang="zh">同意项目组用以上信息联系我</span><span lang="en">The team may contact me using these details</span></span></label>
-   <button class="btn v" type="submit" id="f-send"><span lang="zh">生成留言</span><span lang="en">Create message</span></button>
+   <button class="btn primary" type="submit" id="f-send"><span lang="zh">生成留言</span><span lang="en">Create message</span></button>
    <div id="f-out" class="fout" role="status" aria-live="polite"></div>
   </form>
- </div></div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section data-view="faq">
- <div class="band"><div class="wrap">
-  <span class="crumb"><span lang="zh">常见问题</span><span lang="en">FAQ</span></span>
-  <h1 class="h1m"><span lang="zh">从开处方，<br>到还回设备。</span><span lang="en">From prescription<br>to sending it back.</span></h1>
-  <div class="steps" style="margin-top:28px">
-   <div><b><span lang="zh">评估开处方</span><span lang="en">Assessment</span></b><span lang="zh">康复师评估后，选伤种模板和阶段</span><span lang="en">Your clinician assesses you and picks a template and stage</span></div>
-   <div><b><span lang="zh">租用</span><span lang="en">Rental</span></b><span lang="zh">经合作机构按疗程租用，交押金</span><span lang="en">Rent for the course through a partner clinic, with a deposit</span></div>
-   <div><b><span lang="zh">送到家</span><span lang="en">Delivery</span></b><span lang="zh">设备送到家，开机就是今天的处方</span><span lang="en">Delivered to your home; switch on and today’s plan is there</span></div>
-   <div><b><span lang="zh">练与测</span><span lang="en">Train and test</span></b><span lang="zh">每天按处方练，周日自动测试，康复师每周看</span><span lang="en">Train daily as prescribed, test every Sunday, reviewed weekly</span></div>
-   <div><b><span lang="zh">还回</span><span lang="en">Return</span></b><span lang="zh">疗程结束回收，清洁消毒后给下一位</span><span lang="en">Collected at the end, cleaned and disinfected for the next person</span></div>
-  </div>
- </div></div>
- <div class="band wh"><div class="wrap">
-  <div class="faq">
-   <div>
-   <h3><span lang="zh">受伤的人问</span><span lang="en">From patients</span></h3>
-   <details><summary><span><span lang="zh">刚做完手术，什么时候能开始用？</span><span lang="en">I’ve just had surgery. When can I start?</span></span></summary><p><span lang="zh">由你的康复师决定。设备有卧床姿势，腿伸直就能练，所以术后早期也能用。处方锁按伤种和阶段限制角度和力，例如跟腱修复后 0–8 周，背屈不超过 0°。</span><span lang="en">Your clinician decides. The device has a bed posture you can use with your leg straight, so it works early after surgery. The prescription lock limits angle and force by injury and stage: for example, no dorsiflexion past 0° in weeks 0–8 after Achilles repair.</span></p></details>
-   <details><summary><span><span lang="zh">练的时候疼怎么办？</span><span lang="en">What if it hurts while I train?</span></span></summary><p><span lang="zh">手持器上有疼痛键，随时可以按，练完还会请你给疼痛打分。疼痛持续偏高，系统会自动减量并提醒康复师；静息痛达到红色线，当天自动停训，要康复师处理后才能恢复。</span><span lang="en">Press the pain button on the handset at any time, and you rate your pain after each session. If pain stays high, the system lowers the load and alerts your clinician. If rest pain crosses the red line, training stops for the day until a clinician has dealt with it.</span></p></details>
-   <details><summary><span><span lang="zh">每天要练多久？</span><span lang="en">How long do I train each day?</span></span></summary><p><span lang="zh">按处方。单次不超过 30 分钟，穿戴 1 分钟以内。开机就是今天的处方，不用自己设置。</span><span lang="en">As prescribed. Each session is 30 minutes at most, and putting it on takes under a minute. Switch it on and today’s plan is already there; nothing to set up.</span></p></details>
-   <details><summary><span><span lang="zh">会不会把我练伤？</span><span lang="en">Could it hurt me?</span></span></summary><p><span lang="zh">安全是七道闸，越往下越不依赖软件。软件全部失效时，限矩器、硬限位和急停仍然有效；拔掉手持器等于按下急停。</span><span lang="en">Safety is seven layers, each one less dependent on software. If all the software fails, the torque limiter, hard stops and e-stop still work, and unplugging the handset is the same as pressing the e-stop.</span></p></details>
-   <details><summary><span><span lang="zh">谁能看到我的数据？</span><span lang="en">Who can see my data?</span></span></summary><p><span lang="zh">数据回到给你开处方的康复师。你自己可以查看和导出。红色预警全机构可见，保证有人接手；黄色提醒只给负责你的康复师。</span><span lang="en">Your data goes back to the clinician who prescribed. You can view and export it yourself. Red alerts are visible clinic-wide so someone always picks them up; amber alerts go only to your own clinician.</span></p></details>
-   <details><summary><span><span lang="zh">在哪里用？需要什么？</span><span lang="en">Where do I use it, and what does it need?</span></span></summary><p><span lang="zh">床上、半躺或椅子上都行，滚到对应的一面就换好姿势，不用工具。插电使用（DC 24 V 外接适配器），没有电池。目前整机约 7.3 kg，目标 6 kg 以内。</span><span lang="en">In bed, reclined or in a chair: roll it onto the matching face and the posture is set, no tools. It plugs in (an external DC 24 V adapter) and has no battery. It currently weighs about 7.3 kg; the target is 6 kg or less.</span></p></details>
-   <details><summary><span><span lang="zh">怎么拿到？多少钱？</span><span lang="en">How do I get one, and what does it cost?</span></span></summary><p><span lang="zh">经合作机构开处方，按疗程租用，交押金后送到家。价格在试租之后确定。</span><span lang="en">Through a partner clinic: they prescribe it, you rent it for the course with a deposit, and it is delivered to your home. Pricing will be set after the pilot rentals.</span></p></details>
-   </div>
-   <div>
-   <h3><span lang="zh">康复师问</span><span lang="en">From clinicians</span></h3>
-   <details><summary><span><span lang="zh">适合哪些伤？</span><span lang="en">Which injuries is it for?</span></span></summary><p><span lang="zh">首先是跟腱断裂和踝骨折术后、想回到运动的人。卧床姿势让术后早期也能开始。</span><span lang="en">First, people recovering from an Achilles rupture or ankle fracture who want to get back to sport. The bed posture lets them start early after surgery.</span></p></details>
-   <details><summary><span><span lang="zh">处方怎么开？</span><span lang="en">How do I prescribe?</span></span></summary><p><span lang="zh">选伤种模板和阶段，设定角度、力量和次数。处方签名后下发，设备验签才执行。</span><span lang="en">Pick an injury template and stage, then set the angles, force and repetitions. You sign the prescription before it is sent, and the device checks the signature before it runs it.</span></p></details>
-   <details><summary><span><span lang="zh">每天要花我多少时间？</span><span lang="en">How much of my day does it take?</span></span></summary><p><span lang="zh">打开就是“今天谁需要我”：红色先处理，黄色看一眼，没事的人不打扰你。演示里 11 位患者约 14 分钟。</span><span lang="en">You open it to “who needs me today”: red first, a glance at amber, and patients who are fine don’t interrupt you. In the demo, 11 patients take about 14 minutes.</span></p></details>
-   <details><summary><span><span lang="zh">加量由谁决定？</span><span lang="en">Who decides when to progress?</span></span></summary><p><span lang="zh">你。助手会根据数据提出建议，但每一次加量和换阶段都要你逐条确认。</span><span lang="en">You do. The assistant suggests progressions from the data, but every load increase and stage change waits for your approval.</span></p></details>
-   <details><summary><span><span lang="zh">数据靠得住吗？</span><span lang="en">Can I trust the numbers?</span></span></summary><p><span lang="zh">电机既当阻力源又当测力计，每周日自动做 6 步测试。一个读数会和上周、期望范围和最小可检测变化放在一起看，而不是单独给一个数。</span><span lang="en">The motor is both the resistance and the dynamometer, and a 6-step test runs automatically every Sunday. Each reading is shown against last week, the expected range and the minimal detectable change, never on its own.</span></p></details>
-   <details><summary><span><span lang="zh">现在能用了吗？</span><span lang="en">Can I use it now?</span></span></summary><p><span lang="zh">还不能。现在是 v7.2 打印样机，软件在虚拟患者上联调，下一步是假人样机实验，还没有患者数据。我们在找愿意参与样机试用的机构。</span><span lang="en">Not yet. It is a v7.2 printed prototype, the software is being integrated against simulated patients, and the next step is testing on a dummy leg. There is no patient data yet. We are looking for clinics to join the prototype trials.</span></p></details>
-   </div>
-  </div>
-  <p class="src"><span lang="zh">答案按当前设计写，样机实验后会更新。没有回答你的问题？</span><span lang="en">Answers reflect the current design and will be updated after prototype testing. Question not here?</span> <a href="#partner"><span lang="zh">写给我们</span><span lang="en">Write to us</span></a></p>
- </div></div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section data-view="about">
- <div class="band vh"><div class="wrap split">
-  <div>
-   <span class="crumb"><span lang="zh">关于</span><span lang="en">About</span></span>
-   <h1><span lang="zh">把恢复<br>练回来。</span><span lang="en">Recovery,<br>measured.</span></h1>
-   <p class="lede" style="margin-top:20px"><span lang="zh">手术和石膏只是开始。真正决定你能不能回到球场的，是之后几个月在家里的每一次发力，而这段时间几乎没有人看着。我们想让这段时间被看见。</span><span lang="en">Surgery and the cast are only the start. What decides whether you get back on court is every effort at home over the following months, when almost no one is watching. We want that time to be seen.</span></p>
-  </div>
-  <div class="logobox"><img src="img/logo.png" width="190" height="190" loading="lazy" alt="AnkleFlow"><p><span lang="zh">深蓝色的线条勾勒出脚踝，青绿色的圆点标出踝心。两道弧线绕着踝心展开，像脚踝重新顺畅地动起来。</span><span lang="en">Navy lines trace the ankle, and a teal dot marks the centre of the joint. Two sweeping curves capture the motion of an ankle moving freely again.</span></p></div>
- </div></div>
- <div class="band dk"><div class="wrap">
-  <h2><span lang="zh">我们相信的四件事</span><span lang="en">Four things we believe</span></h2>
-  <div class="cards" id="beliefs"></div>
- </div></div>
- <div class="band"><div class="wrap split" style="align-items:start">
-  <div>
-   <h2><span lang="zh">名字</span><span lang="en">The name</span></h2>
-   <p class="lede"><span lang="zh">回步：回到你原来的步伐。AnkleFlow：脚踝重新顺畅地动起来，也是练法本身：每天一点、持续不断，而不是偶尔一次的猛练。两个名字都讲结果，不带“医”“疗”字样，因为我们的用户想的是回场，不是看病。</span><span lang="en">回步 means “back to your stride”. AnkleFlow is an ankle that moves freely again, and also the way you get there: a steady flow of daily training, not the occasional hard session. Both names are about the outcome, with no medical words in them, because our users are thinking about getting back to play, not about being patients.</span></p>
-   <p class="src"><span lang="zh">中文名“回步”为工作名；中英文名商标检索进行中。</span><span lang="en">回步 is a working name; trademark searches for both names are in progress.</span></p>
-  </div>
-  <div>
-   <h2><span lang="zh">我们怎么说话</span><span lang="en">How we talk</span></h2>
-   <div class="voice" id="voice"></div>
-  </div>
- </div></div>
-</section>
-</main>
-
-<footer class="band dk" style="padding-block:40px"><div class="wrap">
- <div><a class="brand" href="#home" style="color:#F3F3EF"><img src="img/ankleflow.svg" width="40" height="40" alt="">回步 <small>AnkleFlow</small></a><p class="mute" style="margin-top:10px">© 2026 · <span lang="zh">中文名为工作名</span><span lang="en">回步 is a working name</span></p><nav class="flinks" aria-label="Footer"><a href="#faq"><span lang="zh">常见问题</span><span lang="en">FAQ</span></a><a href="#partner"><span lang="zh">合作</span><span lang="en">Partner</span></a><a href="#about"><span lang="zh">关于</span><span lang="en">About</span></a></nav></div>
- <p class="mute" style="margin:0"><span lang="zh">立项预览版，仅限链接访问。产品图为 v7 CAD 截图（概念设计），读数为示意，规格为设计值或估算。还没有患者数据。上市前所有用语将经过合规审查。</span><span lang="en">Project preview, link access only. Product images are v7 CAD captures (concept design), readings are illustrative, specs are design values or estimates. No patient data yet. All wording will go through regulatory review before launch.</span></p>
-</div></footer>
-
-<script>
-{
-const $=id=>document.getElementById(id);
-const t=(z,e)=>`<span lang="zh">${z}</span><span lang="en">${e}</span>`;
-const root=document.documentElement;
-
-/* dots */
-$('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<6?'d':i<23?'s':''}"></i>`).join('');
-
-/* gap chart */
-const lo=Math.log10(20),hi=Math.log10(5e5),pos=v=>(Math.log10(v)-lo)/(hi-lo)*100;
-const hole=`<div class="hole" style="left:${pos(900)}%;width:${pos(150000)-pos(900)}%"></div>`;
-const gap=[
- [t('弹力带 · 平衡板','Bands · balance boards'),[40,300],[0,0,1,0]],
- [t('智能平衡板','Smart balance board'),[650,750],[0,0,1,0]],
- [t('医院踝机器人','Hospital ankle robot'),[170000,270000],[1,.5,0,.5]],
- [t('回步','AnkleFlow'),null,[1,1,1,1],1]
-];
-const capHd=[t('负荷','Load'),t('测力','Force'),t('在家','Home'),t('康复师','Clinician')];
-$('gap-chart').innerHTML=
- `<div class="grow hd"><span></span><div class="axis">${[[100,'¥100'],[1000,t('¥1千','¥1k')],[10000,t('¥1万','¥10k')],[100000,t('¥10万','¥100k')]].map(([v,s])=>`<span style="left:${pos(v)}%">${s}</span>`).join('')}</div><div class="caps">${capHd.map(c=>`<span>${c}</span>`).join('')}</div></div>`+
- gap.map(g=>`<div class="grow${g[3]?' us':''}"><span>${g[0]}</span><div class="trk">${hole}${g[1]?`<div class="pb" style="left:${pos(g[1][0])}%;width:${Math.max(pos(g[1][1])-pos(g[1][0]),1.6)}%"></div>`:`<span class="me">${t('按疗程租赁','Rented per course')}</span>`}</div><div class="caps">${g[2].map(v=>`<i class="${v===1?'y':v?'h':''}"></i>`).join('')}</div></div>`).join('');
-
-/* fans */
-const fan=(a1,a2,vertical,l1,l2,cap)=>{
- const r=130,rad=d=>d*Math.PI/180,cx=vertical?180:70,cy=vertical?30:130,base=vertical?90:0;
- const p=(d,k=r)=>[cx+k*Math.cos(rad(base+d)),cy+k*Math.sin(rad(base+d))];
- const [x1,y1]=p(-a1),[x2,y2]=p(a2),[bx,by]=p(0,r+12);
- const lab=(d,s,side)=>{const [x,y]=p(d,r+14);const anc=vertical?(side<0?'end':'start'):'start';return `<text x="${x.toFixed(0)}" y="${(y+(vertical?14:5)).toFixed(0)}" text-anchor="${anc}" font-size="17" font-weight="800">${s}</text>`};
- return `<figure><svg viewBox="0 0 360 ${vertical?200:260}" role="img" aria-label="${cap}"><g font-family="Archivo, Noto Sans SC, sans-serif" style="fill:var(--ink)">
- <path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="#CDF33B" stroke="#16181A" stroke-width="1.5"/>
- <line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>
- <circle cx="${cx}" cy="${cy}" r="8" fill="#16181A" stroke="#CDF33B" stroke-width="3"/>
- ${lab(-a1,l1,vertical?1:0)}${lab(a2,l2,vertical?-1:0)}
- </g></svg><figcaption>${cap}</figcaption></figure>`;
-};
-const L=()=>root.classList.contains('en');
-const drawFans=()=>{$('fans').innerHTML=
- fan(25,40,false,L()?'DF 25°':'背屈 25°',L()?'PF 40°':'跖屈 40°',L()?'Side view · plantar / dorsiflexion':'侧面看 · 跖屈 / 背屈')+
- fan(25,25,true,L()?'25°':'外翻 25°',L()?'25°':'内翻 25°',L()?'Front view · inversion / eversion':'正面看 · 内翻 / 外翻')};
-drawFans();
-
-/* axioms */
-const ax=[
- [t('事实 1 · 生理','Fact 1 · Physiology'),t('组织只对机械负荷做出适应','Tissue adapts only to mechanical load'),t('负荷不够就不长，过量会再伤。所以设备要给可测量、可封顶的负荷。','Too little and it won’t grow; too much and it re-injures. So the device must give load you can measure and cap.')],
- [t('事实 2 · 行为','Fact 2 · Behaviour'),t('恢复期大部分时间在家，没人看着','Most recovery happens at home, unwatched'),t('所以一个人要能完成，安全要内建，数据要回到康复师。','So one person must manage it, safety must be built in, and data must reach the clinician.')],
- [t('事实 3 · 力学','Fact 3 · Mechanics'),t('力矩必须有地方闭合','Torque has to close somewhere'),t('所以让力矩在脚和小腿之间闭合，以踝心为圆心换姿势。','So torque closes between foot and calf, and posture changes turn about the ankle centre.')],
- [t('事实 4 · 信息','Fact 4 · Information'),t('测不准的数字不能用来决策','Numbers you can’t trust can’t drive decisions'),t('所以数据分 A/B/C 三档，每个数标明来源和把握。','So data is graded A/B/C, and each number shows its source and confidence.')]
-];
-$('axioms').innerHTML=ax.map(a=>`<div><small>${a[0]}</small><h4>${a[1]}</h4>${a[2]}</div>`).join('');
-
-/* safety layers */
-const layers=[
- ['a',t('处方锁','Prescription lock'),t('按伤种和阶段限制角度与力','Limits angle and force by injury and phase'),t('例：跟腱修复后 0–8 周背屈 ≤0°','e.g. Achilles repair, weeks 0–8: dorsiflexion ≤0°')],
- ['a',t('组合包络','Combined envelope'),t('两轴联合限位','Joint limits across both axes'),t('例：跖屈超过 20° 时内翻 ≤10°','e.g. past 20° plantarflexion, inversion ≤10°')],
- ['a',t('突增检测','Spike detection'),t('力矩突增超过 5 N·m/100 ms','Torque rise over 5 N·m per 100 ms'),t('立即转零力矩，判为痉挛或抽筋','Goes to zero torque at once: treated as a spasm or cramp')],
- ['b',t('摩擦限矩器','Friction torque limiter'),t('机械件，不靠软件','Mechanical, no software'),t('跖屈背屈约 50 N·m，内外翻 ≤25 N·m','About 50 N·m up/down, ≤25 N·m in/out')],
- ['b',t('硬限位','Hard stops'),t('比软件限位多 2°；可插拔限位块','2° beyond software limits; plug-in stop blocks'),t('跖屈 42° / 背屈 27°，内外翻各 27°','PF 42° / DF 27°, inversion and eversion 27° each')],
- ['c',t('急停与疼痛键','E-stop and pain key'),t('舱顶急停；手持器上有急停和疼痛键','E-stop on top; handset with e-stop and pain key'),t('拔掉手持器等于按下急停','Unplugging the handset is an e-stop')],
- ['c',t('断电受控停机','Controlled stop on power loss'),t('电容储能让电机受控停下','Capacitor energy brings the motors to a controlled stop'),t('不会突然松掉；断电后可用手扳回','Never lets go suddenly; can be moved by hand after')]
-];
-const layH=layers.map((l,i)=>`<div class="${l[0]}"><b>${i+1}</b><strong>${l[1]}</strong><span>${l[2]}</span><span>${l[3]}</span></div>`).join('');
-$('layers').innerHTML=layH;$('layers2').innerHTML=layH;
-
-/* why: funnel & adherence */
-const bar=(rows)=>rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="t"><i class="${r[2]?'hi':''}" style="width:${r[1]}%"></i></div><b>${r[3]||r[1]+'%'}</b></div>`).join('');
-$('funnel').innerHTML=bar([[t('受伤','Injured'),100],[t('去了医院','Went to hospital'),65.1],[t('接受过康复服务','Got any rehab'),22.9],[t('练完康复训练','Finished rehab'),6,1,'6.0%']]);
-$('adh').innerHTML=bar([[t('平衡训练完全依从（Hupperets）','Full adherence, balance training (Hupperets)'),23],[t('纯 App 依从（trAPP）','App-only adherence (trAPP)'),6.1,1],[t('App 依从（van Reijen）','App adherence (van Reijen)'),73],[t('纸质手册依从（van Reijen）','Paper booklet adherence (van Reijen)'),77]]);
-
-$('rcts').innerHTML=[
- ['n=503',t('急性踝扭伤 · Brison 2016','Acute ankle sprain · Brison 2016'),t('加监督理疗，3 个月“恢复优秀”43% 对 37%，差异不显著','Adding supervised physio: “excellent recovery” at 3 months 43% vs 37%, not significant'),'BMJ'],
- ['n=214',t('踝骨折 · EXACT 2015','Ankle fracture · EXACT 2015'),t('拆石膏后监督训练不比一次建议好','Supervised exercise after cast removal no better than one advice session'),'JAMA Intern Med'],
- ['n=377',t('踝骨折 · AFTER','Ankle fracture · AFTER'),t('同样无增量；第 6 个月仍在做居家训练的只有 54–73%','No added benefit either; only 54–73% still doing home exercise at 6 months'),'PMC9693648'],
- ['n=200',t('跟腱修复 · 上海 2026','Achilles repair · Shanghai 2026'),t('App 加远程联系的居家训练，不劣于 12 周每周一次门诊','Home training with app and remote contact non-inferior to 12 weeks of weekly clinic visits'),'JMIR mHealth']
-].map(r=>`<div><b class="n">${r[0]}</b><h4>${r[1]}</h4>${r[2]}<small>${r[3]}</small></div>`).join('');
-
-$('ans').innerHTML=[
- [t('练得够不够，不知道','No idea if I’m doing enough'),t('每次记录剂量完成率','Dose completion logged every session')],
- [t('怕练伤，跟腱尤其怕背屈过度','Fear of re-injury, especially over-stretching the Achilles'),t('处方锁 + 机械硬限位','Prescription lock plus mechanical hard stops')],
- [t('进步看不见，不知道何时回场','Can’t see progress or know when to return'),t('力量对期望带 + 回场标准','Strength vs expected band, plus return-to-sport criteria')],
- [t('康复师看不到家里的情况','Clinician can’t see what happens at home'),t('数据回到开处方的人','Data goes back to the prescriber')],
- [t('工作室一次 600–1200 元','Studio sessions cost ¥600–1,200 each'),t('按疗程租赁，设备在机构间轮转','Rented per course; devices rotate between clinics')]
-].map(a=>`<div><span>${a[0]}</span><i>→</i><b>${a[1]}</b></div>`).join('');
-
-$('mkt').innerHTML=[
- [t('弹力带、平衡板','Bands, balance boards'),t('40–300 元。在家能用，但不测力、不定量，没人看到。','¥40–300. Usable at home, but no force data, no set dose, no one sees it.')],
- [t('智能平衡板','Smart balance board'),t('约 700 元。只测晃动，不加负荷。','About ¥700. Measures sway only; no load.')],
- [t('医院踝机器人','Hospital ankle robots'),t('17–27 万元。能加负荷，力多靠电流估算；只能在医院用。','¥170–270k. Can load the ankle, force mostly estimated from current; hospital only.')],
- [t('踝 CPM 与摄像头 App','Ankle CPM and camera apps'),t('CPM 5,000–13,000 美元，被动活动；摄像头 App 只看动作，不做阻力。','CPM US$5,000–13,000, passive motion only; camera apps watch movement but give no resistance.')]
-].map(m=>`<div><h4>${m[0]}</h4>${m[1]}</div>`).join('');
-
-/* product: anatomy */
-const pins=[
- [24,36,t('小腿托舱','Calf cradle pod'),t('两块控制板和跖屈电机都在里面','Holds both control boards and the plantarflexion motor')],
- [37,38,t('状态光带','Status light strip'),t('正常常亮；报警时变色','Steady when normal; changes colour on alert')],
- [60,47,t('跖屈 / 背屈轴','Plantar / dorsiflexion axis'),t('电机 + 4:1 行星减速 + 薄型交叉滚子轴承，轴线穿过踝心','Motor, 4:1 planetary reduction and thin crossed-roller bearing; axis passes through the ankle centre')],
- [79,49,t('分度板','Index plate'),t('背屈机械分档，第二道止挡','Mechanical dorsiflexion steps, a second stop')],
- [84,26,t('脚板与鞋','Footplate and shoe'),t('内翻 / 外翻轴在脚跟后方，对准距下关节','Inversion/eversion axis behind the heel, aligned to the subtalar joint')],
- [62,88,t('滚壳','Rocker shell'),t('以踝心为圆心，0° / 30° / 55° 三个着地面','Centred on the ankle; facets at 0°, 30° and 55°')],
- [19,86,t('折叠撑腿','Folding prop leg'),t('半躺和坐椅时承担腿重，不承受训练力矩','Carries leg weight in recline and chair; takes no training torque')],
- [15,51,t('急停与手持器','E-stop and handset'),t('舱顶急停；手持器有急停和疼痛键','E-stop on top; handset with e-stop and pain key')],
- [38,58,t('接口面板','Port panel'),t('24 V 自锁电源、手持器、维护口，凹进护罩','Locking 24 V power, handset and service ports, recessed in the cover')]
-];
-$('anat').insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button class="pin" type="button" id="pin${i}" style="left:${p[0]}%;top:${p[1]}%" aria-pressed="false" aria-label="${i+1}">${i+1}</button>`).join(''));
-$('plist').innerHTML=pins.map((p,i)=>`<li id="pl${i}"><b>${i+1}</b><span><strong>${p[2]}</strong> · ${p[3]}</span></li>`).join('');
-$('plist').style.cssText='grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:32px';
-const sel=i=>{pins.forEach((_,j)=>{$('pin'+j).setAttribute('aria-pressed',j===i);$('pl'+j).classList.toggle('on',j===i)})};
-pins.forEach((_,i)=>{$('pin'+i).addEventListener('click',()=>{sel(i);$('pl'+i).scrollIntoView({block:'nearest',behavior:'smooth'})});$('pl'+i).addEventListener('click',()=>sel(i))});
-
-const spec=[
- [t('自由度','Degrees of freedom'),t('主动 2 轴，任意组合；可锁成单轴','2 active axes, any combination; can lock to one'),t('设计值','design')],
- [t('行程','Range'),t('跖屈 40° / 背屈 25°；内外翻各 25°','PF 40° / DF 25°; inversion and eversion 25° each'),t('软件限位','software limit')],
- [t('力矩','Torque'),t('跖屈背屈持续 15–20、峰值 ≥40 N·m；内外翻持续 8–10、峰值 ≥20 N·m','PF/DF 15–20 continuous, ≥40 N·m peak; INV/EV 8–10 continuous, ≥20 N·m peak'),t('目标','target')],
- [t('驱动','Drive'),t('关节电机 ×2；跖屈经 4:1 行星减速','2 joint motors; 4:1 planetary on plantarflexion'),t('设计值','design')],
- [t('传感','Sensing'),t('编码器、电流、温度 + 姿态传感器 ×4（机壳、脚板、小腿、可戴身上）','Encoders, current, temperature + 4 IMUs (housing, footplate, calf, wearable)'),t('设计值','design')],
- [t('姿势','Postures'),t('卧床 0° / 半躺 30° / 坐椅 55°','Bed 0° / recline 30° / chair 55°'),t('设计值','design')],
- [t('尺寸','Size'),'385 × 245 × 424 mm',t('设计值','design')],
- [t('重量','Weight'),t('约 7.3 kg（目标 ≤6 kg）','About 7.3 kg (target ≤6 kg)'),t('估算','estimate')],
- [t('供电','Power'),t('DC 24 V 外接适配器，自锁插头，无电池','DC 24 V adapter, locking plug, no battery'),t('设计值','design')],
- [t('左右脚','Left or right'),t('整机翻面通用，自动识别左右','Flip the unit; it detects left or right'),t('设计值','design')]
-];
-$('spec').innerHTML=spec.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}<em>${s[2]}</em></dd></div>`).join('');
-
-$('pflow').innerHTML=[
- [t('开机','Switch on'),t('今日处方已下发并验签','Today’s plan is there, signature checked')],
- [t('穿戴','Strap in'),t('扣上绑带即通电；传感器检查脚是否到位','Buckling the strap powers it; sensors check foot position')],
- [t('训练','Train'),t('目标带 + 节奏，实时纠正','Target band and tempo, corrected live')],
- [t('疼痛','Pain'),t('练后评分；随时按疼痛键','Rate after; press the pain key any time')],
- [t('回传','Sync'),t('训练摘要上传，回到康复师','Session summary goes up to your clinician')]
-].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
-$('wtest').innerHTML=[
- [t('空载标定','Zero-load calibration'),t('不穿戴，测摩擦','No foot; measure friction')],
- [t('静息','Rest'),t('放松，记录静止力矩','Relax; record resting torque')],
- [t('被动扫描','Passive sweep'),t('双向慢扫，测活动度和僵硬','Slow both-way sweep; range and stiffness')],
- [t('主动摆动','Active swing'),t('自己发力摆到最大','Move actively to end range')],
- [t('等长跖屈','Isometric PF'),t('固定角度，用力踩','Fixed angle; push down')],
- [t('等长背屈','Isometric DF'),t('固定角度，用力勾','Fixed angle; pull up')]
-].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
-
-$('ideas').innerHTML=[
- [t('像装备','Like gear'),t('语言来自跑鞋和竞速装备：碳纤维、硬折线、发泡中底、反光条。','The language of running shoes and race gear: carbon, hard creases, foam midsole, reflective strips.')],
- [t('一种点缀色','One accent'),t('荧光黄绿只用在会发光或可以操作的地方。急停保持标准红黄。','Volt only where something lights up or can be operated. The e-stop stays standard red and yellow.')],
- [t('看得见的安全','Visible safety'),t('急停从任何角度都看得到；外露缝隙 <4 mm，手指伸不进去。','The e-stop is visible from any angle; exposed gaps under 4 mm, too small for a finger.')],
- [t('看不见的线','Invisible wiring'),t('过关节用钟表弹簧式扁平线卷；绑带用弹簧针触点，扣上即通电。','Flat clockspring cables across the joints; pogo-pin contacts in the strap power it on as it buckles.')]
-].map(d=>`<div><h4>${d[0]}</h4>${d[1]}</div>`).join('');
-
-$('safex').innerHTML=[
- [t('防夹','Pinch protection'),t('外露缝隙 <4 mm；底护板防止被角卷进去。','Exposed gaps under 4 mm; an under-guard keeps bedding from being drawn in.')],
- [t('签名处方','Signed plans'),t('处方由云端签名，设备验签后才执行，限位和负荷在家里改不了。','Plans are signed in the cloud and verified on the device; limits and load can’t be changed at home.')],
- [t('断电','Power loss'),t('受控停机，不会突然松掉；之后可以用手扳回。','Controlled stop, never a sudden release; the foot can then be moved by hand.')],
- [t('还在解决','Still open'),t('坐椅姿势往脚的方向推 26 N 会翻。正在加长撑腿或绑定椅腿。','In the chair posture, a 26 N push toward the foot tips it over. We are lengthening the prop leg or tying it to the chair.')]
-].map(s=>`<div><h4>${s[0]}</h4>${s[1]}</div>`).join('');
-
-/* science */
-const lad=[
- [t('事实 1 · 生理','Fact 1 · Physiology'),t('组织只对机械负荷做出适应','Tissue adapts only to mechanical load'),t('肌腱、肌肉、骨骼按受到的负荷重塑。负荷不够就不长，过量会再伤。','Tendon, muscle and bone remodel to the load they get. Too little and they don’t grow; too much and they re-injure.'),[
-  [t('恢复的核心变量是负荷剂量：力 × 角度 × 次数 × 频率','The key variable is dose: force × angle × reps × frequency'),t('电机既当阻力源又当测力计；患者主动发力，不做被动拉动','The motor is both resistance and force gauge; the patient works actively, no passive stretching')],
-  [t('剂量要能加，也要能封顶','Dose must rise, and must be capped'),t('处方锁：软件限位 + 可插拔机械限位块','Prescription lock: software limits plus plug-in mechanical stops')]]],
- [t('事实 2 · 行为','Fact 2 · Behaviour'),t('恢复期大部分时间在家，没人看着','Most recovery is at home, unwatched'),t('人会少练、练错、怕练。App 提醒和纸质手册一样；有效的方案都有真人在另一端。','People under-train, train wrong, or fear training. App reminders work no better than paper; what works has a person on the other end.'),[
-  [t('在家必须一个人能完成','One person must manage it alone'),t('开机即今日处方；穿戴 1 分钟内；单次 ≤30 分钟','Plan ready at power-on; on in under a minute; sessions ≤30 min')],
-  [t('依从靠人，不靠提醒','Adherence comes from people, not reminders'),t('数据回到开处方的康复师；不做打卡和连续天数','Data returns to the prescribing clinician; no streaks or check-ins')],
-  [t('没人看着，安全只能内建','No one watching, so safety is built in'),t('七道安全闸，最后几道不依赖软件','Seven safety layers; the last ones need no software')]]],
- [t('事实 3 · 力学','Fact 3 · Mechanics'),t('力矩必须有地方闭合；角度必须有参照','Torque must close somewhere; angle needs a reference'),t('电机推脚的力一定要被什么东西顶回去；“踝角”是脚相对小腿的角度。','Whatever pushes the foot must push back on something; “ankle angle” is the foot relative to the calf.'),[
-  [t('让力矩在脚和小腿之间闭合，地面只承重','Close torque between foot and calf; the ground only bears weight'),t('小腿基准一体架：不需要底座，不需要固定在床上','Calf-referenced frame: no base, nothing clamped to the bed')],
-  [t('换姿势本质上是小腿绕踝心转','Changing posture is the calf turning about the ankle'),t('以踝心为圆心的滚壳：滚到另一面就换姿势，不需要倾转锁','Rocker shell centred on the ankle: roll to another facet, no tilt lock needed')],
-  [t('踏板角度 ≠ 踝角','Footplate angle ≠ ankle angle'),t('脚板传感器减小腿传感器，得到真正的踝角','Footplate sensor minus calf sensor gives the true ankle angle')]]],
- [t('事实 4 · 信息','Fact 4 · Information'),t('没有参照的数字没有意义','A number without a reference means nothing'),t('“跖屈 22 N·m”要和上周、和期望范围、和最小可检测变化比。','“22 N·m” must be compared with last week, the expected range and the minimal detectable change.'),[
-  [t('编码器测角度很准，电流估算力矩带着摩擦误差','Encoder angles are accurate; current-based torque carries friction error'),t('能用角度回答的不用力矩；力量用差分法抵消摩擦','Use angle where it answers; cancel friction with a two-way difference')],
-  [t('精度没被证明的数字不能触发预警','Unproven numbers can’t trigger alerts'),t('数据分 A/B/C 三档','Data is graded A/B/C')]]]
-];
-$('ladder').innerHTML=lad.map(l=>`<div class="lad"><div class="ax"><small>${l[0]}</small><h4>${l[1]}</h4><p>${l[2]}</p></div><ul>${l[3].map(r=>`<li><span>${r[0]}</span><i>→</i><b>${r[1]}</b></li>`).join('')}</ul></div>`).join('');
-
-$('res').innerHTML=[
- [t('患者自己','The patient'),t('小腿和腿的重量','Calf and leg weight')],
- [t('环境','Surroundings'),t('床、沙发、椅子的支撑面','Bed, sofa and chair surfaces')],
- [t('电机自带','The motor itself'),t('编码器、电流、温度','Encoder, current, temperature')],
- [t('时间','Time'),t('训练本身就是一次测量','Each session is a measurement')],
- [t('重力','Gravity'),t('换姿势只靠滚动','Posture changes by rolling')]
-].map(r=>`<span><b>${r[0]}</b>${r[1]}</span>`).join('');
-
-const trz=[
- [t('#1 重量（要轻）','#1 Weight (lighter)'),t('#13 稳定性、#14 强度','#13 Stability, #14 Strength'),'#2 #25',t('小腿基准一体架：把地面从力矩路径里拿掉。去掉钢翼板和大底座，v5 的 15.3 kg 到 v7 约 7.3 kg','Calf-referenced frame takes the ground out of the torque path. Steel wings and big base gone: 15.3 kg in v5 to about 7.3 kg in v7')],
- [t('#35 适应性（三种姿势）','#35 Adaptability (3 postures)'),t('#36 复杂性、#1 重量','#36 Complexity, #1 Weight'),'#14 #17',t('以踝心为圆心的多面滚壳：滚到另一面就换姿势，不需要能扛约 95 N·m 的倾转锁','Multi-facet rocker centred on the ankle: roll to change posture; no tilt lock rated for about 95 N·m')],
- [t('#28 测量精度','#28 Measurement accuracy'),t('#36 复杂性（多一个力矩传感器）','#36 Complexity (extra torque sensor)'),'#13 #18 #23',t('双向扫描取中线抵消摩擦；等长测试叠加小幅抖动。加不加传感器，由假人实验决定','Two-way sweeps cancel friction; small dither during isometric tests. Whether to add a sensor depends on dummy-rig results')],
- [t('#35 功能（两轴组合）','#35 Function (two axes)'),t('#7 体积、#12 形状','#7 Volume, #12 Shape'),'#7 #4',t('减速器嵌在轴承孔里，线卷藏在轴承后面；单侧摇篮，整机宽 245 mm','Gearbox nested in the bearing bore, cable coil behind the bearing; one-sided cradle, 245 mm wide')],
- [t('#33 易操作（扣上就练）','#33 Ease of use (buckle and go)'),t('#27 可靠性（外露线会被扯）','#27 Reliability (exposed cables)'),'#5 #24',t('绑带就是连接器：弹簧针触点扣上即通电；所有线走壳内','The strap is the connector: pogo pins power on as it buckles; all wiring inside')],
- [t('#28 可测性（每周都测）','#28 Measurability (weekly)'),t('#25 时间损失','#25 Loss of time'),'#20 #10',t('训练即测量：周测日 6 步自动完成，日常每一次发力也被记录','Training is measuring: six automatic weekly steps, and every daily effort is logged')],
- [t('可识别性','Recognisability'),t('外观变杂乱','Visual clutter'),'#32',t('全机只有一种点缀色，只表示会发光或可以操作','One accent colour on the whole unit, only for lit or operable parts')],
- [t('#35 通用性（左右脚）','#35 Versatility (left/right)'),t('#36 复杂性（做两个版本）','#36 Complexity (two versions)'),'#6 #4',t('整机翻面换脚；霍尔和姿态传感器自动识别左右','Flip the unit to switch feet; Hall and motion sensors detect the side')]
-];
-$('trz').innerHTML=trz.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="pr">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
-
-$('phys').innerHTML=[
- [t('电机要强，又要弱','The motor must be strong, and weak'),t('强：峰值 ≥40 N·m 才能测力和训练。弱：不能伤到刚修复的跟腱。','Strong: ≥40 N·m peak to test and train. Weak: must not harm a freshly repaired tendon.'),t('按条件分离','Separation by condition'),t('处方锁按伤种和阶段限制角度与力；摩擦限矩器；力矩突增立即转零力矩。','Prescription lock by injury and phase; friction limiter; torque spikes go straight to zero.')],
- [t('设备要重，又要轻','The device must be heavy, and light'),t('重：稳，推不翻。轻：一只手拿、放床底，目标 ≤6 kg。','Heavy: stable, won’t tip. Light: one-handed, fits under the bed, target ≤6 kg.'),t('系统级分离','Separation at system level'),t('整机做轻，稳定性来自内部闭合的力矩和腿的重量。','Make the unit light; stability comes from internally closed torque and the leg’s own weight.'),t('坐椅姿势往脚的方向推 26 N 会翻，正在解决。','In the chair posture a 26 N push toward the foot tips it over. Being fixed.')],
- [t('绑带要紧，又要松','The strap must be tight, and loose'),t('紧：力矩传得过去，测得准。松：舒服，1 分钟穿脱。','Tight: transmits torque, measures well. Loose: comfortable, on and off in a minute.'),t('按时间分离','Separation in time'),t('训练时扣紧并通电，结束一拉即松；小腿托侧开口，从侧面放腿。','Buckled and powered while training, one pull to release; side-opening cradle.')],
- [t('背屈要涨，又不能涨','Dorsiflexion must increase, and must not'),t('骨折术后背屈要涨；跟腱修复早期背屈涨太快说明肌腱被拉长。','After fracture it should rise; early after Achilles repair a fast rise means the tendon is lengthening.'),t('按条件分离（按伤种）','Separation by condition (injury type)'),t('每个指标“好的方向”由方案模板定义，不写死“越大越好”。','Each metric’s “good direction” is set by the protocol template, never hard-coded as bigger is better.')]
-].map(p=>`<div><h4>${p[0]}</h4>${p[1]}<br><span class="sep">${p[2]}</span><br>${p[3]}${p[4]?`<span class="open">${t('待解：','Open: ')}${p[4]}</span>`:''}</div>`).join('');
-
-$('v5v7').innerHTML=bar([[t('v5 · 钢翼板 + 大底座','v5 · steel wings + big base'),100,0,'15.3 kg'],[t('v7 · 小腿基准一体架','v7 · calf-referenced frame'),47.7,1,'≈7.3 kg'],[t('目标','Target'),39.2,0,'≤6 kg']]);
-
-/* new view content */
-$('cfeat').innerHTML=[
- [t('今天','Today'),t('打开就是“今天谁需要我”：红色先处理，黄色看一眼，没事的人不打扰你。','Opens on “who needs me today”: red first, amber to glance at, and no noise about patients who are fine.')],
- [t('力量对期望带','Strength vs expected band'),t('每周力量画在这个伤种、这个阶段的期望范围上，落后一眼就看得出。','Weekly strength is plotted against the expected range for this injury and phase, so falling behind is obvious.')],
- [t('关键角度趋势','Key angle trends'),t('关键角度 6 周趋势；每个指标“好的方向”按伤种定义。','Six-week trends for the key angles; each metric’s “good direction” is set per injury.')],
- [t('助手简报','Assistant brief'),t('把数据里的事实写成三句话：变化、对比期望、下一步。只建议，不决定。','Turns the facts in the data into three lines: change, versus expected, next step. It suggests; it never decides.')],
- [t('加量逐条确认','Every progression approved'),t('加负荷、换阶段都要你点确认，签名后才下发到设备。','Raising load or moving phase needs your sign-off, and only signed plans reach the device.')],
- [t('周报与里程碑','Weekly report and milestones'),t('周五周报；阶段里程碑提醒何时该做回场评估。','A Friday report, plus milestones that flag when a return-to-sport review is due.')]
-].map(c=>`<div><h4>${c[0]}</h4>${c[1]}</div>`).join('');
-
-$('priv').innerHTML=[
- [t('回到开处方的人','Back to the prescriber'),t('训练数据只回到开处方的康复师和所在机构。','Training data goes only to the prescribing clinician and their clinic.')],
- [t('你自己的数据','Your own data'),t('患者可以查看和导出自己的数据。','Patients can view and export their own data.')],
- [t('分级可见','Tiered visibility'),t('红色预警全机构可见，保证有人接手；黄色提醒和建议只给负责的康复师。','Red alerts are visible to the whole clinic so someone always picks them up; amber flags and suggestions go only to the responsible clinician.')],
- [t('每个数字标明把握','Every number shows its confidence'),t('数据分 A/B/C 三档；没被证明精度的数字只显示趋势，不触发预警。','Data is graded A/B/C; numbers without proven accuracy show as trends and never trigger alerts.')]
-].map(c=>`<div><h4>${c[0]}</h4>${c[1]}</div>`).join('');
-
-$('cweek').innerHTML=[
- [t('开处方','Prescribe'),t('选伤种模板和阶段，设定角度、力量和次数','Pick the injury template and phase; set angle, load and reps')],
- [t('签名下发','Sign and send'),t('处方签名后下发，设备验签才执行','The plan is signed and sent; the device runs it only after verifying')],
- [t('每天看今天','Check Today'),t('只推需要你处理的人，约几分钟','Only the people who need you, a few minutes a day')],
- [t('周五周报','Friday report'),t('力量对期望带、依从、疼痛','Strength vs band, adherence, pain')],
- [t('阶段评估','Phase review'),t('加量逐条确认；到点提醒回场评估','Approve each progression; prompted for return-to-sport review')]
-].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
-
-$('biz').innerHTML=[
- ['dev',t('机构','Clinic'),t('医生或工作室评估后开处方','A doctor or studio assesses and prescribes'),t('处方','prescription')],
- ['',t('患者','Patient'),t('按疗程租用，交押金，设备送到家','Rents for the course with a deposit; device delivered home'),t('每天训练','daily training')],
- ['',t('回步云端','AnkleFlow cloud'),t('记录剂量和进展，推送需要处理的人','Logs dose and progress, flags who needs attention'),t('数据','data')],
- ['pt',t('开处方的人','Prescriber'),t('看到家里的训练，按需调整；疗程结束设备回收消毒','Sees the home training and adjusts; device returned and disinfected after the course'),t('下一位患者','next patient')]
-].map(n=>`<div class="node ${n[0]}"><h4>${n[1]}</h4><p>${n[2]}</p><span class="flow">${n[3]}</span></div>`).join('');
-
-$('beliefs').innerHTML=[
- [t('剂量','Dose'),t('恢复是练出来的，不是等出来的。每一次都按处方的力度和角度。','Recovery is trained, not waited for. Every session at the prescribed force and angle.')],
- [t('诚实','Honesty'),t('每个数字写明来源和把握。不夸大，不用没证明的话；还没解决的问题照实写。','Every number shows its source and confidence. No overstatement, no unproven claims, and open problems stated plainly.')],
- [t('有人','People'),t('助手提醒，康复师决定。你不是一个人在练。','The assistant flags; the clinician decides. You are not training alone.')],
- [t('安全','Safety'),t('安全是设计出来的：看得见的急停，摸得着的限位，不靠软件的最后一道闸。','Safety is designed in: an e-stop you can see, stops you can touch, a last layer that needs no software.')]
-].map(b=>`<div><h4>${b[0]}</h4>${b[1]}</div>`).join('');
-
-$('voice').innerHTML=`<div><b>${t('我们说','We say')}</b></div><div><b>${t('我们不说','We don’t say')}</b></div>`+[
- [t('训练、测量、记录、回场','train, measure, record, return to play'),t('治愈、根治、神器、黑科技','cure, miracle, game-changer')],
- [t('“估算”“还没验证”照实写','“estimate”, “not yet validated”'),t('精准医疗级','medical-grade precision')],
- [t('这周力量在期望范围内','strength is within the expected range this week'),t('你太棒了！已连续打卡 7 天','Amazing! 7-day streak!')],
- [t('疼了就按疼痛键','if it hurts, press the pain key'),t('坚持就是胜利','no pain, no gain')],
- [t('康复师确认后才会加量','load rises only after your clinician approves'),t('AI 医生为你定制方案','your AI doctor designs your plan')]
-].map(v=>`<div>${v[0]}</div><div class="no">${v[1]}</div>`).join('');
-
-/* posture roll */
-const svg=$('rollsvg'),rr=$('rollr'),ra=$('rolla'),rimg=$('rollimg'),rcap=$('rollcap'),play=$('rollplay');
-const segs=[...document.querySelectorAll('#roll-seg button')];
-const poses=[[0,'img/side_bed.png',t('0° 卧床 · 腿伸直，术后早期','0° Bed · leg straight, early after surgery')],[30,'img/side_recline.png',t('30° 半躺 · 沙发、床头靠起','30° Recline · sofa or propped-up bed')],[55,'img/side_chair.png',t('55° 坐椅 · 撑腿展开','55° Chair · prop leg out')]];
-const R=140,G=320,AY=G-R,X0=250;
-const arc=(r,a0,a1)=>{const f=a=>[(r*Math.cos(a*Math.PI/180)).toFixed(1),(r*Math.sin(a*Math.PI/180)).toFixed(1)];const [x0,y0]=f(a0),[x1,y1]=f(a1);return `M${x0} ${y0} A${r} ${r} 0 0 0 ${x1} ${y1}`};
-const tick=a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return `<line x1="${(c*(R-24)).toFixed(1)}" y1="${(n*(R-24)).toFixed(1)}" x2="${(c*R).toFixed(1)}" y2="${(n*R).toFixed(1)}" stroke="#CDF33B" stroke-width="3"/>`};
-const device=`<path d="M-205 -4 L-40 -56 L34 26 L-60 62 L-205 44 Z" fill="#2B2D2F"/>
-<line x1="-180" y1="-6" x2="-50" y2="-46" stroke="#CDF33B" stroke-width="3"/>
-<path d="M-215 -30 L-8 -18 L-8 16 L-215 24 Z" fill="#D9B48F"/>
-<rect x="-160" y="-38" width="28" height="70" rx="7" fill="#16181A"/><rect x="-150" y="-38" width="5" height="70" fill="#CDF33B"/>
-<path d="M0 0 L${arc(R,112,16).slice(1)} Z" fill="#2B2D2F"/>
-<path d="${arc(88,104,24)}" fill="none" stroke="#C9CDD1" stroke-width="14"/>
-<path d="${arc(R-11,112,16)}" fill="none" stroke="#16181A" stroke-width="22" stroke-linecap="round"/>
-${[90,60,35].map(tick).join('')}
-<rect x="40" y="-178" width="16" height="214" rx="6" fill="#16181A"/>
-<path d="M2 22 L40 22 L40 -150 Q28 -170 14 -150 L4 -40 Z" fill="#4A4E54"/>
-<line x1="34" y1="-140" x2="34" y2="0" stroke="#CDF33B" stroke-width="2.5"/>
-<circle r="64" fill="#5B6066" stroke="#3A3D40" stroke-width="3"/><circle r="47" fill="#6E737A" stroke="#F3F3EF" stroke-width="4"/>`;
-let cur=30,tgt=30,raf=0,auto=0;
-const draw=phi=>{
- const rad=phi*Math.PI/180,ax=X0+R*rad;
- const pr=Math.min(1,Math.max(0,(phi-14)/14));
- const sx=ax+(-120*Math.cos(rad)-40*Math.sin(rad)),sy=AY+(-120*Math.sin(rad)+40*Math.cos(rad));
- svg.innerHTML=`<rect x="0" y="${G}" width="640" height="40" style="fill:var(--line)"/>
-<line x1="0" y1="${G}" x2="640" y2="${G}" style="stroke:var(--ink)" stroke-width="2"/>
-<ellipse cx="${ax}" cy="${G+2}" rx="70" ry="6" fill="#000" opacity=".12"/>
-${pr>0?`<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(sx-70).toFixed(1)}" y2="${G}" stroke="#5B6066" stroke-width="6" stroke-linecap="round" opacity="${pr}"/>`:''}
-<g transform="translate(${ax.toFixed(1)} ${AY}) rotate(${phi.toFixed(2)})">${device}</g>
-<line x1="0" y1="${AY}" x2="640" y2="${AY}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/>
-<g class="rl" font-family="Archivo, Noto Sans SC, sans-serif" font-size="15" font-weight="700" style="fill:var(--ink)">
-<line x1="612" y1="${AY}" x2="612" y2="${G}" style="stroke:var(--ink)" stroke-width="1.5"/><line x1="604" y1="${AY}" x2="620" y2="${AY}" style="stroke:var(--ink)" stroke-width="1.5"/>
-<text x="604" y="${AY+80}" text-anchor="end">179 mm</text>
-<text x="16" y="${AY-12}">${L()?'Ankle height stays the same':'踝心高度不变'}</text></g>
-<circle cx="${ax.toFixed(1)}" cy="${AY}" r="10" fill="#CDF33B" stroke="#16181A" stroke-width="3"/>`;
-};
-const setUI=phi=>{
- const a=Math.round(phi);ra.textContent=a+'°';rr.value=a;
- const near=poses.reduce((b,p)=>Math.abs(p[0]-phi)<Math.abs(b[0]-phi)?p:b);
- segs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===near[0]&&Math.abs(near[0]-phi)<1));
- if(!rimg.src.endsWith(near[1])){rimg.style.opacity=0;setTimeout(()=>{rimg.src=near[1];rimg.style.opacity=1},180)}
- rcap.innerHTML=near[2];
-};
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const step=()=>{const d=tgt-cur;if(Math.abs(d)<.3){cur=tgt;raf=0}else{cur+=d*.12;raf=requestAnimationFrame(step)}draw(cur);setUI(cur)};
-const go=a=>{tgt=a;if(still){cur=a;draw(cur);setUI(cur);return}if(!raf)raf=requestAnimationFrame(step)};
-const stopAuto=()=>{clearInterval(auto);auto=0;play.setAttribute('aria-pressed','false')};
-segs.forEach(b=>b.addEventListener('click',()=>{stopAuto();go(+b.dataset.a)}));
-rr.addEventListener('input',()=>{stopAuto();tgt=cur=+rr.value;draw(cur);setUI(cur)});
-const seq=[0,30,55,30];let si=0;
-play.addEventListener('click',()=>{if(auto){stopAuto();return}play.setAttribute('aria-pressed','true');si=0;go(seq[si]);auto=setInterval(()=>{si=(si+1)%seq.length;go(seq[si])},1800)});
-draw(cur);setUI(cur);
-
-/* partner form */
-const form=$('pform'),out=$('f-out');
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- let bad=null;
- ['f-name','f-contact','f-ok'].forEach(id=>{const el=$(id);const ok=el.type==='checkbox'?el.checked:el.value.trim()!=='';el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el});
- if(bad){out.innerHTML=t('请填写称呼、联系方式并勾选同意。','Please add your name and contact, and tick the consent box.');bad.focus();return}
- const rec={name:$('f-name').value.trim(),org:$('f-org').value.trim(),role:$('f-role').value,contact:$('f-contact').value.trim(),msg:$('f-msg').value.trim(),lang:L()?'en':'zh',sent_at:new Date().toISOString()};
- const txt=`${t('','')}${rec.name}${rec.org?' · '+rec.org:''}\n${$('f-role').selectedOptions[0].textContent}\n${rec.contact}${rec.msg?'\n\n'+rec.msg:''}`.replace(/<[^>]+>/g,'');
- out.innerHTML=`<span class="ok">${t('留言已生成。','Your message is ready.')}</span> ${t('请复制后发给分享这个链接给你的人，项目组会联系你。','Copy it and send it to whoever shared this link with you; the team will get in touch.')}<pre>${esc(txt)}</pre><button type="button" class="btn g" id="f-copy">${t('复制留言','Copy message')}</button>`;
- $('f-send').disabled=false;
- $('f-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('f-copy').innerHTML=t('已复制','Copied')}catch(err){$('f-copy').innerHTML=t('请手动选择复制','Select and copy by hand')}});
-});
-
-/* routing */
-const views=[...document.querySelectorAll('section[data-view]')].map(x=>x.dataset.view);
-const show=()=>{
- const h=decodeURIComponent(location.hash.slice(1));
- let v=views.includes(h)?h:'home',el=null;
- if(h&&!views.includes(h)){el=document.getElementById(h);const sec=el&&el.closest('section[data-view]');if(sec)v=sec.dataset.view;else el=null}
- document.querySelectorAll('section[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
- document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2})}else a.removeAttribute('aria-current')});
- if(el)el.scrollIntoView();else window.scrollTo(0,0);
-};
-/* 3D model: load viewer and data only when the band comes into view */
-{
- const cv=$('v3c'),segs3=[...document.querySelectorAll('#v3seg button')];let V3=null,ang=30,started=false;
- const fail=()=>{const f=cv.parentElement;f.innerHTML='<img src="img/lat.png" alt="AnkleFlow v7 lateral view">';};
- const start=()=>{if(started)return;started=true;$('v3load').innerHTML=t('正在载入 3D 模型…','Loading the 3D model…');
-  const sc=document.createElement('script');sc.src='model/viewer.js';sc.onerror=fail;
-  sc.onload=()=>{V3=window.mountViewer(cv,{src:'model/v72',yaw:2.35,onLoad(){$('v3load').remove();V3.setAngle(ang)},onError:fail});if(!V3)fail()};
-  document.body.appendChild(sc)};
- const v3io=new IntersectionObserver(es=>{if(es[0].isIntersecting){start();v3io.disconnect()}},{rootMargin:'300px'});v3io.observe(cv);
- segs3.forEach(b=>b.addEventListener('click',()=>{ang=+b.dataset.a;segs3.forEach(x=>x.setAttribute('aria-pressed',x===b));V3&&V3.setAngle(ang)}));
-}
-/* clinician demo: load on first visit to the software page, in the site language */
-const demoURL=()=>{const l=root.classList.contains('en')?'en':'zh';return `demo/index.html?l=${l}#/today?lang=${l}`};
-const loadDemo=force=>{const f=$('demo');if(!f||!document.querySelector('section[data-view=app].on'))return;
- if(!f.dataset.on){f.dataset.on=1;f.src=demoURL()}else if(force){try{f.contentWindow.location.replace(demoURL())}catch(e){f.src=demoURL()}}};
-addEventListener('hashchange',()=>{show();loadDemo()});show();loadDemo();
-
-/* language */
-$('lang').addEventListener('click',()=>{
- const en=root.classList.toggle('en');root.lang=en?'en':'zh-CN';
- try{localStorage.setItem('rs-lang',en?'en':'zh')}catch(e){}
- drawFans();draw(cur);setUI(cur);
- const f=$('demo');if(f&&f.dataset.on){if(document.querySelector('section[data-view=app].on'))loadDemo(true);else delete f.dataset.on}
- document.querySelectorAll('.stack td[data-l]').forEach(c=>c.removeAttribute('data-l'));
- document.body.appendChild(document.createComment(''));
-});
-}
-</script>
+</dialog>
 </body>
 </html>
