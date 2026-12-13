@@ -182,32 +182,13 @@
     cue(auto?0:scenes[key].still,auto,!first);
   }
 
-  // The reading line is halfway down the available text area, below the
-  // pinned stage on mobile. The normal document scroll also handles deep links.
-  let scrollFrame=0;
-  function readPage(){
-    scrollFrame=0;
-    const top=parseFloat(getComputedStyle(lab).top);
-    const pinned=parseFloat(getComputedStyle(chapters[0]).scrollMarginTop)||0;
-    const line=(innerHeight+top+pinned)/2;
-    const boxes=chapters.map(ch=>ch.getBoundingClientRect());
-    const inView=boxes[0].top<innerHeight && boxes.at(-1).bottom>top+pinned;
+  window.followChapters(lab,chapters,(index,inView)=>{
     if(visible!==inView){visible=inView;previous=null;}
-    let index=0;
-    while(index+1<boxes.length && boxes[index+1].top<=line)index++;
     activate(index);
     schedule();
-  }
-  function requestRead(){if(!scrollFrame)scrollFrame=requestAnimationFrame(readPage);}
-  window.addEventListener('scroll',requestRead,{passive:true});
-  window.addEventListener('resize',requestRead);
-  window.addEventListener('pageshow',requestRead);
-  window.addEventListener('ankle-language',()=>{labels();requestRead();});
-  new ResizeObserver(requestRead).observe(document.querySelector('.chapters'));
-  document.addEventListener('visibilitychange',()=>{previous=null;requestRead();});
+  });
+  window.addEventListener('ankle-language',labels);
   reduced.addEventListener('change',()=>{if(reduced.matches)activate(current,true);});
-  readPage();
-  document.querySelector('.chapters').classList.add('engaged');
 
   play.addEventListener('click',()=>{
     if(key==='feedback')mark(false);

@@ -47,6 +47,7 @@ in vec3 w, m;
 uniform vec4 col;
 uniform vec3 eye;
 uniform int part;
+uniform bool selected;
 uniform float forceX, cutHeight;
 uniform sampler2D depthMap;
 out vec4 o;
@@ -88,8 +89,8 @@ void main(){
     float edge = m.x+.85*m.z-62.;
     trim = line(edge,1.65)*smoothstep(40.,50.,m.z)*(1.-smoothstep(180.,188.,m.z));
   }
-  if(part==11) base=vec3(.31,.40,.46);
-  if(part==16) base=vec3(.007,.016,.027);
+  if(part==11 && !selected) base=vec3(.31,.40,.46);
+  if(part==16 && !selected) base=vec3(.007,.016,.027);
   base = mix(base, aqua, trim);
   // A narrow band on the actual shoe cradle shows the line of action.
   if(forceX>0. && part==30)
@@ -286,7 +287,7 @@ void main(){
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const hero=!!opt.hero, showCalf=opt.calf!==false;
     const mechanism=opt.mechanism;
-    let forceX=0, focus=null, isolation=0, detail;
+    let forceX=0, focus=null, isolation=0, detail, framing;
     let envelope, pose=[identity,identity,identity], active=0, pf=0, inv=0;
     const movingColors={alu:[.045,.48,.46,.68],cup:[.008,.27,.255,.48],other:[.004,.16,.17,.47]};
     const yaw0=opt.yaw ?? -.62,pitch0=opt.pitch ?? .32;
@@ -316,7 +317,8 @@ void main(){
         gl.uniform3f(u.offset,d[0]*explode,d[1]*explode,d[2]*explode);
         gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,part.v0*6);
         if(program===surface) {
-          const lit=focus ? focus.has(part.id) : active && part.group>=active;
+          const lit=focus ? focus.has(part.id)||focus.has(part.name) : active && part.group>=active;
+          gl.uniform1i(u.selected,lit?1:0);
           gl.uniform4fv(u.col,lit ? movingColors[part.mat] || movingColors.other : MATS[part.mat]);
           gl.uniform1i(u.part,part.id);
         }
@@ -361,6 +363,19 @@ void main(){
         const close=frame(detail,view,W/H,dist,c,s,0,false);
         for(let i=0;i<16;i++)vp[i]+=(close[i]-vp[i])*isolation;
       }
+      // Off-axis framing keeps the chosen CAD landmark centred during an orbit.
+      // Change the projection before drawing so overlays and shadows stay aligned.
+      if(framing){
+        const {centre,zoom,weight}=framing;
+        const [a,b,d]=sub(centre,ANK);
+        const x=d*c-a*s, y=a*c+d*s+R;
+        const clip=i=>vp[i]*x+vp[i+4]*y+vp[i+8]*b+vp[i+12];
+        const u=weight*clip(0)/clip(3), v=weight*clip(1)/clip(3);
+        for(let i=0;i<16;i+=4){
+          vp[i]=zoom*(vp[i]-u*vp[i+3]);
+          vp[i+1]=zoom*(vp[i+1]-v*vp[i+3]);
+        }
+      }
       if(!lastShadow || isolation!==lastShadow.isolation || phi!==lastShadow.phi || explode!==lastShadow.explode || pose!==lastShadow.pose) {
         gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,512,512);
         gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
@@ -378,10 +393,11 @@ void main(){
       gl.uniform3fv(surface.u.eye,eye);
       objects(surface,vp,c,s);
       // SVG annotations use the exact camera and active joint matrices.
-      if(mechanism?.overlay) mechanism.overlay(w,h,(point,group=0,matrix=pose[group])=>{
+      if(mechanism?.overlay) mechanism.overlay(w,h,(point,group=0,matrix=pose[group],offset=null)=>{
         const [a,b,d]=transform(matrix,sub(point,ANK));
-        const x=d*c-a*s, y=a*c+d*s+R;
-        const clip=i=>vp[i]*x+vp[i+4]*y+vp[i+8]*b+vp[i+12];
+        const x=d*c-a*s+(offset?offset[0]*explode:0), y=a*c+d*s+R+(offset?offset[1]*explode:0);
+        const z=b+(offset?offset[2]*explode:0);
+        const clip=i=>vp[i]*x+vp[i+4]*y+vp[i+8]*z+vp[i+12];
         return [(1+clip(0)/clip(3))*w/2,(1-clip(1)/clip(3))*h/2];
       },joints,phi);
       if(!ready) {ready=true;opt.onLoad?.();}
@@ -446,6 +462,7 @@ void main(){
       gl.enableVertexAttribArray(0);kick();
     }).catch(fail);
     return {
+      setFraming(centre,zoom=1,weight=1){framing={centre,zoom,weight};kick();},
       setIsolation(amount){if(detail){isolation=Math.max(0,Math.min(1,amount));kick();}},
       setForceX(x){forceX=x;kick();},
       setFocus(ids){focus=ids;kick();},

@@ -1,59 +1,104 @@
-<section class="product-heading"><div class="wrap">
- <div><div class="eyebrow"><i></i>[[回步居家训练器 · 研发样机|AnkleFlow · Research prototype]]</div>
- <h1>[[把训练计划带回家。|Take the plan home.]]</h1></div>
- <div><p>[[一份计划要坚持好几周。回步的设计把动作演示、训练记录和康复师反馈连起来。即使中途停下，也能说明困难，商量下一次怎么练。|A plan can last weeks. AnkleFlow is designed to connect movement guidance, session logs and clinician feedback, so even an interrupted session can inform the next one.]]</p>
- <div class="shortcuts"><a href="#motion">[[全向运动|Motion]]</a><a href="#record">[[训练记录|Session log]]</a><a href="#week">[[每周复盘|Weekly review]]</a><a href="#app">[[康复师端|Clinician app]]</a><a href="#spec">[[规格|Specs]]</a></div></div>
-</div></section>
-{{include motion}}
-<section class="block wash"><div class="wrap">
- <div class="eyebrow"><i></i>[[从一次实际的困难出发|Design decisions]]</div>
- <h2>[[在家练，先把三个问题说清。|Three questions at home.]]</h2>
- <div class="steps">
-  <article><b>01</b><h3>[[坐着还是躺着？|Sit or lie down?]]</h3><p>[[场地和支撑条件因人而异。滚壳设计了三个支撑面，配合折叠撑腿改变小腿倾角。具体姿势需要由临床团队评估。|A rocker with three support faces and a folding prop changes the inclination of the leg. Position choice requires individual clinical assessment.]]</p><a class="text-link" href="#postures">[[切换支撑姿势|Compare positions]] {{arrow}}</a></article>
-  <article><b>02</b><h3>[[到底动哪里？|What should move?]]</h3><p>[[小腿托提供支撑，脚板随摇篮摆动或单独侧倾。设计上由康复师选择方向、角度与阻力，患者能对照动作示意理解计划。|The calf support stays in place while the plate rocks or tilts. In the proposed workflow, a clinician sets the direction, range and resistance and the person can preview the movement.]]</p><a class="text-link" href="#design">[[看部件与转轴|Inspect the mechanism]] {{arrow}}</a></article>
-  <article><b>03</b><h3>[[中途不舒服怎么办？|What if it hurts?]]</h3><p>[[样机设计包括机身急停、手持器急停和疼痛反馈键。停机和记录感受是两件事，紧急情况下不应等待线上回复。保护功能还须经过台架验证。|The design separates emergency stops on the housing and handset from a pain report button. A message is not an emergency response. Bench testing is pending.]]</p><a class="text-link" href="#safety">[[看保护设计|Explore safeguards]] {{arrow}}</a></article>
- </div>
-</div></section>
-<section class="block" id="record"><div class="wrap">
- <div class="eyebrow"><i></i>[[交互案例 · 虚构情境|Interactive example · Fictional data]]</div>
- <h2>[[为什么停在第 7 次？|Why stop at seven?]]</h2>
- <p class="lead">[[假设一次计划是 12 次。切换情境，看看哪些信息会改变康复师接下来要问的问题。次数只为演示，不能作为训练建议。|Imagine a plan for 12 repetitions. Change the situation to see how the next question changes. This count is illustrative only.]]</p>
- <div class="record-layout">
-  <div class="report">
-   <div class="choice" role="group" aria-label="模拟情境 / Scenario">
-    <button data-case="pain" aria-pressed="true">[[因疼痛停下|Pain]]</button>
-    <button data-case="busy" aria-pressed="false">[[临时有事|Interrupted]]</button>
-    <button data-case="offline" aria-pressed="false">[[未同步|Offline]]</button>
-    <button data-case="done" aria-pressed="false">[[已完成|Completed]]</button>
-   </div>
-   <div class="report-count"><strong id="reps">7</strong> / 12 <small>[[康复师端收到的次数|Repetitions received]]</small></div>
-   <div id="rep-bars" aria-hidden="true"></div>
-   <p>[[完成次数只描述这次练习。身体恢复到哪一步，还需要进一步评估。|Repetition counts describe one session. Recovery needs a broader assessment.]]</p>
+<section id="journey" class="model-tour" aria-label="产品导览 / Product tour">
+ <div class="tour-layout">
+  {{include motion}}
+  <div class="chapters">
+   <article class="chapter" data-scene="start" id="overview">
+    <div class="eyebrow"><i></i>[[回步居家训练器 · 研发样机|AnkleFlow · Research prototype]]</div>
+    <h1>[[把训练计划<br><em>带回家。</em>|Bring the plan<br><em>home.</em>]]</h1>
+    <p>[[在诊室，有人示范、有人纠正。回到家，坐哪里练、脚往哪边动、上次为什么停下，都得自己记住。|In the clinic, someone can show you the movement and check it. At home, you have to remember where to sit, which way to move and why you stopped last time.]]</p>
+    <p class="feature">[[回步把身体支撑、动作引导和训练记录放在一起，让下一次复诊能从上次遇到的困难讲起。|AnkleFlow brings support, guided movement and a session log together. The next appointment can start with what got in the way.]]</p>
+    <div class="shortcuts"><a href="#motion">[[全向运动|Motion]]</a><a href="#record">[[训练记录|Session log]]</a><a href="#app">[[康复师端|Clinician app]]</a><a href="#spec">[[规格|Specs]]</a></div>
+    <a class="read-on" href="#support">{{arrow}} [[向下滚动，跟着样机看一次训练|Scroll through a session]]</a>
+   </article>
+   <article class="chapter" data-scene="base" id="support">
+    <div class="eyebrow"><i></i>[[开始前 · 滚壳与支撑|Getting ready · Rocker base]]</div>
+    <h2>[[家里没有训练床，<br><em>怎么摆？</em>|No clinic bed.<br><em>Where do I start?</em>]]</h2>
+    <p>[[有人习惯坐在椅子上，有人只能靠着床头。姿势一变，小腿的倾角也跟着变。|One person sits in a chair. Another can only recline in bed. Their lower legs meet the device at different angles.]]</p>
+    <p class="feature">[[底部滚壳的三个支撑面分别对应卧床、半躺和坐姿。康复师可根据家里的条件选定姿势，半躺和坐姿时还有折叠撑腿辅助支撑。|Watch the base roll. Three faces and a folding support accommodate lying down, reclining or sitting. A clinician can choose a setup that fits the home.]]</p>
+    <div class="part-options" role="group" aria-label="支撑姿势 / Support">
+     <button data-pose="0">[[卧床|Bed]] 0°</button><button data-pose="30">[[半躺|Recline]] 30°</button><button data-pose="55">[[坐姿|Chair]] 55°</button>
+    </div>
+    <p class="lab-note">[[角度为小腿倾角设计值，姿势须经个体评估。|Design inclinations. Position choice needs individual assessment.]] <a href="#postures">[[支撑示意|Diagram]] {{arrow}}</a></p>
+    <a class="read-on" href="#fit">{{arrow}} [[接着看脚跟放在哪里|Where does the heel go?]]</a>
+   </article>
+   <article class="chapter" data-scene="fit" id="fit">
+    <div class="eyebrow"><i></i>[[放好脚 · 鞋托与跟杯|Positioning · Shoe cradle]]</div>
+    <h2>[[每次练习，<br><em>脚都放对了吗？</em>|Will my foot sit<br><em>in the same place?</em>]]</h2>
+    <p>[[昨天脚跟靠后，今天却往前挪了一点。脚和脚板的位置变了，同一个动作的感觉也可能变。|The heel rested further back yesterday. A small shift today can make the same movement feel different.]]</p>
+    <p class="feature">[[青绿色的鞋托承接脚底，跟杯给脚跟一个定位参照。鞋托可以单独拆下，按个人需要选配。|The teal cradle supports the sole. Its heel cup gives a reference for foot placement. These contact parts separate from the drive so the fit can be personalised.]]</p>
+    <div class="part-options" role="group" aria-label="鞋托示意 / Cradle">
+     <button data-gap="0">[[看装合|Together]]</button><button data-gap="1">[[看分离|Apart]]</button>
+    </div>
+    <p class="lab-note">[[动画示意部件的分工与分离，实际贴合度需评估。|The animation illustrates how the parts fit together. Personal fit requires assessment.]]</p>
+    <a class="read-on" href="#motion">{{arrow}} [[看脚板怎么动|Watch the footplate move]]</a>
+   </article>
+   <article class="chapter" data-scene="move" id="motion">
+    <div class="eyebrow"><i></i>[[跟着计划练 · 全向运动|Following the plan · Omnidirectional motion]]</div>
+    <h2>[[是抬脚尖，<br><em>还是向侧面倾？</em>|Lift the toes<br><em>or tilt the foot?</em>]]</h2>
+    <p>[[离开诊室，光靠动作名称很难还原示范。回步把动作分给两个转轴，可以分开看，也可以一起看。|Exercise names can be hard to translate into movement. AnkleFlow uses two axes so you can see each direction on its own or both together.]]</p>
+    <div class="part-options kin-modes" role="group" aria-label="运动方式 / Motion">
+     <button type="button" data-mode="omni" aria-pressed="true">[[双轴联动|Combined]]</button>
+     <button type="button" data-mode="pf" aria-pressed="false">[[上下摆动|Lift]]</button>
+     <button type="button" data-mode="inv" aria-pressed="false">[[左右侧倾|Tilt]]</button>
+    </div>
+    <div class="kin-description" aria-live="polite">
+     <p data-explain="omni">[[摇篮带着脚板上下摆动，脚板同时左右侧倾。两个动作错开，脚尖画出一圈。|The cradle rocks as the plate tilts. The two movements peak at different times, tracing a loop at the toe.]]</p>
+     <p data-explain="pf" hidden>[[背屈与跖屈。小腿托不动，摇篮和脚板绕横轴一起摆动，脚尖随之抬起或下压。|Dorsiflexion and plantarflexion. The calf support stays still as the cradle and plate pivot together, lifting or lowering the toes.]]</p>
+     <p data-explain="inv" hidden>[[内翻与外翻。摇篮不动，脚板绕脚跟处的纵轴转动，足底随之向内或向外倾斜。|Inversion and eversion. The cradle stays still as the plate rolls around an axis from heel to toe.]]</p>
+    </div>
+    <p class="lab-note">[[样机按 Fusion 装配关系演示，幅度不代表实测范围或训练建议。|Illustrative motion based on the Fusion assembly. These ranges are not measured limits or exercise advice.]]</p>
+    <a class="read-on" href="#limits">{{arrow}} [[谁来定运动范围？|Who sets the range?]]</a>
+   </article>
+   <article class="chapter" data-scene="limit" id="limits">
+    <div class="eyebrow"><i></i>[[动作范围 · 分度板与限位块|Movement range · Index plate]]</div>
+    <h2>[[练到哪里，<br><em>心里没底。</em>|How far<br><em>is enough?</em>]]</h2>
+    <p>[[康复师不在身边，每次靠感觉猜幅度，很难知道自己是否还在计划范围内。|Without a clinician alongside, it can be hard to tell whether a movement is still within the agreed range.]]</p>
+    <p class="feature">[[按设计，康复师先设定方向、角度和阻力。脚尖抬起时，弧形分度板与限位块配合，给背屈动作再加一道机械止挡。|The clinician would set direction, range and resistance. The curved index plate shown here pairs with a stop block to provide an additional physical limit for dorsiflexion.]]</p>
+    <p class="lab-note">[[限位功能仍需台架和故障测试。|Limits still require bench and fault testing.]] <a href="#safety">[[查看保护设计|Design details]] {{arrow}}</a></p>
+    <a class="read-on" href="#handset">{{arrow}} [[练到一半不舒服怎么办？|What if it starts to hurt?]]</a>
+   </article>
+   <article class="chapter" data-scene="hand" id="handset">
+    <div class="eyebrow"><i></i>[[中途不适 · 手持器|During a session · Handset]]</div>
+    <h2>[[想停下来，<br><em>也想说清原因。</em>|I need to stop.<br><em>How do I say why?</em>]]</h2>
+    <p>[[练习时突然不舒服，眼下需要停机。到了复诊，又希望记得当时发生了什么。|Discomfort can mean needing to stop in the moment. At the next appointment, remembering what happened matters too.]]</p>
+    <p class="feature">[[回步把急停和疼痛反馈分开。机身和手持器都预留急停，手持器另设反馈键，方便把不适和当时的动作记在一起。|The design puts stop controls on both the housing and handset. A separate feedback button on the handset pairs a pain report with the movement at that moment.]]</p>
+    <p class="lab-note">[[模型展示手持器外壳。反馈不触发急停，紧急情况不能等待在线回复。保护功能尚待验证。|The model shows the handset shell. Reporting discomfort does not trigger an emergency stop. Do not wait for a reply in an emergency. Safeguards await verification.]]</p>
+    <a class="read-on" href="#record">{{arrow}} [[停下后，康复师能看到什么？|What reaches the clinician?]]</a>
+   </article>
+   <article class="chapter" data-scene="log" id="record">
+    <div class="eyebrow"><i></i>[[训练记录 · 虚构情境|Session log · Fictional example]]</div>
+    <h2>[[只看次数，<br><em>漏掉了什么？</em>|What does a count<br><em>leave out?</em>]]</h2>
+    <p>[[假设计划是 12 次。疼痛和接电话都可能让练习停在第 7 次。把原因和次数放在一起，康复师就知道下次先问什么。|Imagine a plan for 12 repetitions. Pain or a call could interrupt it at seven. Recording the reason alongside the count gives a clinician a starting point.]]</p>
+    <div class="part-options" role="group" aria-label="模拟情境 / Scenario">
+     <button data-case="pain" aria-pressed="true">[[因疼痛停下|Pain]]</button>
+     <button data-case="busy" aria-pressed="false">[[临时有事|Interrupted]]</button>
+     <button data-case="offline" aria-pressed="false">[[未同步|Offline]]</button>
+     <button data-case="done" aria-pressed="false">[[已完成|Completed]]</button>
+    </div>
+    <div class="response" aria-live="polite">
+     <div data-reply="pain"><small>[[患者记录|Patient log]]</small><h3>[[第 7 次感到疼痛，停下了。|Pain on the seventh rep. I stopped.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[优先查看中止的动作和当时的感受。联系本人了解情况，再判断是否需要重新评估。系统不催补剩余 5 次。|Review the movement and reported symptoms first. Contact the person to decide whether reassessment is needed. No prompt to make up five reps.]]</p></div>
+     <div data-reply="busy" hidden><small>[[患者记录|Patient log]]</small><h3>[[第 7 次后接了电话，没时间继续。|I took a call after seven and ran out of time.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[同样的次数，问题出在日程安排。先确认还有没有其他困难，再一起讨论哪段时间更容易坚持。|The count is identical. Ask about other barriers and discuss a time that fits the person’s routine.]]</p></div>
+     <div data-reply="offline" hidden><small>[[患者记录|Patient log]]</small><h3>[[本机已记录 7 次，等待同步。|Seven reps saved locally. Sync pending.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[康复师端暂时没有收到次数。先确认同步状态，保留为未知，避免把缺失的记录计为零次。|The clinician has no count yet. Check synchronisation and keep the result unknown until the log arrives.]]</p></div>
+     <div data-reply="done" hidden><small>[[患者记录|Patient log]]</small><h3>[[做完 12 次，最后两次感觉吃力。|All twelve done. The last two felt hard.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[结合当时感受和既往记录，再讨论下次计划。做完全部次数不会触发自动加量。|Compare reported effort with earlier sessions before reviewing the next plan. Completion never triggers an automatic increase.]]</p></div>
+    </div>
+    <p class="lab-note">[[模拟记录不会发送。次数仅作示例，不能衡量康复程度。|Nothing is sent. These example counts do not measure recovery.]]</p>
+    <a class="read-on" href="#week">{{arrow}} [[把这周的练习放在一起看|Look back at the week]]</a>
+   </article>
+   <article class="chapter" data-scene="review" id="week">
+    <div class="eyebrow"><i></i>[[每周复盘 · 虚构情境|Weekly review · Fictional example]]</div>
+    <h2>[[这周总被打断，<br><em>下周怎么办？</em>|Life got in the way.<br><em>What can change?</em>]]</h2>
+    <p>[[把中断的原因按时间排开，就能和康复师一起找出反复出现的困难。|Looking at interruptions across the week helps the person and clinician spot a recurring problem.]]</p>
+    <ol class="week-events">
+     <li><b>[[周一|Mon]]</b>[[约好晚饭后练习。|Plan a session after dinner.]]</li>
+     <li><b>[[周三、周五|Wed &amp; Fri]]</b>[[两次都被工作电话打断，已完成的次数保留下来。|Two work calls cut sessions short. Completed reps stay in the log.]]</li>
+     <li><b>[[周日|Sun]]</b>[[和康复师商量，换个少有电话的时段，下周再看中断有没有减少。|Agree on a quieter time together. Check next week whether interruptions eased.]]</li>
+    </ol>
+    <p class="lab-note">[[计划调整由临床团队确认。|The clinical team reviews changes.]] <a href="/problem/#ref-7">[[每周复盘研究|Research on review]] {{arrow}}</a></p>
+    <a class="read-on" href="#app">{{arrow}} [[打开康复师端演示|Explore the clinician demo]]</a>
+   </article>
   </div>
-  <div class="response" aria-live="polite">
-   <div data-reply="pain"><small>[[患者记录|Patient log]]</small><h3>[[第 7 次感到疼痛，停下了。|Pain on the seventh rep. I stopped.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[优先查看中止的动作和当时的感受。联系本人了解情况，再判断是否需要重新评估。系统不催补剩余 5 次。|Review the movement and reported symptoms first. Contact the person to decide whether reassessment is needed. No prompt to make up five reps.]]</p></div>
-   <div data-reply="busy" hidden><small>[[患者记录|Patient log]]</small><h3>[[第 7 次后接了电话，没时间继续。|I took a call after seven and ran out of time.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[同样的次数，问题出在日程安排。先确认还有没有其他困难，再一起讨论哪段时间更容易坚持。|The count is identical. Ask about other barriers and discuss a time that fits the person’s routine.]]</p></div>
-   <div data-reply="offline" hidden><small>[[患者记录|Patient log]]</small><h3>[[本机已记录 7 次，等待同步。|Seven reps saved locally. Sync pending.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[康复师端暂时没有收到次数。先确认同步状态，保留为未知，避免把缺失的记录计为零次。|The clinician has no count yet. Check synchronisation and keep the result unknown until the log arrives.]]</p></div>
-   <div data-reply="done" hidden><small>[[患者记录|Patient log]]</small><h3>[[做完 12 次，最后两次感觉吃力。|All twelve done. The last two felt hard.]]</h3><small>[[康复师复核|Clinician review]]</small><p>[[结合当时感受和既往记录，再讨论下次计划。做完全部次数不会触发自动加量。|Compare reported effort with earlier sessions before reviewing the next plan. Completion never triggers an automatic increase.]]</p></div>
-  </div>
  </div>
- <p class="fine-note">[[这是拟议流程的独立演示，不会向下方应用或真实康复师发送信息。|This proposed workflow is a separate simulation. It sends no information to the app below or to a clinician.]]</p>
-</div></section>
-<section class="block wash" id="week"><div class="wrap paired">
- <div><div class="eyebrow"><i></i>[[一周复盘 · 设计情境|A week in review · Design example]]</div>
- <h2>[[这周总被打断，<br>下周怎么接着练？|Interrupted this week.<br>What changes next week?]]</h2>
- <p class="lead">[[假设有位球友想回去打球。两次练习都停在半途，是动作太难，还是时间没选对？把这一周的记录放到一起，才能问出更具体的问题。|Imagine someone hoping to play again. Two sessions ended early. Was the movement too difficult or was the timing wrong? A week of context makes for a better question.]]</p>
- <p class="fine-note">[[虚构示例，仅为解释拟议流程。实际计划与调整须经临床团队确认。|Illustrative workflow. Actual plans and changes require clinical review.]]</p></div>
- <div class="week-example">
-  <div class="week-line" aria-hidden="true"><i></i><i></i><i class="short"></i><i></i><i class="short"></i><i></i><i class="review"></i></div>
-  <ol>
-   <li><b>[[周一|Mon]]</b><div><h3>[[把计划放进日程|Find a place in the day]]</h3><p>[[和康复师约好一个目标，把本周练习安排在晚饭后。|Agree on a goal with the clinician. Pencil in time after dinner.]]</p></div></li>
-   <li><b>[[周三、周五|Wed &amp; Fri]]</b><div><h3>[[两次中断，都赶上了工作电话|Two calls, two interruptions]]</h3><p>[[保留做过的次数，分别标记「临时有事」。患者能看到自己已完成的部分，康复师也能看到相同的中断原因。|Keep the repetitions already done. Mark both sessions as interrupted. The person sees their effort, and the clinician sees a recurring reason.]]</p></div></li>
-   <li><b>[[周日|Sun]]</b><div><h3>[[下周换个时间试试|Try a different time next week]]</h3><p>[[双方复盘后，商量把下周练习挪到更少被打扰的时段。下次再看，中断是否变少，新的安排是否合适。|Together, choose a quieter time. At the next review, ask whether interruptions decreased and whether the new routine fits.]]</p></div></li>
-  </ol>
-  <a class="text-link" href="/problem/#ref-7">[[了解研究中的每周复盘|Weekly reviews in research]] {{arrow}}</a>
- </div>
-</div></section>
+</section>
 {{include demo}}
 {{include device}}
 <section class="next"><a href="/science/" class="wrap"><span>[[设计背后的科学|The science behind the design]]</span>[[为什么同样的角度，发力会不同？|Same angle, different effort?]] {{arrow}}</a></section>

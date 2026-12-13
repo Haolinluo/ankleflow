@@ -1,61 +1,56 @@
-<section id="motion" class="kinematics" aria-labelledby="motion-title" data-axis="omni">
- <div class="wrap kin-layout">
-  <div class="kin-copy">
-   <h2 id="motion-title"><span lang="zh">全向运动</span><span lang="en">Omnidirectional motion</span></h2>
-   <div class="kin-modes" role="group" aria-label="运动方式 / Motion">
-    <button type="button" data-mode="omni" aria-pressed="true">[[双轴联动|Combined]]</button>
-    <button type="button" data-mode="pf" aria-pressed="false"><span lang="zh">上下摆动</span><span lang="en">Lift</span></button>
-    <button type="button" data-mode="inv" aria-pressed="false"><span lang="zh">左右侧倾</span><span lang="en">Tilt</span></button>
-   </div>
-   <div class="kin-description" aria-live="polite">
-    <div data-explain="omni">
-     <h3>[[脚尖怎样绕一圈？|How does the toe trace a loop?]]</h3>
-     <p>[[摇篮带着脚板上下摆动，脚板同时向左右侧倾。让两种动作依次到达最高点，脚尖就会沿着图中的轨迹绕一圈。|The cradle lifts and lowers the footplate as the plate tilts from side to side. The two movements peak at different times, tracing a loop at the toe.]]</p>
-    </div>
-    <div data-explain="pf">
-     <h3><span lang="zh">背屈与跖屈</span><span lang="en">Dorsiflexion and plantarflexion</span></h3>
-     <p><span lang="zh">小腿托保持不动，摇篮带着脚板绕踝部横轴摆动，脚尖随之抬起或下压。</span><span lang="en">The calf support stays still. The cradle and footplate pivot together around the ankle, lifting or lowering the toes.</span></p>
-    </div>
-    <div data-explain="inv">
-     <h3><span lang="zh">内翻与外翻</span><span lang="en">Inversion and eversion</span></h3>
-     <p><span lang="zh">摇篮保持不动，脚板绕脚跟处的纵轴转动，带动脚底向内或向外倾斜。</span><span lang="en">The cradle stays still. The footplate pivots about a second axis running from the heel toward the toes, tilting the sole inward or outward.</span></p>
-    </div>
-   </div>
-   <p class="kin-disclaimer"><span lang="zh">根据 Fusion 装配的轴承位置，让 v7.2 样机的 41 个打印件分组运动。动画仅演示原理，幅度不代表实测范围或训练建议。</span><span lang="en">The 41 printed parts of v7.2 move in groups around bearing centres from the Fusion assembly. The animation illustrates mechanics only. Its range is neither a test result nor exercise guidance.</span></p>
+<figure class="lab kin-stage" data-scene="start">
+ <nav class="chapter-nav" aria-label="产品章节 / Product chapters">
+  <a href="#overview" aria-current="step">[[概览|Start]]</a>
+  <a href="#support">[[支撑|Base]]</a>
+  <a href="#fit">[[贴合|Fit]]</a>
+  <a href="#motion">[[运动|Move]]</a>
+  <a href="#limits">[[限位|Limit]]</a>
+  <a href="#handset">[[手持|Stop]]</a>
+  <a href="#record">[[记录|Log]]</a>
+  <a href="#week">[[复盘|Week]]</a>
+ </nav>
+ <div class="lab-stage kin-view">
+  <svg class="dial" viewBox="0 0 600 600" aria-hidden="true">
+   <circle cx="300" cy="300" r="291" stroke-dasharray="1 9.158" stroke-width="6"/>
+   <circle cx="300" cy="300" r="270"/>
+   <path d="M300 4v31m0 530v31M4 300h31m530 0h31" stroke-width="2"/>
+  </svg>
+  <img id="lab-photo" src="/img/science-axes.webp" alt="AnkleFlow v7.2 CAD" width="907" height="756">
+  <canvas id="study-model" tabindex="0" role="img" aria-label="回步三维样机，可拖动或用方向键旋转"></canvas>
+  <svg class="kin-annotation" aria-hidden="true">
+   <path class="kin-axis"/><path class="kin-arc"/><path class="kin-sweep"/>
+   <circle class="kin-pivot" r="5"/><circle class="kin-point" r="4"/>
+  </svg>
+  <svg class="part-tracker" aria-hidden="true"><path/><circle r="5"/></svg>
+  <div class="part-tag">
+   <span data-part="base">[[滚壳支撑面|Rocker base]]</span>
+   <span data-part="fit">[[鞋托与跟杯|Cradle &amp; heel cup]]</span>
+   <span data-part="limit">[[分度板|Index plate]]</span>
+   <span data-part="hand">[[手持器外壳|Handset shell]]</span>
   </div>
-  <div class="kin-stage">
-   <div class="kin-view">
-    <img src="/img/side_recline.png" alt="AnkleFlow CAD" width="520" height="360">
-    <canvas tabindex="0" role="img" aria-label="三维运动示意，可拖动或使用方向键旋转视角"></canvas>
-    <svg class="kin-annotation" aria-hidden="true">
-     <path class="kin-axis"/>
-     <path class="kin-arc"/>
-     <path class="kin-sweep"/>
-     <circle class="kin-pivot" r="5"/>
-     <circle class="kin-point" r="4"/>
-    </svg>
+  <div class="session-visual">
+   <div class="report-count" aria-live="polite">
+    <strong id="reps">7</strong> / 12
+    <small>[[康复师端 · 模拟记录|Clinician view · Example]]
+     <b data-reply="pain">[[疼痛中止|Stopped due to pain]]</b>
+     <b data-reply="busy" hidden>[[来电中断|Interrupted by a call]]</b>
+     <b data-reply="offline" hidden>[[等待同步|Awaiting sync]]</b>
+     <b data-reply="done" hidden>[[已完成，最后两次吃力|Completed with effort]]</b>
+    </small>
    </div>
-   <div class="kin-key"><i></i><span lang="zh">运动部件</span><span lang="en">Moving parts</span></div>
-   <div class="kin-drag"><span lang="zh">拖动旋转</span><span lang="en">Drag to rotate</span></div>
-   <div class="kin-controls">
-    <button class="kin-play" type="button">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="kin-start" d="M6 4L20 12 6 20Z"/><path class="kin-stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
-    </button>
-    <label class="kin-track">
-     <input type="range" min="0" max="100" step="1" value="0" aria-label="拖动查看运动方向">
-     <span class="kin-labels" aria-hidden="true">
-      <span data-explain="pf"><span lang="zh">抬起</span><span lang="en">Lift</span></span>
-      <span data-explain="inv"><span lang="zh">向一侧</span><span lang="en">One side</span></span>
-      <span data-explain="single">[[中立|Neutral]]</span>
-      <span data-explain="omni">[[起点|Start]]</span>
-      <span data-explain="omni">[[半程|Halfway]]</span>
-      <span data-explain="omni">[[终点|End]]</span>
-      <span data-explain="pf"><span lang="zh">下压</span><span lang="en">Lower</span></span>
-      <span data-explain="inv"><span lang="zh">向另一侧</span><span lang="en">Other side</span></span>
-     </span>
-    </label>
-    <button class="kin-reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   </div>
+   <div id="rep-bars" aria-hidden="true"></div>
+  </div>
+  <div class="review-visual">
+   <div class="week-line"><span>[[一|M]]</span><span>[[二|T]]</span><span class="short">[[三|W]]</span><span>[[四|T]]</span><span class="short">[[五|F]]</span><span>[[六|S]]</span><span class="review">[[日|S]]</span></div>
+   <small>[[两次工作来电中断 · 模拟记录|Two work calls · Simulated week]]</small>
   </div>
  </div>
-</section>
+ <div class="lab-controls kin-controls">
+  <button id="study-play" class="lab-round kin-play" type="button" aria-label="播放 / Play">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 4L20 12 6 20Z"/><path class="stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+  </button>
+  <div class="kin-track" data-tools="progress"><input type="range" min="0" max="100" step="1" value="0" aria-label="演示进度 / Animation progress"></div>
+  <button class="lab-round kin-reset" type="button" aria-label="复位 / Reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+ </div>
+ <figcaption class="lab-caption"><span>AnkleFlow v7.2　[[样机示意|Illustration]]</span><span class="drag-hint">{{orbit}} [[拖动旋转|Drag to rotate]]</span><span class="still-hint">[[静态模型|Still view]]</span></figcaption>
+</figure>

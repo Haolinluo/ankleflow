@@ -9,12 +9,13 @@ const pages = [
   ['team','团队','Team','从球场到回步','Our story','一群爱看球也爱打球的人，为什么开始做居家脚踝康复？'],
   ['brand','品牌','Brand','回步的名字与承诺','Our name and commitments','回步 AnkleFlow 的命名、标志，以及与联合国可持续发展目标相关的设计方向。']
 ];
-const assets = {home:['model/viewer','model/hero'],science:['model/viewer','model/science'],product:['model/viewer','model/motion','product']};
+const assets = {home:['model/viewer','model/hero'],science:['model/viewer','model/tour','model/science'],product:['model/viewer','model/tour','model/motion','product']};
 const href = id => id==='home'?'/':'/'+id+'/';
 const shell = read('shell');
 for (let [page,,,zh,en,description] of pages){
   const nav=pages.map(([id,z,e])=>'<a href="'+href(id)+'"'+(id===page?' aria-current="page"':'')+'>[['+z+'|'+e+']]</a>').join('\n   ');
-  const extras=(page==='science'?'<link rel="stylesheet" href="/model/science.css">\n':page==='product'?'<link rel="stylesheet" href="/model/motion.css">\n':'')+
+  const style={science:'science',product:'motion'}[page];
+  const extras=(style?['tour',style].map(name=>'<link rel="stylesheet" href="/model/'+name+'.css">\n').join(''):'')+
     (assets[page]||[]).map(name=>'<script defer src="/'+name+'.js"></script>').join('\n');
   const content=read(page).replace(/\{\{include (\w+)\}\}/g,(_,name)=>read(name));
   const fields={title:zh+' · 回步 AnkleFlow',english:en+' · AnkleFlow',description,nav,page,extras,content,studio:page==='home'?read('studio'):''};
