@@ -55,17 +55,22 @@
  <div><div class="eyebrow"><i></i><span lang="zh">回步居家训练器 · 研发样机</span><span lang="en">AnkleFlow · Research prototype</span></div>
  <h1><span lang="zh">把训练计划带回家。</span><span lang="en">Take the plan home.</span></h1></div>
  <div><p><span lang="zh">一份计划要坚持好几周。回步的设计把动作演示、训练记录和康复师反馈连起来。即使中途停下，也能说明困难，商量下一次怎么练。</span><span lang="en">A plan can last weeks. AnkleFlow is designed to connect movement guidance, session logs and clinician feedback, so even an interrupted session can inform the next one.</span></p>
- <div class="shortcuts"><a href="#motion"><span lang="zh">双轴演示</span><span lang="en">Motion</span></a><a href="#record"><span lang="zh">训练记录</span><span lang="en">Session log</span></a><a href="#week"><span lang="zh">每周复盘</span><span lang="en">Weekly review</span></a><a href="#app"><span lang="zh">康复师端</span><span lang="en">Clinician app</span></a><a href="#spec"><span lang="zh">规格</span><span lang="en">Specs</span></a></div></div>
+ <div class="shortcuts"><a href="#motion"><span lang="zh">全向运动</span><span lang="en">Motion</span></a><a href="#record"><span lang="zh">训练记录</span><span lang="en">Session log</span></a><a href="#week"><span lang="zh">每周复盘</span><span lang="en">Weekly review</span></a><a href="#app"><span lang="zh">康复师端</span><span lang="en">Clinician app</span></a><a href="#spec"><span lang="zh">规格</span><span lang="en">Specs</span></a></div></div>
 </div></section>
-<section id="motion" class="kinematics" aria-labelledby="motion-title" data-axis="pf">
+<section id="motion" class="kinematics" aria-labelledby="motion-title" data-axis="omni">
  <div class="wrap kin-layout">
   <div class="kin-copy">
-   <h2 id="motion-title"><span lang="zh">两个转轴，谁在动？</span><span lang="en">How does the foot lift and tilt?</span></h2>
+   <h2 id="motion-title"><span lang="zh">全向运动</span><span lang="en">Omnidirectional motion</span></h2>
    <div class="kin-modes" role="group" aria-label="运动方式 / Motion">
-    <button type="button" data-mode="pf" aria-pressed="true"><span lang="zh">上下摆动</span><span lang="en">Lift &amp; lower</span></button>
-    <button type="button" data-mode="inv" aria-pressed="false"><span lang="zh">左右侧倾</span><span lang="en">Tilt side to side</span></button>
+    <button type="button" data-mode="omni" aria-pressed="true"><span lang="zh">双轴联动</span><span lang="en">Combined</span></button>
+    <button type="button" data-mode="pf" aria-pressed="false"><span lang="zh">上下摆动</span><span lang="en">Lift</span></button>
+    <button type="button" data-mode="inv" aria-pressed="false"><span lang="zh">左右侧倾</span><span lang="en">Tilt</span></button>
    </div>
    <div class="kin-description" aria-live="polite">
+    <div data-explain="omni">
+     <h3><span lang="zh">脚尖怎样绕一圈？</span><span lang="en">How does the toe trace a loop?</span></h3>
+     <p><span lang="zh">摇篮带着脚板上下摆动，脚板同时向左右侧倾。让两种动作依次到达最高点，脚尖就会沿着图中的轨迹绕一圈。</span><span lang="en">The cradle lifts and lowers the footplate as the plate tilts from side to side. The two movements peak at different times, tracing a loop at the toe.</span></p>
+    </div>
     <div data-explain="pf">
      <h3><span lang="zh">背屈与跖屈</span><span lang="en">Dorsiflexion and plantarflexion</span></h3>
      <p><span lang="zh">小腿托保持不动，摇篮带着脚板绕踝部横轴摆动，脚尖随之抬起或下压。</span><span lang="en">The calf support stays still. The cradle and footplate pivot together around the ankle, lifting or lowering the toes.</span></p>
@@ -96,11 +101,14 @@
      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="kin-start" d="M6 4L20 12 6 20Z"/><path class="kin-stop" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
     </button>
     <label class="kin-track">
-     <input type="range" min="-100" max="100" step="1" value="0" aria-label="拖动查看运动方向">
+     <input type="range" min="0" max="100" step="1" value="0" aria-label="拖动查看运动方向">
      <span class="kin-labels" aria-hidden="true">
       <span data-explain="pf"><span lang="zh">抬起</span><span lang="en">Lift</span></span>
       <span data-explain="inv"><span lang="zh">向一侧</span><span lang="en">One side</span></span>
-      <span><span lang="zh">中立</span><span lang="en">Neutral</span></span>
+      <span data-explain="single"><span lang="zh">中立</span><span lang="en">Neutral</span></span>
+      <span data-explain="omni"><span lang="zh">起点</span><span lang="en">Start</span></span>
+      <span data-explain="omni"><span lang="zh">半程</span><span lang="en">Halfway</span></span>
+      <span data-explain="omni"><span lang="zh">终点</span><span lang="en">End</span></span>
       <span data-explain="pf"><span lang="zh">下压</span><span lang="en">Lower</span></span>
       <span data-explain="inv"><span lang="zh">向另一侧</span><span lang="en">Other side</span></span>
      </span>

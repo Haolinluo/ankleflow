@@ -5,11 +5,11 @@ const pages = [
   ['home','首页','Home','居家踝关节康复训练器','Home ankle rehabilitation','回步正在研发居家踝关节训练器。了解双轴样机、居家康复研究和康复师端演示。'],
   ['problem','康复难题','The challenge','为什么居家康复难坚持？','Why home exercise is hard to sustain','从踝扭伤居家训练试验与访谈看患者、康复师在两次复诊之间遇到的难题。'],
   ['product','产品','Product','双轴样机与训练记录','The prototype and session records','操作回步双轴三维样机，模拟不同的中止情境，了解患者记录与康复师复核。'],
-  ['science','科学原理','Science','设计背后的科学','Design science','从力矩、运动方向和反馈推导设计，理解工程假设、TRIZ 设计原则与验证计划。'],
+  ['science','科学原理','Science','设计背后的科学','Design science','移动施力点，观察力矩变化。通过三维样机了解支撑姿态、鞋托分离与 TRIZ 设计原则。'],
   ['team','团队','Team','从球场到回步','Our story','一群爱看球也爱打球的人，为什么开始做居家脚踝康复？'],
   ['brand','品牌','Brand','回步的名字与承诺','Our name and commitments','回步 AnkleFlow 的命名、标志，以及与联合国可持续发展目标相关的设计方向。']
 ];
-const assets = {home:['model/viewer','model/hero'],product:['model/viewer','model/motion','product']};
+const assets = {home:['model/viewer','model/hero'],science:['model/viewer','model/science'],product:['model/viewer','model/motion','product']};
 const href = id => id==='home'?'/':'/'+id+'/';
 const shell = read('shell');
 for (let [page,,,zh,en,description] of pages){

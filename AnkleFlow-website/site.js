@@ -106,27 +106,6 @@ if ($('rep-bars')){
   buttons.forEach(b=>b.onclick=()=>displayRecord(b));
   displayRecord(buttons[0]);
 }
-if ($('arm')){
-  const slider=$('arm');
-  function lever(){
-    const arm=Number(slider.value), x=62+1.7*arm;
-    $('beam').setAttribute('d','M62 112H'+x);
-    $('dim').setAttribute('d','M62 158H'+x);
-    $('vector').setAttribute('transform','translate('+x+' 0)');
-    $('arm-mm').setAttribute('x',(62+x)/2);
-    $('arm-mm').textContent=arm+' mm';
-    $('torque').value=(10*arm/1000).toFixed(2)+' N·m';
-    slider.setAttribute('aria-valuetext',arm+' mm, '+$('torque').value);
-  }
-  slider.addEventListener('input',lever);
-  lever();
-  const choices=all('details[data-illustration]');
-  for (const choice of choices)choice.addEventListener('toggle',()=>{
-    if(!choice.open)return;
-    choices.filter(c=>c!==choice).forEach(c=>c.open=false);
-    $('triz-image').src='/img/'+choice.dataset.illustration+'.png';
-  });
-}
 if ('IntersectionObserver' in window && !motion.matches){
   const enter=new IntersectionObserver(events=>events.forEach(e=>{
     if(e.isIntersecting){
